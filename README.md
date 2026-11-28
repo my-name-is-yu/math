@@ -1,57 +1,8 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Binary polynomial multiplication over F₂
+# Math
 
-**The general bilinear rank at six terms is 17.** Two independent
-enumerations cover every admissible input profile, and a single coefficient
-excludes the two remaining left/right orientations. The saved 17-product
-scheme supplies the upper bound. [Rank proof](research/poly8/RANK.md#exact-rank-17)
+## Research
 
-For every positive block length \(m\), the saved XOR circuits give these upper
-bounds on the total number of two-input XOR and AND gates.
-
-| Split | Bound |
-| ---: | --- |
-| 6 | \(M(6m) \le 17M(m)+82m-26\) |
-| 7 | \(M(7m) \le 22M(m)+103m-30\) |
-| 8 | \(M(8m) \le 26M(m)+137m-37\) |
-
-Lean checks the gate schedules, their coefficient identities, and the arbitrary
-block-length circuit construction. Independent Python checks verify every
-coefficient of the 6-, 7-, and 8-term decompositions. Two concrete composed
-circuits use 6,989 gates at 96 terms and 11,229 gates at 128 terms.
-[Claims and verification levels](research/poly8/CLAIMS.md) ·
-[Gate counts through 512 terms](research/poly8/gates_to_512.csv)
-
-## Reproduce
-
-On Linux x86-64 with Bash, Python 3.12 with `venv`, a C/C++20 compiler, curl,
-tar, zstd, and sha256sum, run from the repository root:
-
-```sh
-./research/poly8/verify_all.sh
-```
-
-The command obtains pinned Lean and Python versions and a pinned drat-trim
-source file. Lean builds with its bundled standard library. The 96- and 128-term
-tests fetch the Find–Peralta circuit archive and verify its SHA-256. The workflow
-uses the same command.
-[Dependency and evidence details](research/poly8/CLAIMS.md) ·
-[CI](.github/workflows/poly8-verify.yml)
-
-## Sources and scope
-
-The scalar coefficient matrices for six, seven, and eight terms come from
-Çalık, Dworkin, Dykas, and Peralta (2019), §4. This artifact provides new XOR
-schedules for the same linear maps and uses Find–Peralta's block recombination
-and gate-count convention. Its gate table compares explicit source anchors
-and a matched recurrence catalogue. The rank proof uses Wang’s restriction
-bounds, which the included standard-library checker verifies from the
-archived certificates. At eight terms the saved scheme uses 26 products.
-[Source comparison](research/poly8/LITERATURE.md) ·
-[Rank search scope](research/poly8/RANK.md) ·
-[Experiment log](research/poly8/RESULTS.md)
-
-AI was used to obtain and document these results. They have not undergone human
-peer review. The proof artifacts and checks define the scope of the reported
-results. [License](LICENSE) · [Citation metadata](CITATION.cff)
+[Binary polynomial multiplication over F₂](research/poly8/README.md)
+contains the exact six-term rank proof and Lean-checked XOR recurrences.
