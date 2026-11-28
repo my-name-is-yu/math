@@ -216,19 +216,18 @@ convergence or conflict limit enters this exclusion.
    records restrict one more dimension. At a backtracking leaf, if
    $s$ selected first forms are in the space of imposed constraints,
    a restriction removes those $s$ terms, so the already verified
-   bound on the restricted tensor plus (s) is a lower bound for that
+   bound on the restricted tensor plus $s$ is a lower bound for that
    branch. The checker visits the complete tree of non-increasing lists
    of nonzero representative forms, with repetition, up to the claimed
    rank minus one. A shorter decomposition can be padded by zero terms
    for this argument. It checks all 108,043 leaves against the ranks
    previously checked for strictly larger constraint spaces. It expands
-   the symmetries directly and uses those actual spaces for lookups
-   rather than relying on the archive's witness labels. This certifies
+   the symmetries directly and looks up the actual constraint spaces. This certifies
    rank at least 16 before the new calculation.
 2. **Find all one-sided profiles.** Suppose there is a 16-term
    decomposition. Normalize it to contain the three rank-one evaluation
    products by the basis exchange above. The capacity of a dual
-   subspace $E$ is $16-L$E$$, because a term with first form in
+   subspace $E$ is $16-L(E)$, because a term with first form in
    $E$ disappears when the input is restricted to $E^\perp$.
    In particular, the point capacities are 1 at all non-anchor forms
    and 2 at the three anchors. The symmetry action is transitive on each
@@ -296,7 +295,7 @@ Wang certificates are distributed under their original MIT license.
 ## Transfer to seven-term restrictions
 
 Let $E$ be a constraint subspace in the left dual of $P_7$, and write
-$S=E^\perp$. Choose distinct rational evaluation places (p,qin{0,1,\infty}).
+$S=E^\perp$. Choose distinct rational evaluation places $p,q\in\{0,1,\infty\}$.
 In the span of the output slices of multiplication restricted to $S$,
 each available evaluation is a rank-one matrix. The points $p$ and $q$
 give independent such matrices if both are nonzero on $S$, because
