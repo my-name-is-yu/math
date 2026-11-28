@@ -12,12 +12,27 @@
 | 7 | 19 | 22 |
 | 8 | 21 | 26 |
 
-表の下界と上界は Wang の Theorem 2 および Appendix A Table 4 と照合した。8項の上界26は Fan–Hasan の CRT 構成と NIST §4.3 にもある。Chen–Kauers §5 はフリップグラフで次数 `(7,7)` に26積を見つけている。[Wang](https://borowiecki.dev/pdf/2603.07280) · [Fan–Hasan](https://ece.uwaterloo.ca/~ahasan/web_papers/journal_articles/web_Montgom_567.pdf) · [NIST](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Chen–Kauers](https://arxiv.org/abs/2502.06264)
+表の下界と上界は Wang の Theorem 2 および Appendix A Table 4 と照合した。8項の上界26は Fan–Hasan の CRT 構成と NIST §4.3 にもある。Chen–Kauers §5 はフリップグラフで次数 `(7,7)` に26積を見つけている。[Wang](https://arxiv.org/abs/2603.07280v11) · [Fan–Hasan](https://ece.uwaterloo.ca/~ahasan/web_papers/journal_articles/web_Montgom_567.pdf) · [NIST](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Chen–Kauers](https://arxiv.org/abs/2502.06264v1)
 
 - Barbulescu–Detrey–Estibals–Zimmermann（2012）§5 Table 1 は5項13積の最適性を全階数1行列を使う探索で証明した。6×6では14積を除外し、17積の行に左右同一を示す `(Sym.)` が付く。7×7の22積の行も `(Sym.)`。同表の8項の行は8×2と8×3である。§5 と §6 は全階数1生成元での探索が大きくなる場合の制約と計算量を説明している。[BDEZ §5–6](https://citeseerx.ist.psu.edu/document?doi=79c498ea14c6936af109834302753d92065cabcc&repid=rep1&type=pdf)
-- Covanov（2019）の Theorem 27 は一般の双線形写像に対して対称性を使う網羅アルゴリズムの正しさを示す。§7 Table 3 の多項式の行は切断積や巡回積であり、結論は `ShortProduct6` 以上に必要な部分空間の軌道データの計算・保存を課題として挙げる。この論文には全積の6・7・8項に対する新しい最適値は報告されていない。[Covanov §7–8](https://arxiv.org/abs/1705.07728)
-- NIST §4.2 は左右同一の7項21積を排除している。一般の7項に対して制限で利用できる下界は、今回の照合では19。従って8項25積の両入力を任意の対応する7項空間へ制限した場合、消える積の上限は一般に6、左右同一の構成の制限でも左右同一が保たれる場合は3になる。[NIST §4.2](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Wang Theorem 2](https://borowiecki.dev/pdf/2603.07280)
+- Covanov（2019）の Theorem 27 は一般の双線形写像に対して対称性を使う網羅アルゴリズムの正しさを示す。§7 Table 3 の多項式の行は切断積や巡回積であり、結論は `ShortProduct6` 以上に必要な部分空間の軌道データの計算・保存を課題として挙げる。この論文には全積の6・7・8項に対する新しい最適値は報告されていない。[Covanov §7–8](https://arxiv.org/abs/1705.07728v3)
+- NIST §4.2 は左右同一の7項21積を排除している。一般の7項に対して制限で利用できる下界は、今回の照合では19。従って8項25積の両入力を任意の対応する7項空間へ制限した場合、消える積の上限は一般に6、左右同一の構成の制限でも左右同一が保たれる場合は3になる。[NIST §4.2](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Wang Theorem 2](https://arxiv.org/abs/2603.07280v11)
 
 ## 線形項の比較
 
-8ブロックの既報の式は NIST §4.3 の `M(8m) ≤ 26M(m)+147m−40`。同じ26積に対する今回の線形回路の係数と検証方法は [LINEAR.md](LINEAR.md) に記載した。Chen–Kauers §5 の表は積数を報告している。照合した一次文献では今回と同じ8ブロック線形項を確認できなかった。[NIST §4.3](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Chen–Kauers §5](https://arxiv.org/abs/2502.06264)
+8ブロックの既報の式は NIST §4.3 の `M(8m) ≤ 26M(m)+147m−40`。同じ26積に対する今回の線形回路の係数と検証方法は [LINEAR.md](LINEAR.md) に記載した。Chen–Kauers §5 の表は積数を報告している。照合した一次文献では今回と同じ8ブロック線形項を確認できなかった。[NIST §4.3](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Chen–Kauers §5](https://arxiv.org/abs/2502.06264v1)
+
+
+Find–Peralta の刊行版 Table 4 における6項の区間は15〜17。NISTに置かれた同論文の旧ドラフトには16積を除外する記述がある。ドラフトの引用した符号定理は距離が次元以上の場合を扱っており、そこで使う双対側のパラメータには仮定が当てはまらない。現在の区間 16〜17 の下端は Wang v11。Wang は一方の入力の部分空間をランクを保つ作用で軌道にまとめ、平坦化・可除退化・積の強制・部分空間への制限と置換を動的計画で合成する。公式の6項証明では全空間に16を得ており、一方の超平面の15軌道には14が1つ、15が14ある。公開した片側の不等式を全部同時に満たす16本の形式の多重集合が存在するため、この不等式だけでは17を導けない。この観測は各不等式の右辺を公開証明書に依存する。今回、6項の制限下界は同じ証明書を別実装で全件再検査した。[Find–Peralta 刊行版](https://pmc.ncbi.nlm.nih.gov/articles/PMC6774206/) · [旧ドラフト](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920783) · [Wang v11 §3–6, Table 4](https://arxiv.org/abs/2603.07280v11) · [証明コードの固定コミット](https://github.com/wcgbg/tensor-rank-lower-bound/tree/9db3d215267932ba3e8801a10655a2d538ed13d8)
+
+## 具体的なゲート数の出典
+
+- Cenk–Hasan は不等長の分割や補間を含む基準。数値は Find–Peralta 刊行版 Table 2・5 が掲げる再帰および比較列から採った。[Cenk–Hasan 原論文の版](https://open.metu.edu.tr/handle/11511/30596) · [Find–Peralta Table 2・5](https://pmc.ncbi.nlm.nih.gov/articles/PMC6774206/)
+- Bernstein の表は同じ全積の XOR+AND 数を載せ、2009年の論文 §2 にも主要サイズの表がある。[著者のゲート数表](https://binary.cr.yp.to/m.html) · [Batch Binary Edwards, §2](https://www.iacr.org/archive/crypto2009/56770315/56770315.pdf)
+- 比較表には Çalık らの Table 2、De Piccoli–Visconti–Rizzo の Table 2、Li らの Figure 2 の256・512項も含む。96項の比較値は6993、128項は11280。256・512項では Li らの上界29005・68446が比較中の最小である。[Çalık ら](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [De Piccoli–Visconti–Rizzo](https://air.unimi.it/handle/2434/640967) · [Li ら](https://arxiv.org/abs/1802.03932v2)
+- Chen–Kauers は2025年の多項式乗算のフリップグラフ探索で8項26積を報告する。今回照合した版 §5 には、その26積に対応する XOR ゲート列・8分割再帰の線形項が掲載されていない。今回の8分割と比較できる既報の式は上記 NIST のものが基準になる。[Chen–Kauers v1 §5](https://arxiv.org/abs/2502.06264v1)
+
+
+## 今回決着した6項
+
+刊行済みの比較区間は上の16〜17。Çalık ら §4.1 は左右同一の形式を候補に16積を探し、一般の乗算数が17との予想を記している。Wang v11 の16下界は左右独立にも適用される。今回はその制限表を独立に再検査し、D’Ambrosio と Wang が行列積に使った片側形式の容量制限、および出力空間による新たな絞り込みを6項に適用した。結果は左右独立の**一般双線形ランク17**。照合した一次文献では、一般の6項に対する17の既証明は確認できなかった。17積構成自体は既報。より広いAND回路の乗算計算量は別の問題である。[Çalık ら §4.1](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Wang v11](https://arxiv.org/abs/2603.07280v11) · [Wang の容量と台の方法](https://arxiv.org/abs/2609.06725v2) · [今回の証明](RANK.md#exact-rank-17)

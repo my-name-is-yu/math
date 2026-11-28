@@ -1,0 +1,120 @@
+# Claims and verification levels
+
+**L** means the Lean kernel checked the formal statement. **C** means a
+standalone checker or proof replay verifies the claim. **P** means a
+mathematical argument is supplied in prose. A timed or incomplete experiment
+is recorded in [RESULTS.md](RESULTS.md).
+
+Run the complete verification suite from the repository root:
+
+```sh
+./research/poly8/verify_all.sh
+```
+
+## Main results
+
+| Level | Statement | Evidence |
+| --- | --- | --- |
+| **C** | The general bilinear rank of six-term full multiplication over F₂ is **17**. | A replay of 547 restriction-orbit proofs, independent verification of all 3,149 profiles, a missing coefficient in each of the two final orientations, and all 396 identities for the 17-product upper bound. [Exact proof](RANK.md#exact-rank-17) |
+| **L** | For every $m>0$, $M(6m)\le17M(m)+82m-26$, $M(7m)\le22M(m)+103m-30$, and $M(8m)\le26M(m)+137m-37$. | The saved two-input XOR gate schedules and their arbitrary-length transfer. $M$ counts two-input XOR and AND with free wiring and signal reuse. [Model and comparison](LINEAR.md) |
+| **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
+| **C** | Explicit full-product circuits give $M(96)\le6,989$ and $M(128)\le11,229$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
+
+## Lean kernel checks
+
+`Correctness.lean` reads `nist6.txt`, `nist7.txt`, and `nist8.txt` and proves
+all-input correctness from the coefficient identities. The file also checks
+the product counts. The three `bound` theorems in `Recurrences.lean` use the
+actual saved `.xor` schedules and the minimum gate count defined in
+`BlockCircuit.lean`. `transfer` gives the explicit construction with any
+correct child circuit. The project uses Lean's bundled standard library.
+
+The relevant `#print axioms` output is:
+
+```text
+'PolyMul.correct_of_coefficients' depends on axioms: [propext, Quot.sound]
+'PolyMul.nist6_product_count' does not depend on any axioms
+'PolyMul.nist7_product_count' does not depend on any axioms
+'PolyMul.nist8_product_count' does not depend on any axioms
+'PolyMul.nist6_correct' depends on axioms: [propext, Quot.sound]
+'PolyMul.nist7_correct' depends on axioms: [propext, Quot.sound]
+'PolyMul.nist8_correct' depends on axioms: [propext, Quot.sound]
+'PolyCircuit.P6.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P7.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P8.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P6.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P7.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P8.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+All finite Lean checks use kernel evaluation. The suite uses pinned Lean and builds
+its local modules in a temporary directory and checks the printed axioms.
+The module checks took about 100 s in a mixed-load Linux run.
+
+## Computation and certificates
+
+Times are observed wall times on x86-64 Linux. Commands in this table run
+from `research/poly8`. The suite sets up the pinned solver and checker and
+prints its own elapsed times.
+
+| Level | Claim or finite coverage check | Reproduce | Observed time |
+| --- | --- | --- | ---: |
+| C | The six-term Wang table covers 2,825 subspaces, with all 547 orbit proofs valid and rank at least 16 for the unrestricted tensor. An increased base-case claim is rejected. | `python3 -B verify_wang_p6.py proofs/wang/cert_full_q02_n06.pb.txt proofs/wang/cert_full_q02_n06.btp --self-test` | 1.2 s |
+| C | The four anchor-duplicate counts exhaust rank16 profiles, with counts 3,042, 102, 5, 0. The output-space filter and two remaining orientations independently exclude rank16. | `g++ -std=c++20 -O3 -march=native verify_profiles.cpp -o /tmp/check-poly6 && python3 -B verify_rank6.py /tmp/check-poly6` | 27 s for the check |
+| C | Evaluation anchors, the rank-preserving action, and the local wedge catalogue satisfy the finite normalization checks. | `python3 -B minimum_word_cases.py 6 && python3 -B verify_normalization.py` | about 1 s |
+| C | Five-term full multiplication has rank13. The residual-code normalization covers 65,536 lifts, all excluded, and the 13-product certificate passes 225 equations. | `python3 -B verify_rank5.py && python3 -B verify.py --self-test fixtures/p5-r13.txt` | under 1 s |
+| C | Independently verify 396, 637, and 960 scalar identities for the respective NIST schemes. A one-bit change is rejected in each. | `python3 -B verify.py --self-test nist6.txt nist7.txt nist8.txt` | under 1 s |
+| C | In the eight-term symmetric CRT candidate family, the 12 mixed pools with a low-degree place and the unmixed pool cannot use 25 terms. The six-term calibration pool has optimum 18. | The CRT proof loop in `verify_all.sh` regenerates 12 DRATs, checks the unmixed proof, and rechecks the six-term 17/18 pair. [Recipe](CRT_SAT.md#証明の再検査) | included in the 28 s SAT group |
+| C | For the other three mixed eight-term CRT pools, every quotient basis in the specified budget was checked. The independent counts are 6,997,132, 487,028, and 487,028. | `g++ -std=c++20 -O3 verify_rank_span.cpp -o /tmp/check-span && python3 -B rank_span_cases.py crt 8 25 \| /tmp/check-span` | a few seconds |
+| C | The 8-term fixed $R,E$ have XOR complexity at least39 and75, respectively. They are achieved with 52 and89 XORs here. | `linear_exact_sat.py` and drat-trim check transpose budgets27 and38 in `verify_all.sh`. [Transposition argument](LINEAR.md#sat-による固定行列のゲート下界) | included in the 28 s SAT group |
+| C | With three improved recurrences and the same catalogued inputs, 233 of 512 sizes improve versus the matched baseline. Of 107 sizes with comparison data, 41 improve over both the table and that baseline. | `python3 -B gate_bounds.py --output /tmp/gates.csv && cmp /tmp/gates.csv gates_to_512.csv` | under 1 s |
+| C | The individual 96/128 circuits have their stated counts and coefficients. | `python3 -B verify_published_blocks.py /path/to/BinPolMult.tar.gz`, with the checker’s archive SHA-256. | under 1 s |
+| C | The previously listed 6-, 7-, and 8-term seeds exclude improvements with at most two external quotient directions. | The final span checks in `verify_all.sh`. [Scope and arguments](METHOD.md) | several minutes |
+
+The SAT proofs certify their exact CNFs. Coverage for the whole six-term
+rank calculation comes from the separate finite subspace and coefficient
+checkers. No general rank exclusion at seven or eight terms is claimed.
+
+## Prose lemmas
+
+The arguments linking minimum decompositions to product spans, forcing the
+three evaluation anchors by basis exchange, and restricting active output
+vectors to $aV$ are stated in [RANK.md](RANK.md). Their finite uses are
+checked in the rank certificate. The abstract arguments have **P** level
+because the Lean development models complete gate circuits and coefficient
+identities and currently lacks the general tensor-rank interface.
+
+The transposition argument for the $R,E$ XOR lower bounds and the
+recurrence-catalogue rules are explained in [LINEAR.md](LINEAR.md). The
+two concrete improvements at 96 and 128 have separate circuit-level
+checks. Exact optimality of the other XOR schedules remains open.
+
+## Dependencies and publication units
+
+- Lean **4.19.0**, commit
+  `6caaee842e9495688c1567e78c0e68dbb96942aa`, and its bundled standard
+  library are Apache-2.0. `lean-toolchain` and the release archive
+  SHA-256 are pinned.
+- The proof suite pins PySAT **1.8.dev24** and six **1.17.0**. PySAT and
+  six are MIT-licensed. Bundled solvers retain their respective
+  upstream notices. The CI interpreter is Python **3.12.14**.
+  [PySAT license](https://github.com/pysathq/pysat/blob/1.8.dev24/LICENSE.txt)
+- The independent DRAT verifier is drat-trim at
+  `2e3b2dc0ecf938addbd779d42877b6ed69d9a985` under its MIT license.
+  The command pins its source hash and builds it.
+  [License](https://github.com/marijnheule/drat-trim/blob/2e3b2dc0ecf938addbd779d42877b6ed69d9a985/LICENSE)
+- Wang's certificate data are pinned to
+  `9db3d215267932ba3e8801a10655a2d538ed13d8`. Their MIT notice is included,
+  and the local Python checker replays the lower bounds without building
+  Wang's C++ implementation. [License](proofs/wang/LICENSE)
+- The independent concrete gate check fetches the external Yale circuit
+  archive by its SHA-256 and reads two data files. The archive is not
+  redistributed. [Author archive](https://www.cs.yale.edu/homes/peralta/CircuitStuff/BinPolMult.tar.gz)
+
+The XOR artifact can stand on its own with the Lean modules, gate schedules,
+checker, gate comparison data, and source citations. The rank-17 result is a
+separate citable unit using the 17-term witness, capacity certificate,
+included Wang data, and independent checkers. Each unit can be tagged for
+archival after the intended metadata and archive contents receive a human
+review. Allow roughly 30–60 minutes for that review and archive setup per
+unit. A DOI and archival release are publication steps.

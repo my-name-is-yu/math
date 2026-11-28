@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the version or commit of this artifact that you verified."
+title: "Exact rank and verified XOR circuits for binary polynomial multiplication"
+type: software
+authors:
+  - name: "my-name-is-yu/math research contributors"
+repository-code: "https://github.com/my-name-is-yu/math"
+license: MIT
+keywords:
+  - binary polynomial multiplication
+  - bilinear rank
+  - XOR circuit
+  - Lean
+  - DRAT

@@ -1,0 +1,292 @@
+# General rank of six-term multiplication
+
+For full multiplication `Pₙ`, let `H` be spanned by the `2n−1` matrices
+`Hₖ[i,j] = [i+j=k]`. A rank-one product family works precisely when its span
+contains `H`. For `P₆`, the ambient dimension is 36, `dim H=11`, and there
+are `63²=3,969` nonzero rank-one matrices. They occupy 3,765 nonzero quotient
+classes in the chosen projection. Selecting five classes by raw subsets would
+test up to 6,287,669,304,191,253 subsets before rank and occupancy tests.
+A 200,000-leaf pilot took 0.129 s. Direct extrapolation of that upper count
+at the pilot rate exceeds a century of one-core time. Search below uses
+structural conditions and bounded jobs.
+
+## Small-case check and residual codes
+
+A rank-`r` decomposition induces the binary linear code
+`a ↦ (uₛ(a))ₛ`. The map is injective because multiplication by every nonzero
+`a` is injective. The number of terms surviving any nonzero `a` is at least
+the rank of the resulting linear map, which for equal input lengths is `n`.
+The same argument holds on the right and for multiplication in a field.
+Padding with zero coordinates is valid for this lower-bound argument.
+
+For a binary linear code `[l,k,d]` of actual minimum distance `d`, puncture
+the support of a minimum word. The kernel consists of 0 and that word. Each
+surviving coset has a representative with at most floor(`d/2`) ones on the
+punctured positions, so the residual has parameters
+`[l−d,k−1,≥ceil(d/2)]`. At `[12,5,≥5]` the case `d≥6` would give, after
+zero padding if necessary, a `[6,4,≥3]` code, in which disjoint radius-one
+balls would require `7·16>64` words. Thus `d=5). The residual is
+`[7,4,≥3]`; any parity check has all seven distinct nonzero 3-bit columns.
+Up to column permutation it is the residual used in `verify_rank5.py`. Fix
+the minimum word `11111 0000000`, lift each of the four prescribed residual
+basis words, and add the minimum word to make position five zero if necessary.
+The 16 remaining bits are free. The independent checker excludes all
+65,536 lifts, so the tensor rank of `P₅` is at least 13. The 225-coefficient
+[construction](fixtures/p5-r13.txt) attains it.
+
+For `[16,6,≥7]`, the same puncturing gives `[9,5,≥4]` after padding.
+Its 4-bit parity-check columns would form a nine-element subset of
+`F₂⁴ \ {0}` with no three distinct elements summing to zero. Such a set
+and its translate by any member are disjoint, so it has at most eight
+elements. `minimum_word_cases.py` independently checks all 5,005 sets of
+nine columns. Therefore a rank-16 `P₆` algorithm has a weight-six word on
+each side. For such an input polynomial `a`, the six output vectors of the
+six surviving products span the six-dimensional space `a·F₂[x]_{<6}`.
+They lie in that space individually and form a basis.
+
+## SAT encodings and division into cases
+
+The general coefficient encoding `bilinear_sat.py` uses all 396 equations
+independently in the left, right, and output variables of each term. The
+following steps give the coverage argument.
+
+1. In a coefficient table of minimum rank the product matrices are linearly
+   independent. If there are fewer than the budget, a rank-one basis for its
+   span can be padded independently up to the budget. The three rank-one
+   points in `H` are the products of evaluation at `0,1,∞`. Any rank-one
+   basis spanning `H` can be changed to contain them by basis exchange.
+   All three remain in the pool after the symmetries below. Reorder the other
+   products lexicographically. The coefficient identities determine the
+   corresponding output forms using the new basis.
+2. Restricting one input to each of the three kernels of evaluation
+   multiplies an `(n−1)`-term polynomial by the corresponding degree-one
+   homogeneous factor. The nine ordered pairs of these hyperplanes therefore
+   carry `Pₙ₋₁` after multiplication by the two factors. For `P₆` at most
+   three products can vanish under each such restriction. The code distance
+   and the intersection of the supports of any two nonzero inputs are further
+   necessary conditions. A product surviving a rectangular restriction is
+   counted once.
+3. For a monic polynomial `f` of degree at most six, reduce all output
+   vectors modulo `f`. Both inputs surject onto the quotient and so the
+   number of nonzero output vectors is at least its rank. The option
+   `--modular` uses the Alder–Strassen bound `2 deg f − t` (`t` distinct
+   irreducible factors), the binary Griesmer bound for fields, the code
+   obstruction above for degree five fields, and the published rank11 for
+   `F₂[x]/(x⁵)`. In degree six an assumed `[14,6,6]` code punctures to
+   `[8,5,≥3]` and radius-one balls rule it out. The quotient bounds are
+   applied only when both inputs are long enough.
+4. The two actions on input polynomials are reversal at degree `n−1` and
+   substitution `x↦x+1`. Apply the same action to both input factors and
+   the corresponding action at degree `2n−2` to the output. These actions
+   are invertible and preserve the coefficient tensor. Their inverses act
+   on the linear forms and preserve each word's number of active products.
+   Input exchange also preserves the tensor. For the left minimum word, the
+   first two actions already cover all 63 nonzero inputs by 15 orbits.
+   `minimum_word_cases.py` checks the actions on every elementary input pair,
+   their involutions, and the orbit partition. Word numbers are masks in
+   increasing coefficient order. The cubes overlap when a circuit has more
+   than one eligible minimum word. Thus the union, rather than the sum of
+   disjoint counts, is the relevant coverage.
+5. In a cube for word `a`, enforce exactly six active terms, and send every
+   active output vector into `a·F₂[x]_{<6}` by polynomial-remainder and
+   degree conditions. To subdivide a hard cube, `--left-activity` fixes a
+   16-bit mask of six active positions. Three positions are fixed by the
+   anchors, so the number of subcubes is
+   `binom(13,6−number_of_active_anchors)` and is at most 1,716.
+   `--asym-min 3` uses the finite cases in the next section.
+
+The alternative `quotient_sat.py` uses at most five quotient basis rows and
+eliminates the other eight non-anchor rows to `H`. Equality of entries
+within each antidiagonal gives coordinates for the quotient by `H`.
+A basis of the quotient rows can be chosen greedily in the sorted product
+order. Each dependent row uses earlier basis products, and the two groups
+are separately sorted. The eliminated rows lie in `H`, and their eight
+coordinates modulo the three anchor products must form a basis. This is
+enforced by testing every nonzero functional on the eight coordinates.
+Every model produces a span containing `H`; the code reconstructs and
+independently checks a coefficient table. The 3-term tests exercise both
+encodings with positive rank6 and negative rank5 cases.
+
+The 5×6 rank15 subproblem is also useful. Forcing the top-degree corner
+product into a basis for a rank-16 `P₆) algorithm allows that one term to
+be removed by restricting the first input to degree less than five. A
+lower bound of 16 for the resulting 5×6 tensor would therefore prove 17
+for `P₆`. The published Wang bounds for the applicable restrictions are
+available to the full coefficient encoding via its
+`--wang` option.
+
+[Wang v11](https://arxiv.org/abs/2603.07280v11) ·
+[Covanov Table 3](https://arxiv.org/abs/1705.07728v3) ·
+[Alder–Strassen](https://doi.org/10.1016/0304-3975(81)90056-9)
+
+## Complete cases for the dimension of the antisymmetric image
+
+For the span `P` of the product matrices, write
+`a(P)=dim{X+Xᵀ : X∈P}`. Since `H` is symmetric, a 16-product
+decomposition has `a(P)≤5`. A rank-one matrix `uvᵀ` has zero image
+exactly when `u=v`. Its nonzero image determines the two-dimensional
+space of its forms `span(u,v)`. In that space each nonzero image has
+exactly six ordered rank-one representatives.
+
+- Dimension 0 leads to the full 63-product symmetric pool.
+- In a single nonzero image group, only the parity-even combinations can
+  contribute to the symmetric kernel. Two different representatives have
+  sum spanned by at most two square products except when they are transposes.
+  The six representatives split into three transpose pairs. A set of two
+  representatives either has the square replacement or contributes the fixed
+  symmetric element `uvᵀ+vuᵀ`, at cost two. A set of size at least three
+  has its entire symmetric part contained in the three-square span. These
+  facts reduce dimension 1 to 651 choices of a fixed element and the
+  symmetric pool projected along it.
+- In dimension 2 with two distinct nonzero images, the symmetric kernel
+  is the sum of the kernels of the two groups and the square span. If both
+  groups are transpose pairs the two fixed elements cost four. Otherwise
+  at least one group can be replaced by at most its own number of squares,
+  reducing to the preceding dimensions. The two-fixed-element test has
+  211,575 cases.
+- With three distinct nonzero images in a two-dimensional subspace, the
+  underlying planes share a line and span a three-space. If the first two
+  planes had zero intersection, their sum image would have rank four. The
+  three images are equivalent, under a basis in the three-space starting
+  with the common line, to `e₁∧e₂,e₁∧e₃,e₁∧(e₂+e₃)`. In this local
+  space a group of at least six products has its symmetric part inside a
+  span of six squares. For three through five products the complete local
+  catalogue has 20 cases (19 at size three, one at size four) where the
+  symmetric kernel needs to be carried as a fixed space of cost equal to
+  the number of products used. Embedding these in each 3-space and line
+  gives 195,300 cases. The other terms can be taken from the square pool.
+
+The direct C++ checker enumerates independent quotient bases using all raw
+indices with low pivots. It does not use the searcher's canonical greedy
+pruning. At a leaf it tests containment of the original projected targets.
+The finite checks prove that the supplied pools admit none of the stipulated
+spans. An independent catalogue check tests the rank-one anchors and all
+nine restrictions in sizes 2 through 6, all 211,575 pairs of wedges, and the
+20 local templates. The replacement and basis-exchange arguments are stated
+above. Çalık et al. §4.1 report a search for 16 symmetric products and
+conjecture that the general rank is 17. The present symmetric exclusion is
+reproducible and the wider two-dimensional antisymmetric condition includes
+left/right-independent terms. [Çalık et al. §4.1](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663)
+
+| Family at budget 16 | Cases | Independent quotient leaves | Status |
+| --- | ---: | ---: | --- |
+| symmetric | 1 | 3,426,880 | exhaustive exclusion |
+| one image direction | 651 | 16,635,058 | exhaustive exclusion |
+| two directions, two occupied classes | 211,575 | 13,772,892 | exhaustive exclusion |
+| two directions, three occupied classes | 195,300 | 12,056,041 | exhaustive exclusion |
+
+## Reproduction
+
+```sh
+python3 -B verify_rank5.py
+python3 -B verify.py --self-test fixtures/p5-r13.txt nist6.txt
+python3 -B minimum_word_cases.py 6
+python3 -B verify_normalization.py
+g++ -std=c++20 -O3 verify_rank_span.cpp -o /tmp/poly8-verify-span
+python3 -B rank_span_cases.py symmetric 6 16 | /tmp/poly8-verify-span
+python3 -B rank_span_cases.py wedge 6 16 | /tmp/poly8-verify-span
+python3 -B asymmetric_cases.py pair 6 16 | /tmp/poly8-verify-span
+python3 -B asymmetric_cases.py pencil 6 16 | /tmp/poly8-verify-span
+python3 -B rank6_batch.py .rank-runs/min-500k --conflicts 500000 --seconds 240 --jobs 3 --drat-trim /path/to/drat-trim
+```
+
+The batch records the exact CNF, solver log, and either a checked proof, a
+checked witness, or a limit status per case. The current run outcomes are in
+[RESULTS.md](RESULTS.md).
+
+## Exact rank 17
+
+**Theorem.** The general bilinear rank of six-term full polynomial
+multiplication over F₂ is 17. The two input linear forms in each term can
+be chosen independently. The upper coefficient table is `nist6.txt`.
+
+The lower bound uses the capacity-and-profile approach of D’Ambrosio and
+Wang, specialized to the first and second factors of polynomial
+multiplication. Starting with Wang's certified table for the full product,
+we add an output-space argument for individual nonzero inputs. No
+convergence or conflict limit enters this exclusion.
+[Wang v11](https://arxiv.org/abs/2603.07280v11) ·
+[Wang v2, §2 and §4](https://arxiv.org/abs/2609.06725v2)
+
+1. **Verify the restriction bounds.** `verify_wang_p6.py` independently
+   rebuilds the restricted polynomial tensors and replays 547 orbit
+   records, covering all 2,825 subspaces of the first dual input. For
+   121 of the records the bound follows directly from a flattening,
+   including the 105 that were originally labeled forced-product. Three
+   records restrict one more dimension. At a backtracking leaf, if
+   $s$ selected first forms are in the space of imposed constraints,
+   a restriction removes those $s$ terms, so the already verified
+   bound on the restricted tensor plus (s) is a lower bound for that
+   branch. The checker visits the complete tree of non-increasing lists
+   of nonzero representative forms, with repetition, up to the claimed
+   rank minus one. A shorter decomposition can be padded by zero terms
+   for this argument. It checks all 108,043 leaves against the ranks
+   previously checked for strictly larger constraint spaces. It expands
+   the symmetries directly and uses those actual spaces for lookups
+   rather than relying on the archive's witness labels. This certifies
+   rank at least 16 before the new calculation.
+2. **Find all one-sided profiles.** Suppose there is a 16-term
+   decomposition. Normalize it to contain the three rank-one evaluation
+   products by the basis exchange above. The capacity of a dual
+   subspace $E$ is $16-L(E)$, because a term with first form in
+   (E) disappears when the input is restricted to $E^\perp$.
+   In particular, the point capacities are 1 at all non-anchor forms
+   and 2 at the three anchors. The symmetry action is transitive on each
+   size of the subset of duplicated anchors. Thus independently on
+   either side there are four choices to check for that size.
+3. **Check coverage and filter the profiles.** `profile_enumerate.cpp`
+   found the list in `proofs/rank6-profiles.txt` in 147 ascending-prefix
+   jobs and one immediately contradictory duplicate-anchor job.
+   `verify_profiles.cpp` checks the same complete list by descending
+   enumeration and popcount on the actual selected set, using the
+   separately replayed capacity table. It verifies that all allowed
+   choices appear exactly once. The verified counts for zero, one, two,
+   and three duplicated anchors are 3,042, 102, 5, and 0. Before
+   capacity pruning there are
+   `binom(60,13)+binom(60,12)+binom(60,11)+binom(60,10)` subsets after
+   the anchor normalization. The descending checker visits 69,041,039
+   nodes in total.
+4. **Use the available output spaces.** For every nonzero $a$, let
+   $I(a)$ be the active term indices and $V=\mathbb F_2[x]_{<6}$.
+   The output span of those indices contains $aV$. If $|I(a)|=6$,
+   their output span equals $aV$. Thus an output vector for index
+   $s$ must lie in the intersection of $aV$ over the weight-six
+   inputs with $s\in I(a)$. It is nonzero by minimality. The 3,149
+   enumerated profiles expand to 3,363 oriented profiles in 578
+   orbits. In 548 orbits one of these intersections has no nonzero
+   vector. In 29 more an $aV$ is absent from the span of all available
+   vectors for $I(a)$. One orbit remains. Input exchange gives the
+   same restriction for the right profile.
+5. **Check the two relative orientations.** The remaining left profile
+   can be fixed to one representative. The right profile has both
+   possible images in the orbit. For each orientation and each pair
+   of forms acting nontrivially on $x$ and $1$, every output allowed
+   by both sides has zero $x$-coefficient. Thus all 16 terms together
+   give zero at coefficient $(i,j,k)=(1,0,1)$, whereas $x\cdot1=x$.
+   The independent checker verifies this coefficient directly and allows
+   every possible pairing of the two profile lists. Separately
+   `profile_pair_sat.py` encodes the full coefficient equations with
+   exactly one matching and output choice per term. Both residual
+   CNFs are UNSAT and their DRAT is replayed by drat-trim.
+
+The retained first profile is
+`1 2 11 13 14 21 28 29 32 36 39 46 48 52 55 63`. Its other
+oriented profile is
+`1 3 9 11 14 16 28 29 32 42 44 46 52 57 59 63`.
+The input masks here place the constant coefficient in the least
+significant bit.
+
+```sh
+g++ -std=c++20 -O3 -march=native verify_profiles.cpp -o /tmp/verify-poly6-profiles
+python3 -B verify_rank6.py /tmp/verify-poly6-profiles --survivors /tmp/poly6-survivors.txt
+python3 -B profile_pair_sat.py /tmp/poly6-survivors.txt /tmp/poly6-pair-proofs
+for proof in /tmp/poly6-pair-proofs/*.drat; do
+  drat-trim "${proof%.drat}.cnf" "$proof" -w
+done
+```
+
+The exact checker requires Python's standard library and a C++20 compiler.
+The separate pair DRAT replay adds pinned PySAT and drat-trim. The included
+Wang certificates are distributed under their original MIT license.
+[Upstream proof commit](https://github.com/wcgbg/tensor-rank-lower-bound/tree/9db3d215267932ba3e8801a10655a2d538ed13d8/certs/full) ·
+[Upstream license](proofs/wang/LICENSE)
