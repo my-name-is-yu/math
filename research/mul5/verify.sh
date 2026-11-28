@@ -19,12 +19,14 @@ timed() {
   printf '\n$'
   printf ' %q' "$@"
   printf '\n'
-  "$@"
+  "$@" || return "$?"
   printf 'Elapsed %ds\n' "$((SECONDS - started))"
 }
 
 timed python3 -B verify_certificates.py
 timed python3 -B verify_field_multiplication.py
+timed python3 -B verify_field32_code.py
+timed python3 -B verify_field_terminal.py
 timed python3 -B verify_matrix_slices.py
 timed python3 -B projections/verify.py
 timed python3 -B audit/audit_effective.py
@@ -39,6 +41,8 @@ for n in 4 5 6; do
   timed "$scratch/small-four-and" "$n"
 done
 if [[ "$profile" == --python-only ]]; then
+  timed ./rank-one-budget/verify.sh --finite-only
+  timed ./eight-input-lifts/verify.sh --finite-only
   timed ./seven-input-lifts/verify.sh --finite-only
   timed ./triple-transfer/verify.sh --finite-only
   timed ./four-output-gap/verify.sh --python-only
@@ -46,6 +50,8 @@ if [[ "$profile" == --python-only ]]; then
   exit 0
 fi
 
+timed ./rank-one-budget/verify.sh
+timed ./eight-input-lifts/verify.sh
 timed ./seven-input-lifts/verify.sh
 timed ./triple-transfer/verify.sh
 timed ./four-output-gap/verify.sh

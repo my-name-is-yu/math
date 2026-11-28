@@ -14,4 +14,4 @@ python3 -B research/mul5/verify_matrix_slices.py
 
 ## 体乗算と他の候補
 
-GF(8) の一般値6は、実回路と有限の閉包証明書で再現した。GF(16)、GF(32)、剰余つき・切断積、直和候補について、このセッションで得た一般回路の厳密値は GF(8) に限られる。文献の双線形モデルの値は、一般 XOR–AND 回路への転送を別途要する。 [GF(8) 検査器](verify_field_multiplication.py) · [モデルごとの範囲](DEPENDENCIES.md)
+GF(8) の一般値6は実回路と有限閉包証明書で確認した。GF(16) は全4出力の9積と下位3出力の8積を Lean と全256入力で確認した。対応する一般下界9・8には手書きの帰着が残る。GF(32) は全二次回路で厳密に13であり、31方向の極化ランクと符号の全候補を確認した。一般下界への転送は回路条件に依存する。直和・切断積について新しい一般厳密値は得ていない。 [GF(8)](verify_field_multiplication.py) · [GF(16)](eight-input-lifts/CLAIMS.md) · [GF(32)](FIELD32.md)
