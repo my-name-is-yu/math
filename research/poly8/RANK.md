@@ -433,3 +433,59 @@ g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o /tmp/poly7-quotient
 g++ -std=c++20 -O3 -march=native verify_profiles.cpp -o /tmp/poly7-profiles
 python3 -B verify_rect67.py /tmp/poly7-quotient /tmp/poly7-profiles
 ```
+
+## Excluding twenty products by pair sums
+
+Assume a normalized rank-20 product basis for $P_7$. The rectangular result
+and the other 124 hyperplane bounds make its twenty left forms distinct.
+Three are the evaluations at zero, one and infinity. Write $A$ for the
+remaining 17. For every dual subspace $E$ its capacity is
+$20-L(E^\\perp)-|E\\cap\\{1,64,127\\}|$. These bounds hold simultaneously
+and also hold independently on the right.
+
+A supplement to the first certificate raises the bounds at 1,172 orbit
+representatives by searching all possible quotient spaces as above. It
+raises 18 further bounds by the one-sided multiset checker. The verifier
+reconstructs every forbidden subset of at most four forms from the resulting
+capacities. Among distinct non-evaluation forms exactly one zero-sum triple
+survives, $\\{54,91,109\\}$, along with 1,004 possible zero-sum quadruples.
+These counts describe necessary conditions. Reversal and translation
+partition the quadruples into 187 explicitly verified orbits.
+
+There are $\\binom{17}{2}=136$ unordered pairs in $A$. The sums are nonzero.
+A sum in $A$ must be one of the three elements of the allowed triple.
+Thus there are at most $127-17+3=113$ different sums. A value of
+multiplicity $m$ produces $\\binom m2\\ge m-1$ pair collisions, giving at
+least 23 collisions. Two different pairs with the same sum have four
+distinct vertices. Every resulting zero-sum quadruple accounts for exactly
+three collisions. Hence $A$ contains at least eight allowed quadruples.
+At least two intersect because eight disjoint quadruples need 32 vertices.
+
+The independent C++ checker fixes one member of an intersecting pair at
+each orbit representative. It tries every intersecting second quadruple,
+then completes their union in descending order. Appending $x$ rules out a
+future vertex $x+a$ when the triple is forbidden, and $x+a+b$ when the
+quadruple is forbidden. This enumerates a superset of every admissible
+completion. It exhausts 27,372 valid seeds and 816,744,522 descending nodes
+without a 17-set. A separate ascending search used connected components
+with at least four quadruples and checked 154,586,818 nodes, also returning
+zero. The packaged checker uses only the intersecting-pair argument.
+
+This proves $21\\le R(P_7)\\le22$. Applying the two-place restriction to
+$P_8$ gives $R(P_8)\\ge23$; the corresponding one-place restriction gives
+$R(7\\times8)\\ge22$. The coefficient identities for that transfer are
+checked in widths two through eight. No new eight-term construction is
+needed for this consequence.
+
+```sh
+cd research/poly8
+g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o /tmp/poly7-quotient
+g++ -std=c++20 -O3 -march=native verify_rank7_sets.cpp -o /tmp/poly7-sets
+python3 -B verify_rank7_sums.py /tmp/poly7-quotient --set-checker /tmp/poly7-sets
+python3 -B verify.py --self-test nist7.txt
+```
+
+The separate rectangular replay is required for the distinctness step.
+The repository verification command runs it before this check. To split
+the final set search, use `--emit /tmp/poly7-sets.in` and pass disjoint
+half-open orbit-index ranges to the binary, covering $[0,187)$.

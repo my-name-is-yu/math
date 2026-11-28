@@ -145,8 +145,10 @@ done
 "$py" -B verify_rank7.py proofs/rank7-restrictions.txt --self-test
 g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o "$work/quotient"
 "$py" -B verify_rect67.py "$work/quotient" "$work/profiles"
+g++ -std=c++20 -O3 -march=native verify_rank7_sets.cpp -o "$work/sets"
+"$py" -B verify_rank7_sums.py "$work/quotient" --set-checker "$work/sets"
 "$py" -B transfer_rank_bounds.py
-printf 'Rank-6 certificate: %s seconds\n' "$((SECONDS-start))"
+printf 'Rank certificates: %s seconds\n' "$((SECONDS-start))"
 
 printf '\n== Independent finite span checks ==\n'
 start=$SECONDS

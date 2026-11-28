@@ -80,7 +80,7 @@ def main():
         check_factors(n, m)
     print("evaluation restriction identities checked in widths 2..8")
     print("from verified R(P6)=17: R(6 x 7) >= 18 and R(P7) >= 19")
-    print("from verified R(P7)>=20: R(7 x 8) >= 21 and R(P8) >= 22")
+    print("from verified R(P7)>=21: R(7 x 8) >= 22 and R(P8) >= 23")
     if args.wang_p7:
         compare(args.wang_p7)
 
