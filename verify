@@ -47,7 +47,7 @@ fi
 
 for check in check_upper_certificates verify_decompositions verify_cuts count_directions \
     check_zero_supports verify_moments audit_equations check_grouped dicke_audit rational_w_upper \
-    field_and_koszul_audit check_mm_w_koszul followup_examples check_binary_quintic \
+    field_and_koszul_audit check_mm_w_koszul followup_examples check_binary_quintic check_binary_forms \
     check_cube_grouping check_cube_grouping_upper check_finite_upper; do
     step python3 -B "research/w-tensor/$check.py"
 done

@@ -37,6 +37,6 @@ Chen–Friedland already prove the square rank and give the 20-term cube constru
 
 ## Scope
 
-Grouped modes change the problem. The three-mode Kronecker square has rank 7, and the three-mode Kronecker cube has rank 16. The [Dicke formula](research/w-tensor/DICKE.md), [nine-slot grouping table](research/w-tensor/CUBE_GROUPING.md), and [binary quartic and quintic classification](research/w-tensor/BINARY_QUINTICS.md) are accompanied by written proofs and separately checked examples. The core finite-field lower bounds can be strict, since a matching upper-bound decomposition may require field elements unavailable in the original field.
+Grouped modes change the problem. The three-mode Kronecker square has rank 7, and the three-mode Kronecker cube has rank 16. The [Dicke formula](research/w-tensor/DICKE.md), [nine-slot grouping table](research/w-tensor/CUBE_GROUPING.md), and [binary-form product bounds](research/w-tensor/BINARY_FORMS.md) are accompanied by written proofs and separately checked examples. The core finite-field lower bounds can be strict, since a matching upper-bound decomposition may require field elements unavailable in the original field.
 
 This research used AI to develop the mathematics, write the verification code, and review the arguments. It has not undergone human peer review. The claim register specifies the evidence attached to each result.
