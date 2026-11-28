@@ -8,7 +8,7 @@ def xorSum (xs : List α) (f : α → Bool) : Bool :=
   | [] => false
   | x :: rest => f x ^^ xorSum rest f
 
-private theorem sum_xor (xs : List α) (f g : α → Bool) :
+theorem sum_xor (xs : List α) (f g : α → Bool) :
     xorSum xs (fun i => f i ^^ g i) = (xorSum xs f ^^ xorSum xs g) := by
   induction xs with
   | nil => rfl
@@ -16,17 +16,17 @@ private theorem sum_xor (xs : List α) (f g : α → Bool) :
     simp only [xorSum, ih, Bool.xor_assoc]
     rw [Bool.xor_left_comm (g x)]
 
-private theorem and_sum (xs : List α) (c : Bool) (f : α → Bool) :
+theorem and_sum (xs : List α) (c : Bool) (f : α → Bool) :
     (c && xorSum xs f) = xorSum xs (fun i => c && f i) := by
   induction xs with
   | nil => simp [xorSum]
   | cons x xs ih => simp only [xorSum, Bool.and_xor_distrib_left, ih]
 
-private theorem sum_and (xs : List α) (c : Bool) (f : α → Bool) :
+theorem sum_and (xs : List α) (c : Bool) (f : α → Bool) :
     (xorSum xs f && c) = xorSum xs (fun i => f i && c) := by
   simpa only [Bool.and_comm c] using and_sum xs c f
 
-private theorem sum_swap (xs : List α) (ys : List β) (f : α → β → Bool) :
+theorem sum_swap (xs : List α) (ys : List β) (f : α → β → Bool) :
     xorSum xs (fun i => xorSum ys (f i)) =
       xorSum ys (fun j => xorSum xs (fun i => f i j)) := by
   induction xs with
@@ -101,28 +101,66 @@ private structure SeedTerm where
   right : List Char
   output : List Char
 
-private def nist8Terms : List SeedTerm :=
-  ((include_str "nist8.txt").splitOn "\n").drop 1 |>.filterMap fun row =>
-    match row.splitOn " " with
-    | [left, right, output] => some ⟨left.toList, right.toList, output.toList⟩
+-- Structural recursion keeps the parser reducible by the Lean kernel.
+private def splitChars (delimiter : Char) : List Char → List (List Char)
+  | [] => [[]]
+  | c :: tail =>
+    match splitChars delimiter tail with
+    | [] => [[c]]
+    | field :: fields =>
+      if c == delimiter then [] :: field :: fields else (c :: field) :: fields
+
+private def parseTerms (source : String) : List SeedTerm :=
+  (splitChars '\n' source.toList).drop 1 |>.filterMap fun row =>
+    match splitChars ' ' row with
+    | [left, right, output] => some ⟨left, right, output⟩
     | _ => none
+
+private def nist6Terms : List SeedTerm := parseTerms (include_str "nist6.txt")
+private def nist7Terms : List SeedTerm := parseTerms (include_str "nist7.txt")
+private def nist8Terms : List SeedTerm := parseTerms (include_str "nist8.txt")
 
 private def atBit (bits : List Char) (i : Nat) : Bool :=
   bits.getD i '0' == '1'
 
-theorem nist8_product_count : nist8Terms.length = 26 := by native_decide
+private def seedLeft (t : SeedTerm) (i : Fin n) := atBit t.left i.val
+private def seedRight (t : SeedTerm) (j : Fin n) := atBit t.right j.val
+private def seedOutput (t : SeedTerm) (d : Nat) := atBit t.output d
 
-private theorem nist8_coefficients : ∀ (degree : Fin 15) (i j : Fin 8),
-    coefficient nist8Terms (fun t i => atBit t.left i.val) (fun t j => atBit t.right j.val)
-      (fun t d => atBit t.output d) degree.val i j = decide (i.val + j.val = degree.val) := by
-  native_decide
+private theorem checked_seed_correct (terms : List SeedTerm)
+    (check : ∀ (degree : Fin (2*n-1)) (i j : Fin n),
+      coefficient terms seedLeft seedRight seedOutput degree.val i j =
+        decide (i.val + j.val = degree.val))
+    (a b : Fin n → Bool) (degree : Fin (2*n-1)) :
+    evaluate terms seedLeft seedRight seedOutput a b degree.val = convolution a b degree.val :=
+  correct_of_coefficients terms seedLeft seedRight seedOutput
+    (fun d hd i j => check ⟨d, hd⟩ i j) a b degree.val degree.isLt
+
+set_option maxRecDepth 16384
+set_option maxHeartbeats 0
+
+theorem nist6_product_count : nist6Terms.length = 17 := by decide
+theorem nist7_product_count : nist7Terms.length = 22 := by decide
+theorem nist8_product_count : nist8Terms.length = 26 := by decide
+
+theorem nist6_correct (a b : Fin 6 → Bool) (degree : Fin 11) :
+    evaluate nist6Terms seedLeft seedRight seedOutput a b degree.val = convolution a b degree.val :=
+  checked_seed_correct nist6Terms (by decide) a b degree
+
+theorem nist7_correct (a b : Fin 7 → Bool) (degree : Fin 13) :
+    evaluate nist7Terms seedLeft seedRight seedOutput a b degree.val = convolution a b degree.val :=
+  checked_seed_correct nist7Terms (by decide) a b degree
 
 theorem nist8_correct (a b : Fin 8 → Bool) (degree : Fin 15) :
-    evaluate nist8Terms (fun t i => atBit t.left i.val) (fun t j => atBit t.right j.val)
-      (fun t d => atBit t.output d) a b degree.val = convolution a b degree.val := by
-  apply correct_of_coefficients
-  intro d hd i j
-  exact nist8_coefficients ⟨d, hd⟩ i j
-  exact degree.isLt
+    evaluate nist8Terms seedLeft seedRight seedOutput a b degree.val = convolution a b degree.val :=
+  checked_seed_correct nist8Terms (by decide) a b degree
 
 end PolyMul
+
+#print axioms PolyMul.correct_of_coefficients
+#print axioms PolyMul.nist6_product_count
+#print axioms PolyMul.nist7_product_count
+#print axioms PolyMul.nist8_product_count
+#print axioms PolyMul.nist6_correct
+#print axioms PolyMul.nist7_correct
+#print axioms PolyMul.nist8_correct

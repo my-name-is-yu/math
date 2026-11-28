@@ -1,0 +1,4 @@
+*.olean
+*.ilean
+__pycache__/
+/research/poly8/.rank-runs/
