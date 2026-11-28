@@ -161,6 +161,7 @@ g++ -std=c++20 -O3 rank_span.cpp -o "$work/profile-span"
 cmp "$work/generated-profile-cuts.txt" proofs/rank7-profile-cuts.txt
 "$py" -B verify_profile_cuts.py "$work/profile-span"
 "$py" -B verify_local_escapes.py
+"$py" -B verify_input_comparisons.py
 "$py" -B right_separator_sat.py --cnf "$work/right-choices.cnf" --proof "$work/right-choices.drat"
 check_drat "$work/right-choices.cnf" "$work/right-choices.drat"
 "$py" -B verify_rank7_flats.py

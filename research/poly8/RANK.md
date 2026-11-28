@@ -623,7 +623,7 @@ python3 -B bilinear_sat.py 7 21 --mark-product 54 91 --conflicts 20000
 
 The sixteen marked-slot certificates yield 45 rules on a projected left
 form and an active-slot budget. Two profiles satisfy every one-slot test
-through dimension three. An input-pair obstruction and a 32-functional
+through dimension three. An input-pair obstruction and a 20-comparison
 DRAT certificate exclude their respective joint completions. The
 scope, count formula and reproduction commands are given in
 [Reusable restrictions on left profiles](PROFILE_CUTS.md).

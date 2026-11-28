@@ -13,8 +13,8 @@ from verify import read_terms
 from verify_extensions import bit_vector
 from verify_local_escapes import outer, profiles
 from verify_profile_cuts import read_cuts, remaining
-from verify_rank7 import members, require
-from verify_rank7_flats import slices
+from verify_rank7 import members, multiply, require
+from verify_rank7_flats import echelon, slices
 
 
 def odd(a,b):
@@ -22,11 +22,23 @@ def odd(a,b):
 
 
 def separators():
-    rows = [int(l,16) for l in Path("proofs/rank7-repeat-separators.txt").read_text().splitlines()]
+    rows = []
+    left, right = [], []
+    single = 0
+    for line in Path("proofs/rank7-repeat-separators.txt").read_text().splitlines():
+        a,b,c,d = map(int,line.split())
+        require(0<a<128 and 0<b<128 and 0<=c<128 and 0<=d<128 and
+                ((c==d==0) or (c and d and c!=a and d!=b)), "invalid comparison")
+        require(multiply(a,b) != multiply(c,d), "true products agree")
+        rows.append(outer(a,b) ^ outer(c,d))
+        single += c == 0
+        left.extend((a,c))
+        right.extend((b,d))
+    require(len(echelon(left)) == len(echelon([*left,6,10,32])) == 3 and
+            len(echelon(right)) == len(echelon([*right,3,5,9,16,32])) == 5, "wrong comparison domains")
+    require(len(set(rows)) == len(rows) == 20 and single == 12, "incomplete comparison list")
     goals = slices(tuple(1 << i for i in range(7)))
-    require(len(set(rows)) == len(rows) == 32 and
-            all(0<z<1<<49 and any(odd(h,z) for h in goals) for z in rows),
-            "invalid or trivial separator")
+    require(all(any(odd(h,z) for h in goals) for z in rows), "trivial separator")
     return rows
 
 
@@ -70,7 +82,7 @@ def main():
         sat = solver.solve()
         if not sat and args.proof:
             args.proof.write_text("\n".join(solver.get_proof() or ["0"])+"\n")
-    print(f"{cnf.nv} right choices, {len(cnf.clauses)} clauses, 32 separators: "
+    print(f"{cnf.nv} right choices, {len(cnf.clauses)} clauses, {len(checks)} input comparisons: "
           f"{'SAT' if sat else 'UNSAT'}")
     if args.forms is None:
         require(not sat, "repeated profile passed the saved separations")

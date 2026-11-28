@@ -62,7 +62,7 @@ three-dimensional left input spaces. For each slot and domain the
 augmented target has a cover of size at most the number of active slots.
 The zero domain is automatic.
 
-The [2,979 explicit local covers](proofs/rank7-local-covers.txt) use 2,580
+The [3,018 explicit local covers](proofs/rank7-local-covers.txt) use 2,580
 representative domains. Their factors are encoded as $128c+v$ in hex.
 The verifier enumerates actual subspaces from all independent two- and
 three-element bases, checks the transformed matrices against the actual
@@ -71,6 +71,11 @@ cover uses fewer slots than the budget, the designated product can be
 appended. On a line the whole matrix space has a seven-element elementary
 basis. As a joint positive control the same code projects all 22 products
 of the NIST scheme and checks all restricted slices against their span.
+
+For the repeated profile the same fixed assignment also passes all
+16,129 nonzero input-pair tests. At every pair $(a,b)$ at least one
+chosen product is 1. This simultaneously enforces every rank-one
+linear functional on the two-input matrix space that hits an output.
 
 The local covers may differ between slots. These examples prove that the
 whole collection of single-slot tests through dimension three, even with
@@ -93,9 +98,30 @@ factors, including repeated factors, and arbitrary outputs.
 | Left profile | Certificate of failure |
 | --- | --- |
 | Distinct | Input masks $a=108$, $b=40$ have carryless product 3808. In every slot active on $a$, every possible right partner vanishes on $b$. |
-| 127 twice | For each of [32 functionals](proofs/rank7-repeat-separators.txt) a coefficient slice has odd pairing. Requiring at least one hit for each functional and exactly one right choice per slot gives a 405-variable, 12,439-clause CNF. A regenerated DRAT proves UNSAT. The two occurrences of 127 have separate choices. |
+| 127 twice | [20 input comparisons](proofs/rank7-repeat-separators.txt) require the selected product bits to distinguish $(a,b)$ from $(c,d)$ whenever $ab\ne cd$. Twelve compare against zero and eight compare two nonzero pairs. Together with exactly one choice per slot they give a 405-variable, 12,427-clause CNF and a checked DRAT. The two occurrences of 127 have separate choices. |
 
-A second complete check on the repeated profile visits 671 nodes and 456
+Each comparison is the functional $a b^T+c d^T$, of rank at most two.
+For example, input pairs (12,32) and (32,5) give distinct polynomial
+products, 384 and 160. Some selected product bit must distinguish them
+or no output recombination can give both values. All 20 comparisons
+use the left three-space spanned by 6, 10, 32 and the right five-space
+spanned by 3, 5, 9, 16, 32. The antecedent restricts right choices using
+the certified rows on other domains. In fact the repeated left multiset
+alone admits a [single assignment on this three-space](proofs/rank7-repeat-three-space.txt)
+that spans all 13 restricted slices even with the full right input space.
+The positive verifier checks this additional control directly.
+
+Eleven of the 68 local rows already suffice for these comparisons, leaving
+738 possible right choices summed over the slots. An independent checker
+evaluates every product directly on the input pairs. In a given slot,
+a choice that distinguishes a superset of comparisons can replace one
+that distinguishes fewer. Sixteen slots have one maximal pattern each.
+The other five have 3, 7, 7, 7 and 11 patterns. Among their 11,319
+combinations at most 19 comparisons hold, and each of the 20 possible
+single omissions is attained. This proves irredundancy for this particular
+list and these eleven rows.
+
+A separate complete check on the repeated profile visits 671 nodes and 456
 terminal exclusions. For each slot it reduces all output slices modulo the
 span of the possible matrices of the other slots. Two distinct nonzero
 residues cannot be supplied by one slot over F₂. A unique nonzero residue
@@ -119,12 +145,13 @@ python3 -B profile_cuts.py derive /tmp/p7-quotient > /tmp/p7-cuts.txt
 cmp /tmp/p7-cuts.txt proofs/rank7-profile-cuts.txt
 python3 -B verify_profile_cuts.py /tmp/p7-span
 python3 -B verify_local_escapes.py
+python3 -B verify_input_comparisons.py
 python3 -B right_separator_sat.py --cnf /tmp/p7.cnf --proof /tmp/p7.drat
 drat-trim /tmp/p7.cnf /tmp/p7.drat -w
 ```
 
 To test a new multiset, pass each slot, including repeated forms, to
-`python3 -B profile_cuts.py apply`. To test the 32 common functionals
+`python3 -B profile_cuts.py apply`. To test the 20 simultaneous input comparisons
 with the 68 joint rows, pass the list to `python3 -B right_separator_sat.py
 --forms`. Satisfying these necessary conditions leaves the coefficient
 span to be checked. The parent suite also runs the full proper-space

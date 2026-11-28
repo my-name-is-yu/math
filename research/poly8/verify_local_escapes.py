@@ -93,6 +93,18 @@ def check():
     check_actions()
     examples = profiles()
     check_singletons(examples)
+    left, right = examples[1]
+    for a in range(1,128):
+        active = [v for u,v in zip(left,right) if (a & u).bit_count()%2]
+        require(all(any((b & v).bit_count()%2 for v in active) for b in range(1,128)),
+                "all products vanish on a nonzero input pair")
+    print("one fixed repeated-profile assignment hits all 16,129 nonzero input pairs")
+    parts = Path("proofs/rank7-repeat-three-space.txt").read_text().strip().split("|")
+    domain, partners = [tuple(map(int,part.split())) for part in parts]
+    require(domain == (6,10,32) and len(partners) == len(left) and
+            all(0 < v < 128 for v in partners), "invalid common-domain control")
+    span = echelon(outer(project(domain,u),v) for u,v in zip(left,partners))
+    require(all(not reduce_vector(h,span) for h in slices(domain)), "incomplete common-domain span")
     _, terms = read_terms("nist7.txt")
     nist = [(bit_vector(u), bit_vector(v)) for u,v,_ in terms]
     for a in range(1,128):
