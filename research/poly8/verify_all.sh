@@ -147,6 +147,9 @@ g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o "$work/quotient"
 "$py" -B verify_rect67.py "$work/quotient" "$work/profiles"
 g++ -std=c++20 -O3 -march=native verify_rank7_sets.cpp -o "$work/sets"
 "$py" -B verify_rank7_sums.py "$work/quotient" --set-checker "$work/sets"
+g++ -std=c++20 -O3 rank_span.cpp -o "$work/profile-span"
+"$py" -B verify_rank7_pairs.py "$work/profile-span"
+"$py" -B verify_rank7_marked.py "$work/profile-span"
 "$py" -B transfer_rank_bounds.py
 printf 'Rank certificates: %s seconds\n' "$((SECONDS-start))"
 

@@ -324,7 +324,7 @@ python3 -B transfer_rank_bounds.py --wang-p7 /tmp/wang-p7.pb.txt
 
 Let $S$ be a subspace of the seven-dimensional left input. Let $H_S$ be the
 span of the thirteen coefficient matrices of multiplication on
-$S\\times \\mathbb F_2[x]_{<7}$, with the listed polynomial basis of $S$
+$S\times \mathbb F_2[x]_{<7}$, with the listed polynomial basis of $S$
 as row coordinates. A budget $r$ is feasible exactly when $H_S$ lies in
 the span of at most $r$ rank-one matrices. For the sizes used below, any
 such basis can be extended to $r$ independent rank-one matrices in the
@@ -337,9 +337,9 @@ For each proper subspace $D$ of $S$, a left form in its annihilator
 kills its term on $D$. If $L(D)$ has already been proved, the total number
 of forms in that annihilator is at most $r-L(D)$. These inequalities apply
 simultaneously to the same multiset. The initial bound is the dimension of
-the product span $D\\cdot\\mathbb F_2[x]_{<7}$. For a plane, the three
+the product span $D\cdot\mathbb F_2[x]_{<7}$. For a plane, the three
 nonzero inputs each give an injective map of rank seven. Each nonzero left
-form is active on two of those inputs, so $2r\\ge21$.
+form is active on two of those inputs, so $2r\ge21$.
 
 The certificate proceeds by increasing input dimension. At each record
 the verifier subtracts the forced multiplicities and enumerates subsets
@@ -374,19 +374,19 @@ python3 -B verify_rank7.py proofs/rank7-restrictions.txt --self-test
 python3 -B verify.py --self-test nist7.txt
 ```
 
-Applying the same two-place restriction to $P_8$ and the verified seven-term lower bound gives $R(P_8)\ge22$. The left restriction at zero and the right restriction at infinity discard two independent evaluation products and leave an isomorphic copy of $P_7$. The elementary identities for both restrictions are checked by `transfer_rank_bounds.py`.
+Using this intermediate seven-term lower bound, the same two-place restriction gives $R(P_8)\ge22$. The left restriction at zero and the right restriction at infinity discard two independent evaluation products and leave an isomorphic copy of $P_7$. The elementary identities for both restrictions are checked by `transfer_rank_bounds.py`.
 
 ## Six by seven and the form of a twenty-term algorithm
 
 For the ordinary rectangular product on six left and seven right coefficients
 the general rank is at least 19. The proof uses the following checks.
 
-1. Embed the six-dimensional left input into $P_7$ by $a\\mapsto xa$.
+1. Embed the six-dimensional left input into $P_7$ by $a\mapsto xa$.
    Multiplication by $x$ on the output is injective, so the seven-term
    certificate supplies lower bounds for restrictions of this rectangle.
 2. For 67 additional representatives compute the actual output span $H$
    after restriction and partition all rank-one matrices by their coset
-   modulo $H$. To test budget $r$, set $s=r-\\dim H$. An independent family
+   modulo $H$. To test budget $r$, set $s=r-\dim H$. An independent family
    of at most $r$ rank-one matrices can be extended up to $r$ within the
    ambient matrix space. A successful space of dimension $r$ projects onto
    an $s$-dimensional quotient. All rank-one points in the zero coset span
@@ -405,12 +405,12 @@ the general rank is at least 19. The proof uses the following checks.
    replay. Independent ascending and descending enumerations give 2,108
    profiles with no repeated evaluation and 265 with one. There are zero
    with two or three. The descending verifier checks 215,410,896 nodes.
-4. Suppose a left subspace $D$ activates exactly $h=\\dim(D\\cdot V)$ terms.
+4. Suppose a left subspace $D$ activates exactly $h=\dim(D\cdot V)$ terms.
    Their restricted product matrices must form a basis for its $h$-dimensional
-   coefficient matrix space. Their output vectors must also span $D\\cdot V$
+   coefficient matrix space. Their output vectors must also span $D\cdot V$
    and form a basis there. Thus for each active left form $u$ the right form
-   $v$ satisfies $(u|_D)\\otimes v\\in H_D$, and its output belongs to
-   $D\\cdot V$. Intersect these necessary spaces for every tight $D$. If
+   $v$ satisfies $(u|_D)\otimes v\in H_D$, and its output belongs to
+   $D\cdot V$. Intersect these necessary spaces for every tight $D$. If
    $u$ occurs $j$ times, each intersection must have dimension at least
    $j$. The independent checker tests all 127 possible right forms directly
    against the restricted coefficient matrices. It eliminates 1,436
@@ -418,7 +418,7 @@ the general rank is at least 19. The proof uses the following checks.
    tests determines the counts for the two reasons.
 
 If a $P_7$ algorithm of rank 20 contains two products with the same left
-form $u$, restricting to $\\ker u$ gives at most 18 products. At an
+form $u$, restricting to $\ker u$ gives at most 18 products. At an
 evaluation point this restricted tensor is the rectangular product just
 checked. Every other hyperplane also has rank at least 19. Thus the left
 forms are pairwise distinct. The same argument applies independently to
@@ -440,7 +440,7 @@ Assume a normalized rank-20 product basis for $P_7$. The rectangular result
 and the other 124 hyperplane bounds make its twenty left forms distinct.
 Three are the evaluations at zero, one and infinity. Write $A$ for the
 remaining 17. For every dual subspace $E$ its capacity is
-$20-L(E^\\perp)-|E\\cap\\{1,64,127\\}|$. These bounds hold simultaneously
+$20-L(E^\perp)-|E\cap\{1,64,127\}|$. These bounds hold simultaneously
 and also hold independently on the right.
 
 A supplement to the first certificate raises the bounds at 1,172 orbit
@@ -448,14 +448,14 @@ representatives by searching all possible quotient spaces as above. It
 raises 18 further bounds by the one-sided multiset checker. The verifier
 reconstructs every forbidden subset of at most four forms from the resulting
 capacities. Among distinct non-evaluation forms exactly one zero-sum triple
-survives, $\\{54,91,109\\}$, along with 1,004 possible zero-sum quadruples.
+survives, $\{54,91,109\}$, along with 1,004 possible zero-sum quadruples.
 These counts describe necessary conditions. Reversal and translation
 partition the quadruples into 187 explicitly verified orbits.
 
-There are $\\binom{17}{2}=136$ unordered pairs in $A$. The sums are nonzero.
+There are $\binom{17}{2}=136$ unordered pairs in $A$. The sums are nonzero.
 A sum in $A$ must be one of the three elements of the allowed triple.
 Thus there are at most $127-17+3=113$ different sums. A value of
-multiplicity $m$ produces $\\binom m2\\ge m-1$ pair collisions, giving at
+multiplicity $m$ produces $\binom m2\ge m-1$ pair collisions, giving at
 least 23 collisions. Two different pairs with the same sum have four
 distinct vertices. Every resulting zero-sum quadruple accounts for exactly
 three collisions. Hence $A$ contains at least eight allowed quadruples.
@@ -471,9 +471,9 @@ without a 17-set. A separate ascending search used connected components
 with at least four quadruples and checked 154,586,818 nodes, also returning
 zero. The packaged checker uses only the intersecting-pair argument.
 
-This proves $21\\le R(P_7)\\le22$. Applying the two-place restriction to
-$P_8$ gives $R(P_8)\\ge23$; the corresponding one-place restriction gives
-$R(7\\times8)\\ge22$. The coefficient identities for that transfer are
+This proves $21\le R(P_7)\le22$. Applying the two-place restriction to
+$P_8$ gives $R(P_8)\ge23$. The corresponding one-place restriction gives
+$R(7\times8)\ge22$. The coefficient identities for that transfer are
 checked in widths two through eight. No new eight-term construction is
 needed for this consequence.
 
@@ -489,3 +489,60 @@ The separate rectangular replay is required for the distinctness step.
 The repository verification command runs it before this check. To split
 the final set search, use `--emit /tmp/poly7-sets.in` and pass disjoint
 half-open orbit-index ranges to the binary, covering $[0,187)$.
+
+### Fixed profile pairs at 21 products
+
+The file `proofs/rank7-21-profiles.txt` lists sixteen 21-slot input
+profiles. For each ordered pair, the witness file supplies a basis of a
+three-dimensional left input space for each of the six right orientations.
+The checker enumerates all $16^2\cdot6=1,536$ cases. To build a restricted
+problem, it projects the left forms to the indicated domain and counts the
+slots with nonzero projection. For each distinct nonzero projected form
+it permits the outer product with **every** right form of the specified
+profile. A true decomposition would span the restricted output slices
+with at most the active-slot count from this pool. The quotient-space
+checker exhausts the candidate spaces and rejects all 1,536 cases. This
+allows arbitrary output vectors and all matchings between the two inputs.
+Two restrictions of the known 22-slot scheme pass the same test.
+
+```sh
+cd research/poly8
+g++ -std=c++20 -O3 rank_span.cpp -o /tmp/poly7-profile-span
+python3 -B verify_rank7_pairs.py /tmp/poly7-profile-span
+```
+
+These sixteen profiles sample the one-sided search at 21 products. Their
+exclusion as pairs leaves the general seven-term interval at 21–22.
+
+### One marked product with arbitrary right factors
+
+A decomposition having a left profile $F$ must assign a nonzero right form
+$v$ to every occurrence of each $u$ in $F$. On a left input domain $D$,
+write $a$ for the number of slots that are still active and $H_D$ for the
+span of the coefficient matrices. The active products must span a space
+containing both $H_D$ and $(u|_D)\otimes v$. Thus, if these augmented
+targets cannot be covered by $a$ rank-one matrices, this particular $v$ is
+excluded. The domain may depend on $v$.
+
+For each of the sixteen saved left profiles, the certificate marks one
+left form and partitions its 127 possible right partners among domain
+witnesses. Every test permits **all 889 rank-one matrices** on the
+three-by-seven restricted input. The checker independently enumerates
+the quotient spaces without a search budget. All 2,032 tests are
+infeasible. Consequently every one of these sixteen left profiles is
+impossible with arbitrary right forms and arbitrary outputs. The sixteen
+profiles do not exhaust the general rank-21 problem.
+
+The file format is a profile index, the marked left form, three binary
+polynomial basis vectors in decimal, and a hexadecimal mask with bit $v$
+set for each right form covered by the row. The checker verifies that the
+masks partition exactly 1 through 127, using the same marked form on all
+rows of a profile. It also accepts three restrictions of the known 22-term
+scheme and checks 27 decisions at two terms against direct enumeration
+of the subsets of nine candidate products.
+
+```sh
+cd research/poly8
+g++ -std=c++20 -O3 rank_span.cpp -o /tmp/poly7-profile-span
+python3 -B verify_rank7_marked.py /tmp/poly7-profile-span
+```

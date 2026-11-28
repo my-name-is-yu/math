@@ -289,9 +289,9 @@ def main():
     args = parser.parse_args()
     from pysat.solvers import Solver
 
-    if not 2 <= args.n <= 6 or args.rank < 3 or args.conflicts < 0 or not 0 <= args.asym_min <= 5:
+    if not 2 <= args.n <= 7 or args.rank < 3 or args.conflicts < 0 or not 0 <= args.asym_min <= 5:
         parser.error("unsupported problem size or limits")
-    if args.right_size is not None and not 2 <= args.right_size <= 6:
+    if args.right_size is not None and not 2 <= args.right_size <= 7:
         parser.error("invalid right size")
     if args.wang and args.right_size not in (None, args.n) and (args.n, args.right_size) != (5, 6):
         parser.error("rectangular Wang inequalities are provided for 5×6")

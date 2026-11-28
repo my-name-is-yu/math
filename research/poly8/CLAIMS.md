@@ -66,6 +66,8 @@ prints its own elapsed times.
 
 | Level | Claim or finite coverage check | Reproduce | Observed time |
 | --- | --- | --- | ---: |
+| C | Each of the sixteen listed left profiles at length 21 is infeasible even with arbitrary right forms and outputs. | `python3 -B verify_rank7_marked.py /tmp/poly7-profile-span` after compiling `rank_span.cpp`. The 2,032 tests cover every partner for a marked slot, with 27 two-term controls and three 22-slot controls. [Construction and scope](RANK.md#one-marked-product-with-arbitrary-right-factors) | about 20 s |
+| C | All 1,536 oriented pairs of the sixteen listed seven-term profiles at length 21 fail a three-dimensional span test, allowing every slot pairing. | `python3 -B verify_rank7_pairs.py /tmp/poly7-profile-span` after compiling `rank_span.cpp`. [Scope and controls](RANK.md#fixed-profile-pairs-at-21-products) | 14 s |
 | C | The six-term Wang table covers 2,825 subspaces, with all 547 orbit proofs valid and rank at least 16 for the unrestricted tensor. An increased base-case claim is rejected. | `python3 -B verify_wang_p6.py proofs/wang/cert_full_q02_n06.pb.txt proofs/wang/cert_full_q02_n06.btp --self-test` | 1.2 s |
 | C | The four anchor-duplicate counts exhaust rank16 profiles, with counts 3,042, 102, 5, 0. The output-space filter and two remaining orientations independently exclude rank16. | `g++ -std=c++20 -O3 -march=native verify_profiles.cpp -o /tmp/check-poly6 && python3 -B verify_rank6.py /tmp/check-poly6` | 27 s for the check |
 | C | Evaluation anchors, the rank-preserving action, and the local wedge catalogue satisfy the finite normalization checks. | `python3 -B minimum_word_cases.py 6 && python3 -B verify_normalization.py` | about 1 s |

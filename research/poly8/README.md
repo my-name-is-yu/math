@@ -10,6 +10,8 @@ satisfies all 637 coefficient identities. For the lower bound, every
 hypothetical 20-product basis would need 17 distinct non-evaluation forms
 on each side. Their allowed pair sums rule out all such sets. The
 six-by-seven rectangular product has general rank at least 19.
+Restricting the eight-term product at two distinct evaluation points gives
+**23–26** for its general rank.
 [Seven-term proof](RANK.md#excluding-twenty-products-by-pair-sums) ·
 [Rectangular proof](RANK.md#six-by-seven-and-the-form-of-a-twenty-term-algorithm)
 
