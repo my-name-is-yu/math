@@ -71,3 +71,10 @@ printf '%s\n' "$output"
 for theorem in same_radicals seven_is_exception; do
   grep -Fxq "'SevenInputLifts.RadicalTwins.$theorem' depends on axioms: [propext, Quot.sound]" <<< "$output"
 done
+
+output=$(lean local-cover/RadicalFrame.lean)
+printf '%s\n' "$output"
+for theorem in star_values_agree star_sums one_star_test; do
+  grep -Fxq "'SevenInputLifts.RadicalFrame.$theorem' depends on axioms: [propext, Quot.sound]" <<< "$output"
+done
+grep -Fxq "'SevenInputLifts.RadicalFrame.no_six_from_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]" <<< "$output"
