@@ -228,8 +228,8 @@ convergence or conflict limit enters this exclusion.
 2. **Find all one-sided profiles.** Suppose there is a 16-term
    decomposition. Normalize it to contain the three rank-one evaluation
    products by the basis exchange above. The capacity of a dual
-   subspace $E$ is $16-L(E)$, because a term with first form in
-   (E) disappears when the input is restricted to $E^\perp$.
+   subspace $E$ is $16-L$E$$, because a term with first form in
+   $E$ disappears when the input is restricted to $E^\perp$.
    In particular, the point capacities are 1 at all non-anchor forms
    and 2 at the three anchors. The symmetry action is transitive on each
    size of the subset of duplicated anchors. Thus independently on
@@ -290,3 +290,31 @@ The separate pair DRAT replay adds pinned PySAT and drat-trim. The included
 Wang certificates are distributed under their original MIT license.
 [Upstream proof commit](https://github.com/wcgbg/tensor-rank-lower-bound/tree/9db3d215267932ba3e8801a10655a2d538ed13d8/certs/full) ·
 [Upstream license](proofs/wang/LICENSE)
+
+## Transfer to seven-term restrictions
+
+Let $E$ be a constraint subspace in the left dual of $P_7$, and write
+$S=E^\perp$. Choose distinct rational evaluation places (p,qin{0,1,\infty}).
+In the span of the output slices of multiplication restricted to $S$,
+each available evaluation is a rank-one matrix. The points $p$ and $q$
+give independent such matrices if both are nonzero on $S$, because
+their right evaluation forms are independent. Basis exchange includes
+each available one among the products. Restricting the left input to
+the kernel at $p$ and the right input to the kernel at $q$ removes
+these products. Dividing the two inputs by their respective homogeneous
+linear factors identifies the remaining tensor with a left restriction
+of $P_6$, with output multiplied by the product of the factors.
+
+For the full $P_7$ this gives $17+2=19$ from the rank proof here.
+For $6\times7$ use only the right restriction and one evaluation
+product to obtain $17+1=18$. Across the P7 restriction spaces, the
+same argument gives a one-unit gain over Wang v11 at exactly 594 entries
+using the original six-term table at the other constraints. The
+improvements by codimension are 3 at 1, 42 at 3, 300 at 4, and 249 at 5.
+The full seven-term bound remains 19 in this comparison.
+
+```sh
+python3 -B transfer_rank_bounds.py
+curl -fsSL 'https://media.githubusercontent.com/media/wcgbg/tensor-rank-lower-bound/9db3d215267932ba3e8801a10655a2d538ed13d8/certs/full/cert_full_q02_n07.pb.txt' -o /tmp/wang-p7.pb.txt
+python3 -B transfer_rank_bounds.py --wang-p7 /tmp/wang-p7.pb.txt
+```

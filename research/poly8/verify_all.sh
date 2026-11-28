@@ -142,6 +142,7 @@ pair_proofs=("$work/pairs/"*.drat)
 for proof in "${pair_proofs[@]}"; do
   check_drat "${proof%.drat}.cnf" "$proof"
 done
+"$py" -B transfer_rank_bounds.py
 printf 'Rank-6 certificate: %s seconds\n' "$((SECONDS-start))"
 
 printf '\n== Independent finite span checks ==\n'

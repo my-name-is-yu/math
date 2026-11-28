@@ -6,7 +6,7 @@ on:
       - 'lean-toolchain'
       - '.github/workflows/poly8-verify.yml'
   push:
-    branches: [main]
+    branches: [main, research/poly8-rank25]
     paths:
       - 'research/poly8/**'
       - 'lean-toolchain'

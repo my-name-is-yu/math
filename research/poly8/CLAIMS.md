@@ -69,6 +69,7 @@ prints its own elapsed times.
 | C | The 8-term fixed $R,E$ have XOR complexity at least39 and75, respectively. They are achieved with 52 and89 XORs here. | `linear_exact_sat.py` and drat-trim check transpose budgets27 and38 in `verify_all.sh`. [Transposition argument](LINEAR.md#sat-による固定行列のゲート下界) | included in the 28 s SAT group |
 | C | With three improved recurrences and the same catalogued inputs, 233 of 512 sizes improve versus the matched baseline. Of 107 sizes with comparison data, 41 improve over both the table and that baseline. | `python3 -B gate_bounds.py --output /tmp/gates.csv && cmp /tmp/gates.csv gates_to_512.csv` | under 1 s |
 | C | The individual 96/128 circuits have their stated counts and coefficients. | `python3 -B verify_published_blocks.py /path/to/BinPolMult.tar.gz`, with the checker’s archive SHA-256. | under 1 s |
+| C | From the six-term result, one obtains the lower bounds 18 for 6×7 and 19 for 7×7. The restriction transfer improves 594 entries of Wang's 7-term table. | `python3 -B transfer_rank_bounds.py`; use `--wang-p7` with the pinned comparison data to reproduce the count. [Transfer argument and data](RANK.md#transfer-to-seven-term-restrictions) | under 3 s |
 | C | The previously listed 6-, 7-, and 8-term seeds exclude improvements with at most two external quotient directions. | The final span checks in `verify_all.sh`. [Scope and arguments](METHOD.md) | several minutes |
 
 The SAT proofs certify their exact CNFs. Coverage for the whole six-term
