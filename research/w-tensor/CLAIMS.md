@@ -10,6 +10,10 @@ For $L_i=1$ a single weight per node reproduces every coefficient through degree
 
 For $m≥1$, $n≥1$, and $δ_i≥0$, the product of the degree-$2n+δ_i$ Dicke tensors of weight $n$ has ordinary and partially symmetric rank $(n+1+\sum_iδ_i)(n+1)^{m-1}$. The result is over every algebraically closed field of characteristic zero, with all original modes separate. `WTensor.BinaryBlock.repeated_dicke_rank` also gives attainment in the explicit predicate `HasBlockPowers`. Its axiom report is `[propext, Classical.choice, Quot.sound]`. [Rank definitions and equality](lean/BinaryCyclicRank.lean)
 
+The product of two binary forms of degrees $2n+δ_i$ with arbitrary coefficients through weight $n$, nonzero weight-$n$ entries, and higher entries zero has ordinary and partially symmetric ranks $(n+1)(n+1+δ_1+δ_2)$ when $n≥1$ and both $δ_i≥n$. The weights are derived from the original input jets, including repeated forms, over every algebraically closed characteristic-zero field. `WTensor.BinaryBlock.jet_pair_rank`, `WTensor.BinaryCover.jet_pair_weights`, `WTensor.BinaryCover.jet_sheet_rule`, `WTensor.BinaryCover.sheet_quotient_coeff` and `WTensor.BinaryCover.diagonal_average` each print `[propext, Classical.choice, Quot.sound]`. [Construction and proof](BINARY_FIBER_POINTS.md)
+
+For general coprime input pencils, the affine fiber product over the base line is reduced. The graph of $yE=x$ over a reduced ring with $(x,y)=(1)$ is the localization at $y$ and its further localizations are reduced. `WTensor.BinaryCover.grid_detects`, `pencilOf_goodTimes`, `coordinateRing_reduced`, `graphEquivAway` and `graph_localization_reduced` (all in that namespace) print `[propext, Classical.choice, Quot.sound]`. The general closed-fiber conclusion remains P. [Lean](lean/BinaryReduced.lean)
+
 ## L · Ordinary rank
 
 Let `Basis m` be the finite coordinate set for mode `m`. A tensor is a function `((m : Mode) → Basis m) → K`. Its ordinary rank is the least natural number `r` satisfying this Lean predicate.
@@ -141,6 +145,7 @@ After `lake build`, run `lake env lean research/w-tensor/lean/BinaryQuadrature.l
 
 | Checked claim | Command | Time |
 |---|---|---:|
+| Two identical sextics with weight entries $(3,2,1,0,0,0,0)$ have a 21-term algebraic table. All 4,096 entries, simple nodes, and Gram block ranks $(9,3,3,3,3)$ are checked by rational matrices. [Certificate](certificates/cyclic_sextics.json) | `python3 -B research/w-tensor/check_cyclic_sextics.py` | 0.18 s |
 | Two pairs of affine pencils give identical determinant and resultant polynomials. Degrees 13 and 8 correspond to 13 and 6 distinct base values respectively. A single-pencil fiber has length 2 at both tested parameters and has just one geometric point at the critical parameter. | `python3 -B research/w-tensor/check_binary_cover.py` | 0.50 s |
 | For a degree $(6,5,2)$ product with 13 separated modes, an 84-term nonsymmetric rational decomposition yields one common Gram matrix with block ranks $(18,6,6,6)$. All 8,192 coordinates and all off-diagonal entries are checked. | `python3 -B research/w-tensor/check_binary_gram.py` | 0.12 s |
 | The affine quadrature checker derives Jacobian weights and certifies the separate cubic cube (20 tuples) and two identical-octic tables (32 tuples each) by all 64 or 81 block-weight classes. | `python3 -B research/w-tensor/check_quadrature.py` | 0.58 s |

@@ -14,6 +14,8 @@ The middle value answers Chen–Friedland's Open Problem 16(3). Their Lemma 15 t
 
 A uniform Lean equality also covers products of Dicke tensors having the same smaller exponent $n≥1$. For any number $m$ of blocks of degrees $2n+δ_i$, both the separate-mode ordinary rank and the partially symmetric rank equal $(n+1+\sum_iδ_i)(n+1)^{m-1}$ over algebraically closed fields of characteristic zero. The proof counts distinct ordered tuples and checks one weight per tuple for every coefficient. [Verification levels and scope](research/w-tensor/CLAIMS.md)
 
+For two binary forms of degrees $d_1,d_2≥3n$, with arbitrary weight entries through $n≥1$, nonzero weight-$n$ entries and higher entries zero, Lean also checks equality of both ranks at $(n+1)(d_1+d_2-3n+1)$. This includes forms with several independent lower coefficients. The common weights come from their coefficients. [Node and weight proof](research/w-tensor/BINARY_FIBER_POINTS.md)
+
 ## Reproduce
 
 Install Elan, Git, Bash, Python 3.12, and a C++20 compiler. Run these commands from a checkout.

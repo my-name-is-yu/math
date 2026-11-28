@@ -28,6 +28,17 @@ theorem HasBlockPowers.ordinary {I : Type*} [Fintype I] (bs : I → BinaryBlock 
   intro s _
   rw [Finset.prod_mul_distrib,Finset.prod_ite_eq',if_pos (Finset.mem_univ m),Fintype.prod_sigma]
 
+theorem ranks_of_blockPowers {I : Type*} [Fintype I] (bs : I → BinaryBlock K)
+    [Nonempty ((i : I) × (bs i).Slot)] {N : ℕ} (upper : HasBlockPowers bs N)
+    (bound : N ≤ ordinaryRank (productTensor bs)) :
+    ordinaryRank (productTensor bs)=N ∧ blockPowerRank bs=N := by
+  have exactRank := le_antisymm (Nat.sInf_le (s := {r | HasOrdinaryDecomposition (productTensor bs) r})
+    (upper.ordinary bs)) bound
+  have minimal := Nat.sInf_mem (s := {r | HasBlockPowers bs r}) ⟨N,upper⟩
+  exact ⟨exactRank,le_antisymm (Nat.sInf_le (s := {r | HasBlockPowers bs r}) upper)
+    (bound.trans (Nat.sInf_le (s := {r | HasOrdinaryDecomposition (productTensor bs) r})
+      (HasBlockPowers.ordinary bs minimal)))⟩
+
 /-- The original divided-power coefficient array of a Dicke block has one
     at weight n and zero at every other weight, in 2n+δ separate slots. -/
 def dickeBlock (K : Type*) [Field K] (n δ : ℕ) : BinaryBlock K :=
@@ -54,13 +65,13 @@ def dickeBlock_chart {n : ℕ} (hn : 0<n) (δ : ℕ) : (dickeBlock K n δ).Apola
     intro _
     exact ⟨0,X^(n-1),by simp [← pow_add,show 2+(n-1)=n+1 by omega]⟩
 
-private def ones {J : Type*} [Fintype J] (q : J → Bool) := (Finset.univ.filter fun j => q j).card
+def bitWeight {J : Type*} [Fintype J] (q : J → Bool) := (Finset.univ.filter fun j => q j).card
 
-private theorem powers_of_bits {J M : Type*} [Fintype J] [CommMonoid M] (q : J → Bool) (z : M) :
-    (∏ j, if q j then z else 1) = z^ones q := by
+theorem powers_of_bits {J M : Type*} [Fintype J] [CommMonoid M] (q : J → Bool) (z : M) :
+    (∏ j, if q j then z else 1) = z^bitWeight q := by
   classical
   rw [Finset.prod_ite]
-  simp [ones]
+  simp [bitWeight]
 
 /-- Both ranks are attained by the same N ordered points. The kernel checks
     the lower certificate against the original coefficient arrays. -/
@@ -76,7 +87,7 @@ theorem repeated_dicke_rank [IsAlgClosed K] [CharZero K] {I : Type*} [Fintype I]
   obtain ⟨pts,w,_,table⟩ := BinaryCover.repeated_monomial_weights (K := K) (Nat.succ_pos n) δ
   have upper : HasBlockPowers bs N := by
     refine ⟨w,fun s i bit => if bit then pts s i else 1,fun p => ?_⟩
-    let j (i : Option I) := ones (fun k : (bs i).Slot => p ⟨i,k⟩)
+    let j (i : Option I) := bitWeight (fun k : (bs i).Slot => p ⟨i,k⟩)
     have hj (i : Option I) : j i ≤ 2*((n+1)-1)+δ i := by
       have h := Finset.card_filter_le Finset.univ (fun k : (bs i).Slot => p ⟨i,k⟩ = true)
       apply h.trans
@@ -103,12 +114,7 @@ theorem repeated_dicke_rank [IsAlgClosed K] [CharZero K] {I : Type*} [Fintype I]
     simp only [bs,dickeBlock,Finset.prod_const,Finset.card_univ,Fintype.card_option,card] at lower
     change (n+1+∑ i,δ i)*(n+1)^Fintype.card I ≤ _
     rwa [add_mul,Finset.sum_mul,← pow_succ']
-  have exactRank := le_antisymm (Nat.sInf_le (s := {r | HasOrdinaryDecomposition (productTensor bs) r})
-    (upper.ordinary bs)) bound
-  have minimal := Nat.sInf_mem (s := {r | HasBlockPowers bs r}) ⟨N,upper⟩
-  exact ⟨upper,exactRank,le_antisymm (Nat.sInf_le (s := {r | HasBlockPowers bs r}) upper)
-    (bound.trans (Nat.sInf_le (s := {r | HasOrdinaryDecomposition (productTensor bs) r})
-      (HasBlockPowers.ordinary bs minimal)))⟩
+  exact ⟨upper,ranks_of_blockPowers bs upper bound⟩
 
 #print axioms repeated_dicke_rank
 end
