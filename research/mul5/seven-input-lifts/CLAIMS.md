@@ -9,7 +9,7 @@ L denotes a Lean kernel declaration. C denotes a reproducible finite certificate
 | All 35,651,584 labeled slopes over the 136 affordable charts are directly covered, transported to a covered chart, or transported to one of eight named exceptions. | C. `local-cover/verify_cover.py` with the two C++ verifiers compiled by the runner. An independent residual-rank computation reproduces all 338,816 labeled direct holes. Every chart change is checked on all 128 inputs. |
 | An expensive section has one of 19 full radical signatures. The whole signature can agree for a pair with opposite local outcomes. | C. `python3 -B local-cover/verify_geometry.py`. It independently excludes five flat products on the eight candidate six-input bases. |
 | Both normalized schedules with two high directions give 11,592 essential five-gate terminal spaces after the stated rank filters. All have five-product realizations. | C for the enumeration and the 128-point witnesses. `local-cover/five_histories.cpp` and `local-cover/verify_five.py`. The completeness proof for the schedules and rank filters is P. |
-| The eight exceptional triples lie in one orbit even with the output basis fixed. Its stabilizer as a three-space has order 168, giving 975,297,576,960 labeled three-spaces. | Orbit equivalences L, `SevenInputLifts.Orbit.exceptional_one_orbit`. Stabilizer enumeration C, `python3 -B local-cover/verify_exception.py`. The circuit classification uses the global cover. |
+| The eight exceptional triples lie in one orbit even with the output basis fixed. Its stabilizer as a three-space has order 168, giving 975,297,576,960 labeled three-spaces. | Orbit equivalences L, `SevenInputLifts.Orbit.exceptional_one_orbit`. Stabilizer enumeration and an independent weighted fixed-section count C, `python3 -B local-cover/verify_exception.py`. The circuit classification uses the global cover. |
 | In arbitrary input dimension, a semantic quadratic circuit of any size can be replaced by the same number of affine products. All eight explicit targets exclude semantic quadratic circuits of size at most six. | L, `SevenInputLifts.Semantic.flatten`, `lower_to_quadratic`, `SevenInputLifts.SemanticLower.no_six_semantic`. The latter ties the actual target functions, short circuits and readouts to the polar obstruction. [General proof](local-cover/Flatten.lean) · [Concrete bridge](local-cover/SemanticLower.lean) |
 | A flat circuit on a section extends with one extra AND when the slopes span at most one direction modulo constants. Two independent components sharing the transverse radical direction suffice. | L in section coordinates, `SevenInputLifts.Semantic.extend_rank_one` and `extend_two_radicals`. The choice of adapted bases is linear algebra. [Proof](local-cover/Section.lean) |
 | For slope 283 the literal general and flat seven-AND expressions compute the indicated map. The two last general gates have quadratic sum and share a nonzero cubic coefficient. | L. `SevenInputLifts.circuits_correct`, `cancellation`, `nonzero_cubic`. |
@@ -49,7 +49,7 @@ A full local replay including the semantic circuit bridge took **156.4 seconds**
 |---|---:|
 | `local-cover/verify_cover.py <cover_slopes> <audit_slopes>` | 3.00 |
 | `local-cover/verify_geometry.py` | 1.82 |
-| `local-cover/verify_exception.py` | 0.51 |
+| `local-cover/verify_exception.py`, including the second count | about 2 |
 | `five_histories > manifest` | 18.81 |
 | `local-cover/verify_five.py manifest` | 0.15 |
 | `local-cover/verify_solver.py` | 0.41 |
