@@ -23,6 +23,11 @@ timed() {
   printf 'Elapsed %ds\n' "$((SECONDS - started))"
 }
 
+if [[ "$profile" == --python-only ]]; then
+  timed ./four-births/verify.sh --finite-only
+else
+  timed ./four-births/verify.sh
+fi
 timed python3 -B verify_certificates.py
 timed python3 -B verify_field_multiplication.py
 timed python3 -B verify_field32_code.py
