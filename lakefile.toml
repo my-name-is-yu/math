@@ -1,6 +1,6 @@
 name = "w_tensor_verification"
 version = "0.1.0"
-defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel"]
+defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank"]
 
 [[require]]
 name = "mathlib"
@@ -65,4 +65,28 @@ srcDir = "research/w-tensor/lean"
 
 [[lean_lib]]
 name = "BinaryHankel"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryGram"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryProduct"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryApolarity"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinarySylvester"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryChart"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryRank"
 srcDir = "research/w-tensor/lean"

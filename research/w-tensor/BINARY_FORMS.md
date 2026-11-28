@@ -36,7 +36,7 @@ The same row has a basis-free description, useful for formal verification. Ident
 \[
  u\!\left(n\prod_b(1+t_b n)\right)=1.
 \]
-These hold for any multiplicity at least two, any number of other repeated roots, and in arbitrary characteristic. Lean verifies these identities together with invertibility of $H_0$ from the finite recurrence and the exact slice identity $H_\ell=H_0J^\ell$. The determinant comparison for all blocks of arbitrary degrees remains written. [Kernel-checked statements](lean/BinaryHankel.lean)
+These hold for any multiplicity at least two, any number of other repeated roots, and in arbitrary characteristic. Lean verifies these identities together with invertibility of $H_0$ from the finite recurrence and the exact slice identity $H_\ell=H_0J^\ell$. The [complete Gram proof](BINARY_GRAM.md) verifies the determinant comparisons for arbitrarily many blocks in Lean and derives the intrinsic lower bound from the original coefficients. [Kernel-checked statements](lean/BinaryHankel.lean)
 
 ## Rank of the weighted matrix
 

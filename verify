@@ -29,7 +29,13 @@ for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     fiberCoefficient_map fiberCoefficient_nodes fiberCoefficient_detects common_simple_fibers \
     ordinaryDecomposition_groupMap kernel_of_full_contraction proper_fraction_at_zero distinct_hinge_minors \
     simple_product_fiber decomposition_of_fiber_residues minimal_recurrence_hankel \
-    hankel_slices_from_recurrence first_jet_remainder repeated_root_hinge_pairing; do
+    hankel_slices_from_recurrence first_jet_remainder repeated_root_hinge_pairing \
+    HingeTests.common_parameters HingeTests.block_gram_certificate \
+    HingeTests.atom_budget BinaryBlock.separated_moment \
+    BinaryBlock.binary_product_budget BinaryBlock.ApolarChart.hankel_det \
+    BinaryBlock.ordinaryRank_binary_product_chart BinaryBlock.ApolarChart.complementary_nodes \
+    BinaryBlock.nodes_of_separable_apolar BinaryForm.symmetricRank_attained \
+    BinaryForm.exists_normal BinaryForm.ordinaryRank_product_ge; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 
