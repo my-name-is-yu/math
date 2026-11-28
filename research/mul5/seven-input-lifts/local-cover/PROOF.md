@@ -58,6 +58,15 @@ Explicit invertible input changes identify all eight representatives with slope 
 
 There is also an intrinsic test. Require polar rank six for each nonzero word $v$ and let $r_v$ be its nonzero radical vector. For each nonzero three-bit mask $m$, let $a,b,c,d$ be the sorted indices with $v\cdot m=1$. Require $r_a+r_b+r_c+r_d=0$ and $B_a(r_b,r_c)=1$. These conditions imply the flat lower bound by the radical theorem. Conversely all conditions hold for the representative in every one of the 168 output bases. They are preserved by input congruence, so the test accepts the whole exceptional orbit. The constructive cover establishes necessity.
 
+The 14 conditions in that test reduce to **three vector equalities and one bit** after finding the seven radical lines. In mask order, check
+$$
+r_5=r_2+r_3+r_4, \qquad r_6=r_1+r_3+r_4, \qquad r_7=r_1+r_2+r_4,
+\qquad B_1(r_2,r_4)=1.
+$$
+This reduction holds for a linear family of alternating forms indexed by three bits in **any input dimension**, with any chosen vectors in the respective radicals. Their uniqueness is needed in the seven-input circuit lower bound.
+
+Indeed, put $u=r_1+r_2+r_3$ and let $L$ be the linear map taking the three basis vectors to $u+r_1,u+r_2,u+r_4$. The three sums give $r_i=u+L(i)$ for every nonzero $i$. Expanding the radical condition at $i+j$ gives $B_i(L(j),x)=B_j(L(i),x)$. Thus $T(i,j,k)=B_i(L(j),L(k))$ is an alternating trilinear form on three-bit indices. Also $B_i(u,L(j))=B_j(L(i),L(i))=0$. For each star, its first three masks are a basis, so $B_a(r_b,r_c)=T(a,b,c)=T(1,2,4)$ over the binary field. The Lean proof verifies the seven bases and connects the one-bit witness to the physical six-product exclusion. A checker replays the short test on all 4,096 constant-rank chart representatives and all 168 output bases of the exceptional target. [Kernel proof](RadicalFrame.lean) · [Direct orbit test](seven_product_test.py)
+
 Four of the representative's radical vectors are independent. For a specified output change the images of these four vectors are forced. To count its stabilizer extend their images to the three remaining basis vectors, requiring independence and the three alternating Gram matrices at every step. Exactly one input change is obtained for each output change. The stabilizer of the output **space** therefore has order 168. Out of the $54{,}900{,}840{,}777{,}134{,}275$ three-dimensional subspaces of the 21-dimensional shadow space on labeled inputs, $975{,}297{,}576{,}960=|\mathrm{GL}(7,2)|/168$ require seven products. This counts subspaces, with affine terms removed. A second count uses a fixed hyperplane. Every exceptional target restricts injectively there because it contains no blade. Over each labeled restricted three-space it is the graph of a unique slope matrix. Weight each chart’s exceptional slopes by its verified flag multiplicity, then divide by the 21 full flags per three-space. This gives exactly the same total. [Stabilizer and radical test](verify_exception.py)
 
 ## Smaller budgets

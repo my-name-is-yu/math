@@ -5,9 +5,11 @@ The local and constant-rank covers prove that this is the only exceptional
 orbit. Here we count its stabilizer directly, without invoking a group database.
 """
 from math import prod
+import json
+from seven_product_test import needs_seven
 from verify_cover import records, shifts
 from verify_slices import check_cover
-from verify_lifts import BASE
+from verify_lifts import BASE, HERE
 from collections import Counter
 from verify_geometry import GROUP, INDICES, radical
 from verify_lifts import polar, radical_obstruction, seven_forms, sums
@@ -57,7 +59,13 @@ def main():
         return extend(images)
 
     assert len(GROUP) == 168
+    for filename,expected in [('upper.jsonl',False),('exceptions.jsonl',True)]:
+        for line in (HERE/filename).read_text().splitlines():
+            assert needs_seven(seven_forms(json.loads(line)['slope'])) == expected
+    assert not needs_seven([0,0,0])
+    assert not needs_seven([330793,313700,301640])
     for g in GROUP:
+        assert needs_seven([words[g[i]] for i in (1,2,4)])
         radical_obstruction([words[g[i]] for i in (1,2,4)])
         assert stabilizer_count(g) == 1
     order = prod(128-(1<<i) for i in range(7))

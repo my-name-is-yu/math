@@ -11,6 +11,12 @@ python3 -B research/mul5/seven-input-lifts/local-cover/synthesize.py 163885 1058
 
 The first command returns six gates for the known boundary example. The second replays the certificates and Lean declarations with Lean 4.35.0-rc3. The 136 section charts cover 35,651,584 labeled slopes, including 5,582 changes of chart checked on the full cube. Every one of the 11,592 remaining five-gate terminal spaces has an explicit five-product circuit. In the 21-dimensional space of homogeneous quadratic coefficients, exactly 975,297,576,960 three-spaces on labeled inputs lie in the exceptional orbit.
 
+Given the seven radical lines, three vector sums and one polar evaluation decide whether the full cost is seven. The reduction to one evaluation holds in every input dimension. For the exceptional representative the following command prints `7`. [Kernel proof](local-cover/RadicalFrame.lean)
+
+```sh
+python3 research/mul5/seven-input-lifts/local-cover/seven_product_test.py 920609 18772 4748
+```
+
 Even knowing all seven component radicals as subspaces in the original coordinates leaves the cost undecided. Two triples with precisely the same radicals have zero and two expensive hyperplane directions respectively. A second pair has the same radicals and the same eight expensive hyperplanes, yet its full costs are six and seven. The four full circuits and all 508 section circuits can be replayed independently. [Witnesses and polar evaluations](local-cover/PROOF.md#what-the-radical-data-determine)
 
 ## The constant-rank part of the proof
