@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check all release claims with the independent Python verifiers and Lean.
 set -euo pipefail
+unset PYTHONOPTIMIZE
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 if [[ ${1:-} == --python-only ]]; then
   python3 -B verify.py

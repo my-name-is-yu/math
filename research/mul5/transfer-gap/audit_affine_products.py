@@ -128,4 +128,6 @@ def check():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run this verifier without Python optimization")
     check()
