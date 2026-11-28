@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the version of the triple-transfer certificates you checked."
+title: "Exact transfer for triples of quadratic Boolean forms on six inputs"
+type: software
+authors:
+  - name: math repository contributors
+repository-code: "https://github.com/my-name-is-yu/math"
+license: MIT
+keywords:
+  - multiplicative complexity
+  - quadratic Boolean forms
+  - unrestricted circuits
+  - finite certificates
