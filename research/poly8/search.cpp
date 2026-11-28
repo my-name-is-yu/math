@@ -7,6 +7,7 @@
 #include <map>
 #include <stdexcept>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 using Word = std::uint64_t;
@@ -149,26 +150,46 @@ struct Seed {
     }
 };
 
+std::map<Word, std::vector<Product>> rank_one_cosets(const Seed& seed, bool symmetric) {
+    std::map<Word, std::vector<Product>> cosets;
+    for (unsigned l = 1; l < (1u << seed.n); ++l) {
+        const unsigned first = symmetric ? l : 1, end = symmetric ? l+1 : (1u << seed.n);
+        for (unsigned r = first; r < end; ++r) {
+            Product p{l, r, outer(l, r, seed.n)};
+            Word residue = seed.basis.reduce(p.matrix, p.coordinates);
+            cosets[residue].push_back(p);
+        }
+    }
+    return cosets;
+}
+
 struct Pool {
     std::vector<Product> inside;
     std::vector<std::vector<Product>> outside;
 
     Pool(const Seed& seed, bool symmetric) {
-        std::map<Word, std::vector<Product>> cosets;
-        for (unsigned l = 1; l < (1u << seed.n); ++l) {
-            unsigned first = symmetric ? l : 1;
-            unsigned end = symmetric ? l+1 : (1u << seed.n);
-            for (unsigned r = first; r < end; ++r) {
-                Product p{l, r, outer(l, r, seed.n)};
-                Word residue = seed.basis.reduce(p.matrix, p.coordinates);
-                cosets[residue].push_back(p);
-            }
-        }
+        auto cosets = rank_one_cosets(seed, symmetric);
         inside = std::move(cosets[0]);
         for (auto& [residue, points] : cosets)
             if (residue && points.size() > 1) outside.push_back(std::move(points));
     }
 };
+
+void count_triangles(const Seed& seed, bool symmetric) {
+    const auto cosets = rank_one_cosets(seed, symmetric);
+    std::vector<Word> keys;
+    for (const auto& [key, points] : cosets)
+        if (key) keys.push_back(key);
+    const std::unordered_set<Word> present(keys.begin(), keys.end());
+    Word triangles = 0;
+    for (std::size_t i = 0; i < keys.size(); ++i) {
+        for (std::size_t j = i+1; j < keys.size(); ++j) {
+            Word third = keys[i] ^ keys[j];
+            if (third > keys[j] && present.contains(third)) ++triangles;
+        }
+    }
+    std::cout << "classes=" << keys.size() << " triangles=" << triangles << '\n';
+}
 
 struct Counts {
     Word total = 0, dimension = 0, zero = 0, one = 0, higher = 0;
@@ -359,9 +380,10 @@ bool check_extensions(const Seed& seed, const Pool& pool, const std::string& out
 }
 
 int main(int argc, char** argv) try {
-    if (argc != 7 && argc != 5) {
+    if (argc != 7 && argc != 5 && argc != 4) {
         std::cerr << "usage: search SEED symmetric|independent MIN_K MAX_K LIMIT_PER_K OUTPUT\n"
                   << "       search SEED symmetric|independent extensions OUTPUT\n"
+                  << "       search SEED symmetric|independent triangles\n"
                   << "LIMIT_PER_K=0 exhausts the range; otherwise visit the first masks in numeric order\n";
         return 2;
     }
@@ -372,6 +394,11 @@ int main(int argc, char** argv) try {
     if (mode == "symmetric")
         for (const Product& p : seed.products)
             if (p.left != p.right) throw std::runtime_error("symmetric mode needs a symmetric seed");
+    if (argc == 4) {
+        if (std::string(argv[3]) != "triangles") throw std::runtime_error("invalid command");
+        count_triangles(seed, mode == "symmetric");
+        return 0;
+    }
     const Pool pool(seed, mode == "symmetric");
     std::size_t largest = 0;
     for (const auto& group : pool.outside) largest = std::max(largest, group.size());

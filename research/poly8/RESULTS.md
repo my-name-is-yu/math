@@ -62,3 +62,87 @@ python -B verify_extensions.py nist6.txt nist7.txt nist8.txt
 - Fan–Hasan の CRT 法と NIST §4.3 は8項の26積上界を与える。NIST §3–4 は左右同一の双線形積を探索し、8項では単項式の積などを固定して空間を絞っている。今回の排除条件は、§4に掲載された各シードの `W` を基準とする条件で、左右独立の積まで含む。[Fan–Hasan](https://ece.uwaterloo.ca/~ahasan/web_papers/journal_articles/web_Montgom_567.pdf) · [NIST論文](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [NISTの公開問題](https://csrc.nist.gov/projects/circuit-complexity)
 - Chen–Kauers §5 はフリップグラフを用い、入力の次数がともに7の場合に26積を報告している。[Flip Graphs for Polynomial Multiplication](https://arxiv.org/abs/2502.06264)
 - Wang の表1は6・7・8項の全積に対し、積数の大域的下界16・19・21を報告している。本結果の下界2は指定したシードの外に必要な次元に関するものである。照合した資料ではこの3シードに対する同じ排除結果を確認できなかった。[Automated Lower Bounds for Bilinear Complexity over Finite Fields](https://borowiecki.dev/pdf/2603.07280)
+
+## 2026-11-28 23:30 JST — 二次元拡張の試行
+
+仮説は、外側の積の類ごとの最低個数と、類内差分から消せるシード座標を合わせると、候補を絞れること。6・7・8項の左右同一の小さい候補集合で先に測った。2類のケースと3類のケースで使用パターンを別に数える。
+
+| シード | 2類の使用パターン → 通過 | 3類の使用パターン → 通過 | 通過後に検査した外側部分集合 |
+|---|---:|---:|---:|
+| NIST 6 | 105 → 25 | 35 → 35 | 12,405 |
+| NIST 7 | 528 → 83 | 363 → 240 | 31,488 |
+| NIST 8 | 528 → 0 | 1,347 → 39 | 831 |
+| Fan–Hasan 8 | 190 → 0 | 1,721 → 32 | 240 |
+
+```sh
+for n in 6 7 8; do python -B crt_seed.py "$n" >"/tmp/math-poly8-crt$n.txt"; done
+python -B verify.py --self-test /tmp/math-poly8-crt6.txt /tmp/math-poly8-crt7.txt /tmp/math-poly8-crt8.txt
+python -B symmetries.py nist8.txt /tmp/math-poly8-crt8.txt
+python -B extensions2.py --exact nist6.txt nist7.txt nist8.txt /tmp/math-poly8-crt8.txt
+python -B verify_symmetric2.py nist6.txt nist7.txt nist8.txt /tmp/math-poly8-crt8.txt
+```
+
+NIST 8の通過率は `39/1875 ≈ 2.08%`。左右同一で余剰次元が2のケースは、フィルターを使わず別の階数判定で全候補を調べても改善がなかった。独立な再検査では NIST 8で15,642個の二次元部分空間と156,164個の追加集合を処理した。Fan–Hasan のCRTから復元した積数は6・7・8項で18・22・26。8項ではNISTの空間の対称変換による軌道6個とCRTの軌道3個は交わらなかった。次は反対称化で類の列挙を絞り、左右独立まで広げる。
+
+## 2026-11-28 23:50 JST — 左右独立の排除と線形回路
+
+左右独立の二次元拡張を全数検査した。シードの空間を法とする3つの非零類をすべて使う場合、列挙数を別のC++コードで全剰余類対から照合した。前回完了した0・1次元を合わせると、下表のシードに対する改善構成には少なくとも3次元の外側の像が必要である。今回の全数判定にはタイムアウトがなかった。
+
+| シード | 非零類 | 2類の使用パターン → 通過 | 3類の使用パターン → 通過 | 検査した外側部分集合 |
+|---|---:|---:|---:|---:|
+| NIST 6 | 2,651 | 470,935 → 2,156 | 77,100 → 3,318 | 2,951,275 |
+| NIST 7 | 13,110 | 3,007,378 → 9,331 | 653,426 → 6,872 | 6,991,874 |
+| NIST 8 | 57,711 | 21,304,128 → 13,262 | 5,116,532 → 8,178 | 11,551,359 |
+| Fan–Hasan 8 | 57,724 | 21,415,240 → 13,323 | 5,114,035 → 8,632 | 9,234,282 |
+
+外側部分集合は類の座標のずらしと、3類なら原点和を保つ場合をまとめた件数。8項の二次元拡張とは別に、4項の10積構成から、候補を既知の9積と種に限った試行で実際に9積を出力した。新構成の外側の次元は2で、112係数すべてに合格した。6項CRTの18積からは、1次元拡張で既報の値に一致する17積を見つけ、396係数を独立検査した。
+
+```sh
+g++ -std=c++20 -O3 -Wall -Wextra -pedantic search.cpp -o /tmp/math-poly8-search
+python -B extensions2.py --independent --exact nist6.txt nist7.txt nist8.txt /tmp/math-poly8-crt8.txt
+/tmp/math-poly8-search nist8.txt independent triangles
+/tmp/math-poly8-search /tmp/math-poly8-crt8.txt independent triangles
+python -B verify_extensions.py /tmp/math-poly8-crt8.txt
+/tmp/math-poly8-search /tmp/math-poly8-crt6.txt independent extensions /tmp/poly6-crt-reduced.txt
+python -B verify.py /tmp/poly6-crt-reduced.txt
+python -B -c 'from flip_walk import karatsuba; print(*karatsuba(4), sep="\n")' >/tmp/poly4-karatsuba.txt
+python -B extensions2.py --independent --exact fixtures/rank2-positive4.txt \
+  --catalog /tmp/poly4-karatsuba.txt --output /tmp/poly4-reduced.txt
+python -B verify.py --self-test /tmp/poly4-reduced.txt
+```
+
+### 符号制約の小サイズ試験
+
+文献下界は [LITERATURE.md](LITERATURE.md) に整理した。提案の「7項は22積必要」は、左右同一の7項で使える。左右独立で確認した下界は19なので、8項25積の一般形に消失数3を課していない。
+
+距離と積の制限だけでは4項の8積の台が残った。台の交差条件を加えると2・3・4項でそれぞれ2・5・8積を全数排除できた。5項12積は、交差条件のもとで基底を正規化した657,800通りを全数排除した。長方形の制限まで追加しても6項16積と7項21積には制約を満たす台があり、台の不等式だけで積の存在は決まらなかった。5項を同じMILPで解いた30秒の試行は時間切れだった。8項25積の排除にはこの緩和を使用していない。
+
+```sh
+python -B restriction_bounds.py --seeds nist6.txt nist7.txt nist8.txt /tmp/poly6-crt-reduced.txt
+python -B restriction_bounds.py --fit 4 8 --exhaustive
+python -B restriction_bounds.py --fit 4 8 --exhaustive --intersects --rectangular
+python -B restriction_bounds.py --fit 5 12 --normalized-intersecting
+python -B restriction_bounds.py --fit 5 12 --intersects --rectangular --time-limit 30
+python -B restriction_bounds.py --fit 6 16 --intersects --rectangular --time-limit 30
+python -B restriction_bounds.py --fit 7 21 --intersects --rectangular --time-limit 30
+```
+
+### フリップ探索と線形項
+
+NIST、Fan–Hasan CRT、再帰Karatsubaの3種から、各20万ステップの有界ウォークを実行した。各ウォークは種より最大2積多い状態まで許し、512ステップごとにその時点での最良状態へ戻す。最良積数は順に26・26・27。これはサンプル探索であり、25積の非存在を示さない。保存した代表は入力交換・反転・`x→x+1` の軌道でまとめ、係数チェッカーで検査した。
+
+```sh
+python -B -c 'from flip_walk import karatsuba; print(*karatsuba(8), sep="\n")' >/tmp/poly8-karatsuba.txt
+python -B flip_walk.py nist8.txt /tmp/poly8-nist-walk.txt --steps 200000 --sample 40 --rng 0
+python -B flip_walk.py /tmp/math-poly8-crt8.txt /tmp/poly8-crt-walk.txt --steps 200000 --sample 40 --rng 1
+python -B flip_walk.py /tmp/poly8-karatsuba.txt /tmp/poly8-karatsuba-walk.txt --steps 200000 --sample 40 --rng 2
+python -B verify.py /tmp/poly8-*-walk-sample*.txt
+```
+
+転置行列上のXOR探索を使い、NIST 8の線形項を `147m−40` から `137m−37` に下げた。6項も `82m−26`、7項も `103m−30` に改善した。各 `T,R,E` の係数を探索とは独立に検査し、`m=1,2,3,5,7` の全基底対でブロック配置を検証した。全 `m≥1` への転送は [LINEAR.md](LINEAR.md) に示した。次の異なる方針は、二次元の外に出ることが必要と分かった2つの8項シードについて、CRTの局所積を一部固定した条件付き探索で三次元以上の候補を作ること。
+
+## 2026-11-28 23:58 JST — CRT の条件付きSAT
+
+二つの局所入力空間だけを混ぜ、それ以外の種の積を固定する試行へ進んだ。8項・左右同一では25積を12種類の固定条件でUNSATとし、GlucoseのDRATを drat-trim で独立に検査した。三次の場所同士を混ぜる3条件は衝突数上限で打ち切った。固定積の空間を法として候補をまとめる同値な符号化でも、その3条件は上限までに決着しなかった。左右独立の少数の固定条件も上限到達。定義、上限、再実行方法は [CRT_SAT.md](CRT_SAT.md) に記載した。
+
+8項の25積は得られていない。次に進める場合は、単に衝突数を増やす前に、三次の局所環2個の積を独立の合成問題へ射影する条件を試す。左右独立の一般の25積を対象とする場合は、今回排除した二次元までの近傍の外を扱う必要がある。

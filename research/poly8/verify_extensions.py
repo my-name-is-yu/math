@@ -26,7 +26,7 @@ def reduce_by_seed(matrix, pivots):
     return matrix, coordinates
 
 
-def rank_one_cosets(n, seed, symmetric):
+def seed_pivots(n, seed):
     # Least pivots and tracked masks, independently of search.cpp.
     pivots = []
     for index, (left, right, _) in enumerate(seed):
@@ -38,6 +38,11 @@ def rank_one_cosets(n, seed, symmetric):
         low_bit = (matrix & -matrix).bit_length() - 1
         pivots.append((low_bit, matrix, coordinates ^ (1 << index)))
         pivots.sort()
+    return pivots
+
+
+def rank_one_cosets(n, seed, symmetric):
+    pivots = seed_pivots(n, seed)
     cosets = defaultdict(list)
     vectors = range(1, 1 << n)
     for left in vectors:
