@@ -298,3 +298,5 @@ pairs according to width), starting with a two-term exact control.
 g++ -std=c++20 -O3 verify_rank_span.cpp -o /tmp/p7-raw
 python3 -B verify_local_inputs.py /tmp/p7-raw
 ```
+
+At eight terms the minimum outside count at budget 25 has since been raised to four in both rank-26 layouts. [Exhaustive two- and three-outside tests](OUTSIDE_PAIRS.md)

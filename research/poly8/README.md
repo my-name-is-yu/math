@@ -31,8 +31,10 @@ complete triples cannot save a product. The unique critical eight-slot
 residual has a Lean-checked obstruction. At eight terms, any symmetric
 25-product scheme needs at least six outputs supported at multiple places
 in each of seven CRT frames. For eight-term 25-product schemes with independent
-inputs, at least two input products must lie outside the full local matrix
-span in each of the six rank-26 CRT frames. [Certificates and scope](RESIDUALS.md)
+inputs, at least four input products must lie outside the full local matrix
+span in each of the six rank-26 CRT frames. With exactly two outside, the
+minimum is 26 and a coefficient table attains it in each representative.
+[CRT completions](OUTSIDE_PAIRS.md) · [Other restrictions](RESIDUALS.md)
 
 For every positive block length $m$, the saved XOR circuits give these upper
 bounds on the total number of two-input XOR and AND gates.

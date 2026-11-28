@@ -50,3 +50,5 @@ Wang の行列積に対する容量・配置法は、制限で消える第1因�
 
 
 NISTの公開プロジェクトページにも8分割の既報値 `26M(m)+147m−40` が記載されている。今回の三次ジェットCRTは `26M(m)+133m−36`。96項・128項は照合した一次資料でそれぞれ6,993・11,280ゲートに対し、独立に合成・検査した回路は6,942・11,166ゲート。Chen–Kauers §5 は次数(7,7)の積数26を報告している。同論文から当該26本の全係数表を取得できなかったため、その特定の構成のXOR数は未比較。今回の比較表は出典を特定できた値と同一の再帰カタログを対象とする。[NISTプロジェクト](https://csrc.nist.gov/projects/circuit-complexity) · [Chen–Kauers v1](https://arxiv.org/abs/2502.06264v1) · [回路比較](LINEAR.md)
+
+8項の空間外2本・3本の検査では、Fan–Hasan 型の二元多項式 CRT と、BDEZ の階数1行列による部分空間被覆の定式化を使った。出発点の26積上界は既報である。ここで検証した対象は、有理点の次数を指定した各座標系における空間外2本の最小コストと、空間外3本での25積排除である。[Fan–Hasan](https://ece.uwaterloo.ca/~ahasan/web_papers/journal_articles/web_Montgom_567.pdf) · [BDEZ](https://citeseerx.ist.psu.edu/document?doi=79c498ea14c6936af109834302753d92065cabcc&repid=rep1&type=pdf) · [範囲と証明書](OUTSIDE_PAIRS.md)

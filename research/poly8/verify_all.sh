@@ -177,6 +177,12 @@ g++ -std=c++20 -Wall -Wextra -pedantic -O3 verify_four_shared.cpp -o "$work/shar
 g++ -std=c++20 -Wall -Wextra -pedantic -O3 symmetric_crt_sections.cpp -o "$work/symmetric-sections"
 "$py" -B verify_symmetric_sections.py "$work/symmetric-sections" "$work/span"
 "$py" -B verify_local_inputs.py "$work/span"
+"$py" -B outside_pairs.py "$work/profile-span" --save "$work"
+for layout in 223 331; do
+  cmp "$work/p8-two-outside-$layout.txt" "fixtures/p8-two-outside-$layout.txt"
+done
+"$py" -B verify.py --self-test fixtures/p8-two-outside-223.txt fixtures/p8-two-outside-331.txt
+"$py" -B verify_outside_pairs.py "$work/span"
 "$py" -B verify_rank7_pairs.py "$work/profile-span"
 "$py" -B verify_rank7_marked.py "$work/profile-span"
 "$py" -B profile_cuts.py derive "$work/quotient" > "$work/generated-profile-cuts.txt"
