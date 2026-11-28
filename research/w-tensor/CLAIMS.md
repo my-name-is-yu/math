@@ -92,6 +92,22 @@ Reproduce with `lake build BinaryRank` and `./verify`. The proof includes the fo
 'WTensor.BinaryForm.ordinaryRank_product_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
+### L · Coordinate algebra and degree of the projected norm
+
+For separate monic point equations $z_i^{c_i}=\sum_{j<c_i}a_{ij}(t)z_i^j$ with affine coefficients and $\deg_t a_{i0}=1$, take a numerator $L_i$ of degree at most $\delta_i$ and pole factor $z_i^{\delta_i}$. For every nonzero scalar $e$, the determinant of multiplication by $\prod_i L_i-e t\prod_i z_i^{\delta_i}$ on the monomial-coordinate module has degree $N=C+\sum_i\delta_i C/c_i$. Here $C=\prod_i c_i$. The quotient by the final equation in the tensor product of the monic polynomial algebras has dimension $N$ over the ground field, even when it contains nilpotents. The chart lemma puts a coprime point pencil in this form while avoiding a prescribed finite set of base values. The generic choice giving distinct tuples and the general quadrature weights still have written proofs. Reproduce with `lake build BinaryPencilChart` or `./verify`. [Coordinate ring](lean/BinaryFiberAlgebra.lean) · [Degree calculation and limits](BINARY_COVER.md)
+
+```text
+'WTensor.BinaryCover.NormData.eliminant_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.shift_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.projected_norm_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.polynomial_cokernel_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.pencil_cokernel_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.algebra_fiber_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.fiber_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.pencilOf_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.BinaryCover.point_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
 ### General binary-form proof steps
 
 After `lake build`, run `lake env lean research/w-tensor/lean/BinaryQuadrature.lean` and `lake env lean research/w-tensor/lean/BinaryHankel.lean`. The kernel checks the following individual statements. For the common-parameter statement the input includes cleared Bézout certificates for generic separability. The algebraic curve construction supplying good fibers and the resulting general rank equality have separate P entries. [Quadrature](lean/BinaryQuadrature.lean) · [Finite Hankel recurrences and first derivatives](lean/BinaryHankel.lean) · [Use in the argument](QUADRATURE.md)
@@ -117,6 +133,8 @@ After `lake build`, run `lake env lean research/w-tensor/lean/BinaryQuadrature.l
 
 | Checked claim | Command | Time |
 |---|---|---:|
+| Two pairs of affine pencils give identical determinant and resultant polynomials. Degrees 13 and 8 correspond to 13 and 6 distinct base values respectively. A single-pencil fiber has length 2 at both tested parameters and has just one geometric point at the critical parameter. | `python3 -B research/w-tensor/check_binary_cover.py` | 0.50 s |
+| For a degree $(6,5,2)$ product with 13 separated modes, an 84-term nonsymmetric rational decomposition yields one common Gram matrix with block ranks $(18,6,6,6)$. All 8,192 coordinates and all off-diagonal entries are checked. | `python3 -B research/w-tensor/check_binary_gram.py` | 0.12 s |
 | The affine quadrature checker derives Jacobian weights and certifies the separate cubic cube (20 tuples) and two identical-octic tables (32 tuples each) by all 64 or 81 block-weight classes. | `python3 -B research/w-tensor/check_quadrature.py` | 0.58 s |
 | Two disjoint 32-term tables for the product of identical octics each cover 65,536 entries over 20 projected parameter values. The first gives exact Gram block ranks $(16,4,4,4,4)$. The two specified catalecticants have the recorded ideal kernels. [Input](certificates/repeated_octic.py) | `python3 -B research/w-tensor/check_repeated_fibers.py` | 0.92 s |
 | The separate-mode 8-, 16-, and 20-term rational tables reproduce every one of the 64, 256 and 512 coordinates | `python3 -B research/w-tensor/check_upper_certificates.py` | 0.12 s |

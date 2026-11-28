@@ -6,7 +6,7 @@
  =R_{\rm ps}\left(\bigotimes_i F_i\right)
  = C+\sum_i(r_i-c_i)\prod_{j\ne i}c_j. \tag{1}
 \]
-Here a partially symmetric term uses one vector repeated in each block. An ordinary term allows a different vector in every mode. Sylvester's binary theorem gives $r_i=c_i$ if a square-free minimal relation exists and $r_i=d_i+2-c_i$ otherwise. Substituting these values gives precisely the [separate-mode lower bound](BINARY_FORMS.md). We prove the matching upper bound below. The exact calculations in this note establish upper certificates for the specified families and examples. The uniform ordinary lower bound is also L, starting with the original coefficient lists and unrestricted mode factors. The general matching upper bound is P. [Lean theorem](lean/BinaryRank.lean)
+Here a partially symmetric term uses one vector repeated in each block. An ordinary term allows a different vector in every mode. Sylvester's binary theorem gives $r_i=c_i$ if a square-free minimal relation exists and $r_i=d_i+2-c_i$ otherwise. Substituting these values gives precisely the [separate-mode lower bound](BINARY_FORMS.md). We prove the matching upper bound below. The exact calculations in this note establish upper certificates for the specified families and examples. The uniform ordinary lower bound is also L, starting with the original coefficient lists and unrestricted mode factors. The general matching upper bound is P. The [degree of the affine cover](BINARY_COVER.md) is L. [Lean theorem](lean/BinaryRank.lean)
 
 For two factors (1) reads $r_1r_2-(r_1-c_1)(r_2-c_2)$. In particular, for every binary $F$ over $\mathbb C$, the product with $W_3$ has ordinary and partially symmetric rank $2r(F)+c(F)$.
 

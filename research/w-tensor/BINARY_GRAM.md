@@ -34,5 +34,6 @@ The determinant of the basic block is nonzero at $t=0$. For each hinge $h$ multi
 
 At this common point, upper triangular column operations remove the rectangle from the basic rows to the extra columns. Every diagonal block stays invertible. The resulting matrix still factors through the original $r$ atoms, giving $C+\sum_i h_i\prod_{j\ne i}c_j\le r$. Together with the individual power budgets this proves the stated bound. The abstract matrix lemma accepts moment hypotheses; the intrinsic tensor theorem proves them for the input forms. [Gram matrix and specialization](lean/BinaryGram.lean) · [Application to all binary forms](lean/BinaryRank.lean)
 
-The general upper bound uses an additional construction of nodes and weights. Its verification status is recorded separately. [Quadrature](QUADRATURE.md)
+A reproducible example uses 84 elementary terms for three forms of degrees 6, 5 and 2. In the first two forms each tangent term changes a single slot. The checker reconstructs all 8,192 separate entries, uses one parameter vector $(2,4,5)$, and obtains block ranks $(18,6,6,6)$ after the column correction. This tests two hinges in the same block and a third in a different block. [Exact arithmetic checker](check_binary_gram.py)
 
+The general upper bound uses an additional construction of nodes and weights. Its verification status is recorded separately. [Quadrature](QUADRATURE.md)

@@ -35,7 +35,11 @@ for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     BinaryBlock.binary_product_budget BinaryBlock.ApolarChart.hankel_det \
     BinaryBlock.ordinaryRank_binary_product_chart BinaryBlock.ApolarChart.complementary_nodes \
     BinaryBlock.nodes_of_separable_apolar BinaryForm.symmetricRank_attained \
-    BinaryForm.exists_normal BinaryForm.ordinaryRank_product_ge; do
+    BinaryForm.exists_normal BinaryForm.ordinaryRank_product_ge \
+    BinaryCover.NormData.eliminant_degree BinaryCover.shift_clear BinaryCover.projected_norm_degree \
+    BinaryCover.polynomial_cokernel_dimension BinaryCover.pencil_cokernel_dimension \
+    BinaryCover.algebra_fiber_length BinaryCover.fiber_length \
+    BinaryCover.pencilOf_equation BinaryCover.point_chart; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 
@@ -59,7 +63,7 @@ fi
 for check in check_upper_certificates verify_decompositions verify_cuts count_directions \
     check_zero_supports verify_moments audit_equations check_grouped dicke_audit rational_w_upper \
     field_and_koszul_audit check_mm_w_koszul followup_examples check_binary_quintic check_binary_forms \
-    check_cube_grouping check_cube_grouping_upper check_finite_upper check_binary_residue check_repeated_fibers check_quadrature; do
+    check_cube_grouping check_cube_grouping_upper check_finite_upper check_binary_residue check_repeated_fibers check_quadrature check_binary_gram check_binary_cover; do
     step python3 -B "research/w-tensor/$check.py"
 done
 
