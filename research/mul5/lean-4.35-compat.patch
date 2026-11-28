@@ -1,0 +1,7 @@
+diff --git a/UnrestrictedBooleanMul/CircuitPruning.lean b/UnrestrictedBooleanMul/CircuitPruning.lean
+index ba5f3a9..854cffd 100644
+--- a/UnrestrictedBooleanMul/CircuitPruning.lean
++++ b/UnrestrictedBooleanMul/CircuitPruning.lean
+@@ -24 +24 @@ def Circuit.eraseGateFn {m n : Nat} (C : Circuit m (n + 1))
+-private theorem Circuit.oldPrefix_le_erasedPrefix {m n : Nat}
++theorem Circuit.oldPrefix_le_erasedPrefix {m n : Nat}

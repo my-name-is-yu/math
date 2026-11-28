@@ -1,0 +1,69 @@
+# Mul₅ の unrestricted XOR–AND 回路
+
+## 2026-11-28 23:04–23:16 JST | 起点と独立再現
+
+- `my-name-is-yu/math` の `origin/main` をフェッチし、SHA `2227d8886a376295d6ea09ee07c03bb14f51443a` から `research/mul5-and12` の専用ワークツリーを作成した。既存の専用ワークツリー、同名のリモートブランチ、`RESEARCH_PLAN.md` は見つからなかった。
+- Morse の公開コードは `68dede67a4fdc23325bb0a6ecafb084777d4cefe` に固定した。`N5/Upper.lean` の13組の支持集合と9本の出力行を転記し、通常のキャリーレス畳み込みと全1,024入力で照合した。9,216出力ビットが一致した。`lake build +UnrestrictedBooleanMul.N5.Upper` と `lake env leanchecker UnrestrictedBooleanMul.N5.Upper` は固定 Lean 4.35.0-rc3 で成功した。`five_formula`、`five_computes`、`mul_five_upper` の公理出力は `propext`、`Classical.choice`、`Quot.sound`。 [上流 Upper.lean](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N5/Upper.lean)
+- `tight_minimal_mul_five_gate_cases` をソースで確認した。非冗長な最小回路の存在、`r ∈ {11,12,13}`、最終余剰次元 `r−9`、`MC(Mul 5)=r` の連言を証明する。11 と 12 は未排除で、13 の回路は `mul_five_upper` が与える。同じソースで `exists_tight_minimal_mul_five` と `lastQuadraticPrefix_defect_lt_final`、依存元で `no_circuit_of_final_defect_le_one`、`no_all_quadratic_circuit_le_twelve`、`elevenGate_final_oneHigh_of_lastQuadratic_defect_one` を確認した。最後の定理は最終の二次余剰・高次ランクが `(1,1)` になることを証明する。接尾部で全目標を得る可能性は残る。 [TightCircuit](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N5/TightCircuit.lean) · [TightSuffix](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N5/TightSuffix.lean)
+- 無改変の固定 SHA で `lake build +UnrestrictedBooleanMul.N5.TightCircuit +UnrestrictedBooleanMul.N5.TightSuffix` を実行した。`CircuitPruning.lean:64–65` の公開定義から private な `oldPrefix_le_erasedPrefix` をドット記法で参照する箇所で失敗を確認した。互換性調整後のビルド結果は後の記録に追記する。
+- `PROOF_REPAIR.md` の2ゲートを、上流の ANF 実装を使わず全真理値表から Möbius 変換した。共通の高次部分は `a0 a2 b0 + a0 b0 b2`。戻る二次部分は `a0 a2 + a2 b0 + a0 b2`。512個の目標空間平行移動で交代行列のランクは `{4: 8, 6: 32, 8: 248, 10: 224}`。単独の非零分解可能二次形式の交代ランクは2なので、戻った剰余類に分解可能な代表は存在しない。実際の履歴では `r0,r1,r∞` を3 ANDで生成し、続く2 ANDで `g,h` を作る。`g+h` は個々の AND の出力でなく、同じ高次方向を持つ2出力の和である。`N5.retainedQuadraticProduct_decomposable` が使う「因子が二次容量状態に属し、積そのものが二次で、その状態の外にある」という条件を、履歴を捨てて `g+h` に適用することはできない。 [修復記録](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/n5/PROOF_REPAIR.md) · [CapacityRestart](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N5/CapacityRestart.lean)
+- 上流の局所ビット探索、`not_firstOrderSaturation`、有理点の履歴チャート、そのチャートから一般回路への輸送に残る仮定を確認した。220通りすべてで `unknown` だった12ゲートの全域SATは再実行しなかった。選んだ方針は、最終二次余剰1・高次方向1の分岐に対する Mul₄ へのアフィン制限。9個の独立な有理点制限と、非零行列式を持つ192個の一次多項式行列を調べた。
+
+```sh
+python3 -B research/mul5/verify_morse.py
+python3 -B research/mul5/verify_restrictions.py
+```
+
+## 2026-11-28 23:16–23:24 JST | 入力制限と到達可能な固定分岐
+
+- `Circuit.gate_bound_of_affine_restriction` を Lean 4.35.0-rc3 で検証した。実際のゲートを代入してから冗長ゲートを削除し、制限先の下界に消えた独立ワイヤ方向の数を足す。`#print axioms` は `propext`、`Classical.choice`、`Quot.sound` を報告した。[証明と適用範囲](AFFINE_RESTRICTION.md) · [Lean](AffineRestriction.lean)
+- 上流作業コピーに `oldPrefix_le_erasedPrefix` の可視性だけを変えるパッチを適用し、`CircuitPruning` をビルドした。`TightCircuit` と `TightSuffix` の再試行は別の依存元 `N5/E2/LowSetGeometry.lean` の公開定義から private な `pq0`、`threeU` などを参照する箇所で失敗した。`TightCircuit.lean` と `TightSuffix.lean` の宣言は固定 SHA のソース確認として扱う。`941da51` から指定 SHA までの両ファイルの差分は `module`、`public import`、`@[expose] public section` の追加だった。
+- 10変数の非零分解可能形式174,251個を列挙し、非零で分解可能な代表を持つ剰余171,900個、有効クラス43個を確認した。9有理点制限で消えるクラスは5,409個。192行列に広げると有効42個を排除し、二次形式の座標と256ビット真理値表の両方で判定を照合した。公開されている有効クラス分類の定義に従った集計である。
+- 実際の `u*V, (U+u+v)*(u*V)` の2ゲートは二次余剰1・高次方向1。行列 `[[1,t],[t+1,1]]` の制限で両余剰が消えるため、同履歴の完了には13 AND以上を要する。修復記録の `g+h` は有理点0の制限で消えるので、その既知履歴の11 AND完了も排除した。
+- `P*` の固定の2ゲート履歴 `d=u*U, h=a1*d` は、192行列の4平行移動ずつ計768回で両余剰を保つ。他方、同じ高次ワイヤを保持し、二次容量を与えた状態では、上流の探索と独立のランク比較で目標を増やす最初の積がない。したがってこの固定履歴も11 ANDで完了しない。
+- 残る仮定は、他の `P*` 高次代表、9有理点制限で消えなかった非有効クラス、高次相殺で後から生まれる二次余剰、高次方向2の分岐。12 ANDの全排除も残る。次は固定された `P*` の高次代表を、実際の二次容量内の因子対とアフィン部分で分類し、積の像のランク差を外積・消去で制御する方針が異なる。全域SATは使わなかった。
+- Mul₃ の `UnrestrictedBooleanMul.mc_mul_three` は同じ固定版で実ビルドし、公理出力も上と同じ3件を確認した。制限先の Mul₄ の下界は Morse の公開定理と `N4.mc_mul_four` の固定ソースに依拠した。手元の `lake build +UnrestrictedBooleanMul.N4.Main` は依存モジュールのコンパイルまで進み、今回の停止条件に達した時点で打ち切った。 [Mul₄ 論文](https://arxiv.org/abs/2608.30238) · [固定ソース](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N4/Main.lean)
+
+### 再現コマンド
+
+成果ブランチのワークツリーで、Python 3.12 の標準ライブラリだけで実行できる。
+
+```sh
+python3 -B research/mul5/verify_morse.py
+python3 -B research/mul5/verify_restrictions.py
+python3 -B research/mul5/verify_pstar_suffix.py
+```
+
+固定上流を別ディレクトリに取得して、上流の `lean-toolchain` を使う。下のコマンドは Bash 用。
+
+```sh
+mul5_artifacts="$(git rev-parse --show-toplevel)/research/mul5"
+mul5_checkout="$(mktemp -d)/unrestricted-boolean-mul"
+git clone https://github.com/GregoryMorse/unrestricted-boolean-mul.git "$mul5_checkout"
+cd "$mul5_checkout"
+git checkout --detach 68dede67a4fdc23325bb0a6ecafb084777d4cefe
+mapfile -t mul5_mathlib < <(rg -I '^((public|meta) )*import Mathlib' UnrestrictedBooleanMul | awk '{print $NF}' | sort -u)
+lake exe cache get "${mul5_mathlib[@]}"
+lake build +UnrestrictedBooleanMul.N5.Upper +UnrestrictedBooleanMul.N3
+lake env leanchecker UnrestrictedBooleanMul.N5.Upper
+# 上流スナップショットのビルド失敗の再現は別に実行する。
+# lake build +UnrestrictedBooleanMul.N5.TightCircuit +UnrestrictedBooleanMul.N5.TightSuffix
+git apply --unidiff-zero "$mul5_artifacts/lean-4.35-compat.patch"
+lake build +UnrestrictedBooleanMul.CircuitPruning +UnrestrictedBooleanMul.N4.Target
+lake env lean "$mul5_artifacts/AffineRestriction.lean"
+```
+
+固定した `P*` 履歴について、上流の探索も別に実行できる。以下は上の上流チェックアウトをカレントディレクトリとして実行する。
+
+```sh
+PYTHONPATH=n5/verification/exploration python3 -B - <<'PY'
+from target_tight_suffix_probe import ALL_ONES, A, B, TARGETS, X, basis_key, run_frontier, xor_all
+
+u, v = A[0] ^ A[2] ^ A[3], A[1] ^ A[2] ^ A[4]
+U, V = B[0] ^ B[2] ^ B[3], B[1] ^ B[2] ^ B[4]
+d = u & U
+state = basis_key([ALL_ONES, *X, d, A[1] & d, v & V, (u ^ v) & (U ^ V),
+                   TARGETS[0], xor_all(TARGETS), TARGETS[-1]])
+run_frontier(state, 'P* with retained a1*d', max_levels=1)
+PY
+```
