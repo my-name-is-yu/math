@@ -49,7 +49,14 @@ def radical_sets(values):
     return radicals
 
 
-def check_sections(values, sections, blades):
+def section_shadows(table):
+    pairs = list(combinations(range(6),2))
+    return [sum((table[0][j] ^ table[1<<a][j] ^ table[1<<b][j] ^
+                 table[(1<<a)|(1<<b)][j]) << k for k,(a,b) in enumerate(pairs))
+            for j in range(3)]
+
+
+def check_sections(values, sections, blades, transports):
     assert len(sections) == 127
     expensive = []
     for n,circuit in enumerate(sections,1):
@@ -69,13 +76,18 @@ def check_sections(values, sections, blades):
         cost = len(circuit[0])
         assert cost <= 6
         if cost == 6:
-            pairs = list(combinations(range(6),2))
-            shadow = [sum((lower[0][j] ^ lower[1<<a][j] ^ lower[1<<b][j] ^
-                           lower[(1<<a)|(1<<b)][j]) << k for k,(a,b) in enumerate(pairs))
-                      for j in range(3)]
+            shadow = section_shadows(lower)
             assert len(set(sums(shadow))) == 8
             assert not flat_five_on_six(shadow,blades)
+            # Independent lower route to the pinned six-input general-circuit
+            # certificates. A change of basis preserves the physical cost.
+            base,columns = transports.pop(n)
+            assert tuple(base) in {(513,1040,4354),(16897,692,6289),(16897,692,1356)}
+            assert len(columns) == 6 and set(points6 := sums(columns)) == set(range(64))
+            new_shadows = section_shadows([lower[p] for p in points6])
+            assert set(sums(new_shadows)) == set(sums(base))
             expensive.append(n)
+    assert not transports
     return expensive
 
 
@@ -87,11 +99,16 @@ def main():
     assert expected[-1] == tuple(seven_forms(283))
     radicals, heavy, star_values = [], [], []
     blades = {wedge(a,b) for a,b in combinations(range(1,64),2)}
-    for row in records:
+    transports = [{} for _ in records]
+    for index,normal,base,columns in json.loads((ROOT/'twins-section-transports.json').read_text()):
+        assert 0 <= index < len(records) and normal not in transports[index]
+        transports[index][normal] = base,columns
+    assert sum(map(len,transports)) == 18
+    for row,charts in zip(records,transports,strict=True):
         table = truth_table(row['forms'])
         check_table(7,(row['gates'],row['outputs']),table)
         radicals.append(radical_sets(table))
-        heavy.append(check_sections(table,row['sections'],blades))
+        heavy.append(check_sections(table,row['sections'],blades,charts))
         if all(len(kernel) == 2 for kernel in radicals[-1]):
             directions = [0] + [max(kernel) for kernel in radicals[-1]]
             values = []
