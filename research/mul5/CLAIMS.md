@@ -6,6 +6,7 @@
 
 | ID・水準 | 主張 | 検証 |
 | --- | --- | --- |
+| G4・C/L | 6入力・4独立出力でも、一般6対全二次7の厳密な差が生じる。この新例の15個の3出力射影は一般・全二次とも5が3件、6が12件。 | 厳密値はC、構成と高次ランク1は `FourOutputGap.both_compute`、`FourOutputGap.same_nonzero_high` でL。上流依存なし。[証明書・検査時間・公理](four-output-gap/CLAIMS.md) |
 | G・L/C | 6入力・5出力の二次写像に一般6、全二次7のギャップがあり、一般回路の高次ランクは1。 | `RankOneGapCertificate.mc_gapTarget`、`RankOneGapCertificate.gapTarget_quadratic_exact` が回路モデルで厳密値を証明する。15ビット係数の下界は `no_six_affine_products`、ANF の下界は `no_six_quadratic_circuit` と `no_five_unrestricted_circuit`。独立な高次ランク・係数表検査は [反例の主張一覧](transfer-gap/CLAIMS.md)。 |
 | G-P・C | 5出力反例の非零な真部分空間372個では一般と全二次の最小AND数が一致する。3出力は最小3・4・5がそれぞれ1・18・136空間。4出力は最小5・6がそれぞれ3・28空間。 | `python3 -B research/mul5/projections/verify.py`（リポジトリ起点、約1分）。一般回路の閉包証明書と全64入力の構成を照合。上流定理への依存なし。[射影の検査範囲と証明](projections/README.md) |
 | L1・L | 一般のワイヤ空間の次元勘定により、二次目標の次元 (m) と高次ランク (
