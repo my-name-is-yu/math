@@ -15,7 +15,7 @@ The definitions `WTensor.OrdinaryTensor`, `WTensor.HasOrdinaryDecomposition`, an
 
 | Claim | Modes | Field | Lean theorem in namespace `WTensor` |
 |---|---:|---|---|
-| $R(F_{a,-a}\otimes W_3)\ge16$ for every $a$, where octic entries by weight are $(a,1,0,0,0,0,0,1,-a)$ | 11 | Any field | `ordinaryRank_octic_opposite_W_ge_16` |
+| $R(F_{a,b}\otimes W_3)\ge16$ for every $a,b$, where octic entries by weight are $(a,1,0,0,0,0,0,1,b)$ | 11 | Any field | `ordinaryRank_octic_W_ge_16` (specialization `ordinaryRank_octic_opposite_W_ge_16`) |
 | $R(W_3)\ge 3$ | 3 | Any field | `ordinaryRank_W_ge_3` |
 | $R(I_2\otimes W_3)\ge 6$ | 5 | Any field | `ordinaryRank_I2W_ge_6` |
 | $R(W_3^{\otimes2})\ge 8$ | 6 | Any field | `ordinaryRank_WW_ge_8` |
@@ -35,6 +35,7 @@ lake env lean research/w-tensor/lean/RationalUpper.lean
 The kernel reports the following axioms.
 
 ```text
+'WTensor.ordinaryRank_octic_W_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WTensor.ordinaryRank_octic_opposite_W_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WTensor.ordinaryRank_W_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WTensor.ordinaryRank_I2W_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,7 +49,7 @@ The kernel reports the following axioms.
 
 The lower proof applies coefficient comparison to arbitrary factors, identifies all Gram blocks, clears the polynomial denominators, and proves that the three block families force the claimed rank budget. Over a finite field the same decomposition maps into an infinite field with the same length. The equalities use the cubic perturbation identities for $W$ and the 20-term Chen–Friedland identity, then cast their rational coefficients into the field. [Lower-bound proof code](lean/MomentCertificate.lean) · [Field extension](lean/FieldExtension.lean) · [Exact upper-bound proof code](lean/RationalUpper.lean)
 
-The separate [octic restriction](lean/OcticRestriction.lean) maps each arbitrary eleven-mode decomposition on $b=-a$ to an eight-mode decomposition of the same length. Together with the C upper table this gives ordinary and partially symmetric rank 16 for the entire complex one-parameter family.
+The separate [octic restriction](lean/OcticRestriction.lean) splits each eleven-mode atom by its first flag. The two resulting eight-mode pieces have identical right Gram rows, so the Gram matrix still factors through the original number of atoms. Together with the C upper table this gives ordinary and partially symmetric rank 16 on the entire complex parameter plane.
 
 ### Auxiliary Lean checks
 

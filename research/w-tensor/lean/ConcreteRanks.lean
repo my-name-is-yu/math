@@ -56,6 +56,34 @@ private theorem prod_wslots {m : ℕ} (f : WSlot m → K) :
 
 variable [Infinite K]
 
+/-- If labels split only the left side of an atom, the Gram matrix still
+    factors through the original atom index. This permits a left map depending
+    on the first spectator coordinate. -/
+theorem shared_right_atom_count {S A B Label : Type*} [Fintype S] [Fintype A]
+    [Fintype B] [Fintype Label] [Nonempty Label] [DecidableEq S] [DecidableEq B]
+    (D : WAtoms K S (A × Label) B) (hD : D.MomentEquations)
+    (hs : ∀ s i j, D.second (s,i) = D.second (s,j))
+    (hr : ∀ s i j, D.right (s,i) = D.right (s,j))
+    (hh : ∀ s i j, D.hinge (s,i) = D.hinge (s,j)) :
+    Fintype.card (GramIndex S B) ≤ Fintype.card A := by
+  classical
+  let E := D.correctHinges
+  have hE : E.MomentEquations := D.correctHinges_moments hD
+  obtain ⟨u,hu,hn,he⟩ := choose_gram_parameters E hE D.correctHinges_nonzero
+  let label : Label := Classical.choice ‹Nonempty Label›
+  have same (s : A) (i : Label) (j : GramIndex S B) :
+      E.rightMatrix u (s,i) j = E.rightMatrix u (s,label) j := by
+    simp only [E, WAtoms.rightMatrix, WAtoms.correctHinges, hs s i label,
+      hr s i label, hh s i label]
+  let L : Matrix (GramIndex S B) A K := fun i s => ∑ l, E.leftMatrix u i (s,l)
+  let R : Matrix A (GramIndex S B) K := fun s j => E.rightMatrix u (s,label) j
+  have factor : E.gram u = L * R := by
+    ext i j
+    simp only [WAtoms.gram, Matrix.mul_apply, Fintype.sum_prod_type, L, R, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun s _ =>
+      Finset.sum_congr rfl fun l _ => congrArg (_ * ·) (same s l j)
+  exact card_le_of_matrix_factorization _ _ _ factor (gram_det E hE u hu hn he)
+
 theorem separatedIW_rankAtLeast (k m : ℕ) :
     OrdinaryRankAtLeast (separatedIW (K := K) k m) (Fintype.card (GramIndex (Fin m) (Fin k))) := by
   intro r ⟨factor,hfactor⟩

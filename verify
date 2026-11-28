@@ -24,7 +24,8 @@ done
 # The claim theorems must appear and only Lean's standard axioms may be used.
 for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     ordinaryRank_I2WW_ge_16 ordinaryRank_WWW_ge_20 ordinaryRank_WW_eq_8 \
-    ordinaryRank_I2WW_eq_16 ordinaryRank_WWW_eq_20 ordinaryRank_octic_opposite_W_ge_16; do
+    ordinaryRank_I2WW_eq_16 ordinaryRank_WWW_eq_20 \
+    ordinaryRank_octic_W_ge_16 ordinaryRank_octic_opposite_W_ge_16; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 

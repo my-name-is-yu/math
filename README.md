@@ -23,7 +23,9 @@ python -m pip install -r requirements.txt
 ./verify
 ```
 
-The first run fetches and builds the locked Lean dependencies. The [toolchain file](lean-toolchain) selects Lean 4.19.0 and the [manifest](lake-manifest.json) pins Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b` and all transitive dependencies. Mathlib uses Apache 2.0. The source build requires no Mathlib binary cache. The [CI workflow](.github/workflows/verify.yml) uses the same verification command.
+The first run fetches and builds the locked Lean dependencies. The [toolchain file](lean-toolchain) selects Lean 4.19.0 and the [manifest](lake-manifest.json) pins Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b` and all transitive dependencies. Mathlib uses Apache 2.0. The new symbolic discriminant check uses python-flint 0.8.0, whose distribution includes its MIT license and the notices for its bundled numerical libraries. [Pinned python-flint source](https://github.com/flintlib/python-flint/tree/4920921499af6a70c70b8465f65f5015257b472d)
+
+The source build requires no Mathlib binary cache. The [CI workflow](.github/workflows/verify.yml) uses the same verification command.
 
 See the [claims and verification levels](research/w-tensor/CLAIMS.md), [research log](research/w-tensor/RESULTS.md), and [independent review notes](research/w-tensor/FRESH_REVIEW.md). See [LICENSE](LICENSE) for the code and documentation licenses and [CITATION.cff](CITATION.cff) for citation metadata.
 
@@ -39,6 +41,6 @@ Chen–Friedland already prove the square rank and give the 20-term cube constru
 
 Grouped modes change the problem. The three-mode Kronecker square has rank 7, and the three-mode Kronecker cube has rank 16. The [Dicke formula](research/w-tensor/DICKE.md), [nine-slot grouping table](research/w-tensor/CUBE_GROUPING.md), and [binary-form product bounds](research/w-tensor/BINARY_FORMS.md) are accompanied by written proofs and separately checked examples. The core finite-field lower bounds can be strict, since a matching upper-bound decomposition may require field elements unavailable in the original field.
 
-For arbitrary nonzero complex binary forms, a [written residue proof](research/w-tensor/BINARY_EQUALITY.md) attains the ordinary-rank lower bound with partially symmetric terms. A symbolic certificate covers the whole two-double-root octic stratum times a cubic W, with 16 terms for every value of both octic parameters. On the one-parameter slice $b=-a$, Lean also certifies the lower bound 16 over every field, giving an exact complex rank with machine-checked evidence on both sides. Further root-indexed decompositions use 17, 34 and 40 terms. [Coefficient tables](research/w-tensor/certificates/binary_residue.py)
+For arbitrary nonzero complex binary forms, a [written residue proof](research/w-tensor/BINARY_EQUALITY.md) attains the ordinary-rank lower bound with partially symmetric terms. A symbolic certificate covers the whole two-double-root octic stratum times a cubic W, with 16 terms for every value of both octic parameters. Lean certifies the lower bound 16 over every field for all $a,b$, giving exact complex rank 16 across the entire normalized parameter plane with machine checks on both sides. Further root-indexed decompositions use 17, 34 and 40 terms. [Coefficient tables](research/w-tensor/certificates/binary_residue.py)
 
 This research used AI to develop the mathematics, write the verification code, and review the arguments. It has not undergone human peer review. The claim register specifies the evidence attached to each result.

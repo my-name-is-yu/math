@@ -124,3 +124,7 @@ lean research/w-tensor/Specialization.lean
 二つの二重根をもつ八次形式の正規形 $(a,1,0,0,0,0,0,1,b)$ と $W_3$ の11モード積では、16項の式が全ての複素数 $a,b$ に通る。成分と判別式の最高次係数を整数係数多項式として検査した（C）。$b=-a$ では3組の局所写像による縮約を Lean で検証し、任意の体で下界16を得た（L）。この直線上では複素通常ランク16の上下界がともに機械検証済み。残る形式化は直線外の一様下界と一般留数定理。次に機械検証を広げるなら、二つの旗の値に応じて異なる三次形式が残る縮約に対する下界を扱う。[一般証明・構成](BINARY_EQUALITY.md) · [検証水準](CLAIMS.md)
 
 再実行はルートで `./verify`。個別には `lake env lean research/w-tensor/lean/OcticRestriction.lean` と `python3 -B research/w-tensor/check_binary_residue.py`。依存は `requirements.txt` に固定。
+
+### 02:39 JST · 任意の二係数で下界を Lean 検証
+
+八次形式の係数条件 $b=-a$ を外した。第1の旗をラベルとして各項を二つに分け、旗に応じて第1組を異なる線形写像で送る。得られる二項は右側の Gram 行列の同じ行を共有する。左側の二列を足せば、Gram 行列は元の項数を通って因数分解する。任意の体・任意の $a,b$ で、11モード通常ランクの下界16が `WTensor.ordinaryRank_octic_W_ge_16` として Lean で通った。公理は `[propext, Classical.choice, Quot.sound]`。上界 C と合わせ、複素数上の正規化した二重根二つの八次族はパラメータ平面の全域でランク16。一般の二元形式積は P。次の形式化対象は、今回のような旗付き縮約を仮定せずにコンパニオン行列の下界を証明すること。[証明・再実行](BINARY_EQUALITY.md)
