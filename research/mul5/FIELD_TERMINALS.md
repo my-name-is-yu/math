@@ -1,0 +1,16 @@
+# Last output columns of an eleven-AND Mul₅ circuit
+
+The final AND contributes a column \(c\) to the nine polynomial output coefficients. If \(c=0\), the gate can be removed. For a nonzero column the eight quadratic outputs of the quotient by \(\langle c\rangle\) must already be available from the first ten gates. This statement uses the actual output readout of the circuit.
+
+There are 66 distinct columns of the form \(c=g r\), where \(0\ne g\) has degree at most two, \(r\ne0\) has degree at most six and is a multiple of one of the three irreducible quartics. For each column choose \(a,b,c',d\) of degree at most one with \(ad+bc'=g\). Substitute \(A=aP+bQ\), \(B=c'P+dQ\), with four-coefficient inputs \(P,Q\). The cross term is \(gPQ\), and the square terms are affine functions of the input bits. After quotienting the nine-bit output by the last column, the restricted quadratic output dimension is six. The quotient of \(gPQ\) still determines \(PQ\) modulo the selected quartic. This gives all four outputs of GF(16) multiplication by a free linear readout. The checker verifies each readout and its rank on all 256 restricted inputs and checks the change of field basis.
+
+The affine restriction bound for the eight-output quotient gives at least \(9+(8-6)=11\) gates **before** the final AND if the unrestricted GF(16) cost is nine. Thus these 66 columns are excluded from an eleven-gate circuit, for any chronological gate history. The unrestricted GF(16) lower bound includes a written schedule reduction; this application inherits that P dependency. The count, ranks and readouts are C. [Kernel-checked restriction theorem](https://github.com/my-name-is-yu/math/blob/ad960172a06490184e5a8c3d2e6b14b49b1ae3dd/research/mul5/AffineRestriction.lean) · [GF(16) dependence](eight-input-lifts/CLAIMS.md)
+
+```sh
+python3 -B research/mul5/verify_field_terminal.py
+```
+
+
+A second argument adds 96 disjoint columns under the published two-output transfer theorem. Ninety are multiples of an irreducible quintic. For each of the six field projections, dropping the last three gate columns from five independent field outputs leaves a pair of independent forms. Each of its three nonzero combinations has polar rank ten. In a flat circuit the three words therefore have total weight at least 15, and each product contributes at most two. The pair needs at least eight ANDs. Two-output transfer gives the same general lower bound. Adding the three dropped gates gives at least eleven for full GF(32). A quintic multiple is invisible to that field projection, so a corresponding terminal gate of an eleven-gate Mul₅ circuit would leave at most ten gates for the field map. The other six columns use the inverse alternating forms of saturated pairs. Together the two arguments exclude 162 of 511 nonzero columns and leave 349. [Six-column certificate and recurrence](TERMINAL_PENCILS.md) · [Independent field lists](audit/verify_terminal_sets.py)
+
+All 174,251 linear eight-dimensional sections were independently audited. The combination of a two-dimensional rank drop and a complete GF(16) readout after an invertible affine change of inputs is possible for exactly these 66 columns. This explains why varying the eight-dimensional restriction cannot extend this particular test. [Exact scope and reproduction](FIELD16_SECTION_SCOPE.md)

@@ -1,0 +1,41 @@
+name: Mul5 terminal output flags and sections
+on:
+  push:
+    paths:
+      - 'research/mul5/terminal-flags/**'
+      - 'research/mul5/eight-input-lifts/**'
+      - 'research/mul5/verify_field*.py'
+      - 'research/mul5/verify_terminal_pencils.cpp'
+      - 'research/mul5/verify_field16_sections.cpp'
+      - 'research/mul5/verify_output_flag_ceiling.cpp'
+      - 'research/mul5/audit/verify_terminal_sets.py'
+      - '.github/workflows/terminal-flags.yml'
+  pull_request:
+    paths:
+      - 'research/mul5/terminal-flags/**'
+      - 'research/mul5/eight-input-lifts/**'
+      - 'research/mul5/verify_field*.py'
+      - 'research/mul5/verify_terminal_pencils.cpp'
+      - 'research/mul5/verify_field16_sections.cpp'
+      - 'research/mul5/verify_output_flag_ceiling.cpp'
+      - 'research/mul5/audit/verify_terminal_sets.py'
+      - '.github/workflows/terminal-flags.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          url=https://github.com/leanprover/lean4/releases/download/v4.35.0-rc3/lean-4.35.0-rc3-linux.tar.zst
+          curl -fL --retry 4 "$url" -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Check the input sections, output flags and Lean recurrence
+        run: ./research/mul5/terminal-flags/verify.sh
