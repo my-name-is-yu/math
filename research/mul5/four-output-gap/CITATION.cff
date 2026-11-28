@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the version of the four-output certificates you checked."
+title: "A four-output quadratic Boolean map with unrestricted complexity six and quadratic complexity seven"
+type: software
+authors:
+  - name: math repository contributors
+repository-code: "https://github.com/my-name-is-yu/math"
+license: MIT
+keywords:
+  - multiplicative complexity
+  - quadratic Boolean maps
+  - XOR-AND circuits
+  - finite certificates
