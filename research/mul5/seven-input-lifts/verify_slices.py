@@ -4,6 +4,7 @@
 This uses upper circuits only. It does not assume optimality of the six-input
 tables or enumerate equivalence classes of seven-input maps.
 """
+from collections import Counter
 from functools import cache
 import gzip
 from itertools import combinations, product
@@ -44,9 +45,9 @@ def check_cover():
     assert len(cost) == 144 and max(cost.values()) == 6
     flags = {tuple(r['prefix']): r for r in data['flags']}
     assert len(flags) == len(data['flags']) == 28
-    current = {()}
+    current = {(): 1}
     for _ in range(3):
-        next_level = set()
+        next_level = {}
         for prefix in current:
             row = flags.pop(prefix)
             space = set(sums(prefix))
@@ -67,24 +68,25 @@ def check_cover():
                             todo.append(y)
                 assert orbit.isdisjoint(visited)
                 visited |= orbit
-                next_level.add((*prefix, rep))
+                next_level[(*prefix, rep)] = current[prefix] * len(orbit)
             assert visited == set(labels)
         current = next_level
     assert not flags and len(current) == 1328
     pair_prefixes = {f[:2] for f in current}
     cheap_extensions = set()
-    targets = set()
+    targets = Counter()
     for row in data['changes']:
         terminal, target = tuple(row['flag']), tuple(row['target'])
-        current.remove(terminal)
+        flags_at_target = current.pop(terminal)
         g = action(tuple(row['inputs']))
         assert {g(t) for t in sums(terminal)} == set(sums(target))
-        targets.add(target)
+        targets[target] += flags_at_target
         if cost[target] <= 5:
             cheap_extensions.add(terminal[:2])
-    assert not current and targets == set(cost)
+    assert not current and set(targets) == set(cost)
     assert cheap_extensions == pair_prefixes
-    return {t for t in targets if cost[t] == 6}
+    assert sum(targets.values()) == 21 * 209386049731
+    return {t for t in targets if cost[t] == 6}, targets
 
 
 def check_lifts():
@@ -123,7 +125,7 @@ def check_lifts():
 
 
 def main():
-    hard = check_cover()
+    hard, _ = check_cover()
     additional = check_lifts()
     assert len(hard) == 8 and hard == additional | {BASE} and len(additional) == 7
     print('1328 covered flags, 144 terminal targets; seven more bases each lift all 262144 slopes with six products.')

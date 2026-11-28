@@ -5,6 +5,10 @@ The local and constant-rank covers prove that this is the only exceptional
 orbit. Here we count its stabilizer directly, without invoking a group database.
 """
 from math import prod
+from verify_cover import records, shifts
+from verify_slices import check_cover
+from verify_lifts import BASE
+from collections import Counter
 from verify_geometry import GROUP, INDICES, radical
 from verify_lifts import polar, radical_obstruction, seven_forms, sums
 
@@ -59,6 +63,17 @@ def main():
     order = prod(128-(1<<i) for i in range(7))
     grassmann = prod((1<<21)-(1<<i) for i in range(3)) // 168
     assert divmod(order,168) == (975297576960,0) and grassmann == 54900840777134275
+    # Count again from flags of the restriction to a single fixed hyperplane.
+    # A three-space upstairs restricting injectively is the graph of a slope
+    # matrix. Each three-space of the slice occurs in exactly 21 full flags.
+    _, flag_counts = check_cover()
+    exceptional_lifts = Counter({BASE: 8 * len(set(shifts(BASE)))})
+    for row in records('chart-changes.jsonl.gz'):
+        if tuple(row[4:7]) == BASE:
+            base = tuple(row[:3])
+            exceptional_lifts[base] += len(set(shifts(base)))
+    total_flags = sum(ways*exceptional_lifts[base] for base,ways in flag_counts.items())
+    assert divmod(total_flags,21) == (order // 168,0)
     print('One cost-seven orbit: stabilizer 168, hence 975,297,576,960 of '
           '54,900,840,777,134,275 labeled three-spaces modulo affine functions.')
 
