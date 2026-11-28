@@ -103,3 +103,40 @@ matrix span and the abstract tight-output argument are given in
 coefficient calculations that use them have finite checkers. The
 simultaneous basis exchange and the eight-to-seven restriction now have
 separate **L** statements in the packed binary matrix model.
+
+The transposition argument for the $R,E$ XOR lower bounds and the
+recurrence-catalogue rules are explained in [LINEAR.md](LINEAR.md). The
+two concrete improvements at 96 and 128 have separate circuit-level
+checks. Exact optimality of the other XOR schedules remains open.
+
+## Dependencies and publication units
+
+- Lean **4.19.0**, commit
+  `6caaee842e9495688c1567e78c0e68dbb96942aa`, and its bundled standard
+  library are Apache-2.0. `lean-toolchain` and the release archive
+  SHA-256 are pinned.
+- The proof suite pins PySAT **1.8.dev24** and six **1.17.0**. PySAT and
+  six are MIT-licensed. Bundled solvers retain their respective
+  upstream notices. The CI interpreter is Python **3.12.14**.
+  [PySAT license](https://github.com/pysathq/pysat/blob/1.8.dev24/LICENSE.txt)
+- The independent DRAT verifier is drat-trim at
+  `2e3b2dc0ecf938addbd779d42877b6ed69d9a985` under its MIT license.
+  The command pins its source hash and builds it.
+  [License](https://github.com/marijnheule/drat-trim/blob/2e3b2dc0ecf938addbd779d42877b6ed69d9a985/LICENSE)
+- Wang's certificate data are pinned to
+  `9db3d215267932ba3e8801a10655a2d538ed13d8`. Their MIT notice is included,
+  and the local Python checker replays the lower bounds without building
+  Wang's C++ implementation. [License](proofs/wang/LICENSE)
+- The independent concrete gate check fetches the external Yale circuit
+  archive by its SHA-256 and reads two data files. The archive is not
+  redistributed. [Author archive](https://www.cs.yale.edu/homes/peralta/CircuitStuff/BinPolMult.tar.gz)
+
+The XOR artifact can stand on its own with the Lean modules, gate schedules,
+checker, gate comparison data, and source citations. The rank-17 result is a
+separate citable unit using the 17-term witness, capacity certificate,
+included Wang data, and independent checkers. A third citable unit is the
+seven-term lower bound with the rectangular certificate, pair-sum checker,
+and the Lean transfer to eight terms. Each unit can be tagged for
+archival after the intended metadata and archive contents receive a human
+review. Allow roughly 30–60 minutes for that review and archive setup per
+unit. A DOI and archival release are publication steps.
