@@ -1,0 +1,35 @@
+name: Five-output code and polynomial lower bounds
+on:
+  push:
+    paths:
+      - 'research/mul5/field-code/**'
+      - 'research/mul5/rank-one-budget/**'
+      - 'research/mul5/verify_field32_code.py'
+      - 'research/mul5/certificates/mul5_13.json'
+      - '.github/workflows/field-code.yml'
+  pull_request:
+    paths:
+      - 'research/mul5/field-code/**'
+      - 'research/mul5/rank-one-budget/**'
+      - 'research/mul5/verify_field32_code.py'
+      - 'research/mul5/certificates/mul5_13.json'
+      - '.github/workflows/field-code.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          url=https://github.com/leanprover/lean4/releases/download/v4.35.0-rc3/lean-4.35.0-rc3-linux.tar.zst
+          curl -fL --retry 4 "$url" -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Rebuild the complete code and circuit lower bounds
+        run: ./research/mul5/field-code/verify.sh

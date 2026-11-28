@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the version of these verification artifacts that you checked."
+title: "Binary output codes and a quadratic lower bound for five-term multiplication"
+type: software
+authors:
+  - name: math repository contributors
+repository-code: "https://github.com/my-name-is-yu/math"
+license: MIT
+keywords:
+  - quadratic Boolean functions
+  - multiplicative complexity
+  - quadratic circuits
+  - proof certificates
