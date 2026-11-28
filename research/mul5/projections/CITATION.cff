@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the version of the projection certificates you checked."
+title: "Exact XOR–AND complexities of all output projections of a six-input transfer gap"
+type: software
+authors:
+  - name: math repository contributors
+repository-code: "https://github.com/my-name-is-yu/math"
+license: MIT
+keywords:
+  - multiplicative complexity
+  - quadratic Boolean maps
+  - finite certificates
