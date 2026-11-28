@@ -39,7 +39,10 @@ for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     BinaryCover.NormData.eliminant_degree BinaryCover.shift_clear BinaryCover.projected_norm_degree \
     BinaryCover.polynomial_cokernel_dimension BinaryCover.pencil_cokernel_dimension \
     BinaryCover.algebra_fiber_length BinaryCover.fiber_length \
-    BinaryCover.pencilOf_equation BinaryCover.point_chart; do
+    BinaryCover.pencilOf_equation BinaryCover.point_chart BinaryBlock.cofinite_separable_pencil \
+    BinaryCover.simultaneous_sheet_roots BinaryCover.repeated_cyclic_points \
+    BinaryCover.character_congruences BinaryCover.no_alias BinaryCover.repeated_monomial_weights \
+    BinaryBlock.repeated_dicke_rank; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 

@@ -2,6 +2,14 @@
 
 **L** means that the pinned Lean kernel checked the stated result. **C** means that the specified independent certificate or finite computation is reproducible. **P** denotes a written proof. Timings are wall-clock seconds with Python 3.12.14 and a warm Lean dependency cache on the development machine. All commands below are relative to the repository root. [Reproduction and setup](../../README.md)
 
+## L · Distinct points on repeated cyclic covers
+
+Over an algebraically closed field of characteristic zero, for any positive $c$ and any $m≥1$, take all $m$ covers $z_i^c=t$. If $L_i(0)≠0$ and $\deg L_i≤δ_i$, the final equation $t\prod z_i^{δ_i}+a\prod L_i(z_i)=0$ has exactly $(c+\sum_i δ_i)c^{m-1}$ distinct ordered solutions for all parameters outside a finite set. The same parameter works on every sheet, including when the polynomials repeat or have multiple roots. The proof constructs the entire set of solutions. `WTensor.BinaryCover.repeated_cyclic_points`, `WTensor.BinaryCover.simultaneous_sheet_roots` and `WTensor.BinaryBlock.cofinite_separable_pencil` each print `[propext, Classical.choice, Quot.sound]`. [Lean proof](lean/BinarySheets.lean)
+
+For $L_i=1$ a single weight per node reproduces every coefficient through degrees $2(c-1)+δ_i$ with target weight $c-1$ in each block. No choice depends on the coordinate being verified. `WTensor.BinaryCover.repeated_monomial_weights`, `WTensor.BinaryCover.character_congruences` and `WTensor.BinaryCover.no_alias` each print `[propext, Classical.choice, Quot.sound]`. [Weight identity](lean/BinaryCharacters.lean)
+
+For $m≥1$, $n≥1$, and $δ_i≥0$, the product of the degree-$2n+δ_i$ Dicke tensors of weight $n$ has ordinary and partially symmetric rank $(n+1+\sum_iδ_i)(n+1)^{m-1}$. The result is over every algebraically closed field of characteristic zero, with all original modes separate. `WTensor.BinaryBlock.repeated_dicke_rank` also gives attainment in the explicit predicate `HasBlockPowers`. Its axiom report is `[propext, Classical.choice, Quot.sound]`. [Rank definitions and equality](lean/BinaryCyclicRank.lean)
+
 ## L · Ordinary rank
 
 Let `Basis m` be the finite coordinate set for mode `m`. A tensor is a function `((m : Mode) → Basis m) → K`. Its ordinary rank is the least natural number `r` satisfying this Lean predicate.

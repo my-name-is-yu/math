@@ -12,6 +12,8 @@ The Lean kernel checks the lower bounds over **every field** and the exact ranks
 
 The middle value answers Chen–Friedland's Open Problem 16(3). Their Lemma 15 then gives a nine-mode lower bound of 17. Here the formal proof gives the nine-mode lower bound of 20 directly. [Chen–Friedland, arXiv:1708.08578v2](https://arxiv.org/abs/1708.08578v2)
 
+A uniform Lean equality also covers products of Dicke tensors having the same smaller exponent $n≥1$. For any number $m$ of blocks of degrees $2n+δ_i$, both the separate-mode ordinary rank and the partially symmetric rank equal $(n+1+\sum_iδ_i)(n+1)^{m-1}$ over algebraically closed fields of characteristic zero. The proof counts distinct ordered tuples and checks one weight per tuple for every coefficient. [Verification levels and scope](research/w-tensor/CLAIMS.md)
+
 ## Reproduce
 
 Install Elan, Git, Bash, Python 3.12, and a C++20 compiler. Run these commands from a checkout.

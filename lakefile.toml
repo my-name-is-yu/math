@@ -1,6 +1,6 @@
 name = "w_tensor_verification"
 version = "0.1.0"
-defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank", "BinaryNorm", "BinaryCover", "BinaryFiber", "BinaryFiberAlgebra", "BinaryPencilChart"]
+defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank", "BinaryNorm", "BinaryCover", "BinaryFiber", "BinaryFiberAlgebra", "BinaryPencilChart", "BinarySheets", "BinaryCharacters", "BinaryCyclicRank"]
 
 [[require]]
 name = "mathlib"
@@ -109,4 +109,16 @@ srcDir = "research/w-tensor/lean"
 
 [[lean_lib]]
 name = "BinaryPencilChart"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinarySheets"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCharacters"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCyclicRank"
 srcDir = "research/w-tensor/lean"

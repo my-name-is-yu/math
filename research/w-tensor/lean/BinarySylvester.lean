@@ -59,9 +59,9 @@ theorem double_dvd_of_not_separable [IsAlgClosed K] {g : K[X]} (h : ¬g.Separabl
 
 /-- The exceptional parameters of a coprime pencil lie among the images
     of the roots of its nonzero Wronskian. -/
-theorem exists_separable_pencil [IsAlgClosed K] [CharZero K] {B P : K[X]}
+theorem cofinite_separable_pencil [IsAlgClosed K] [CharZero K] {B P : K[X]}
     (cop : IsCoprime B P) (hd : 0 < B.natDegree) :
-    ∃ t : K, (B+C t*P).Separable := by
+    ∃ bad : Finset K, ∀ t ∉ bad, (B+C t*P).Separable := by
   classical
   let W := B.derivative*P - B*P.derivative
   have hw : W ≠ 0 := by
@@ -71,9 +71,8 @@ theorem exists_separable_pencil [IsAlgClosed K] [CharZero K] {B P : K[X]}
     have der : B.derivative ≠ 0 := fun x =>
       hd.ne' (natDegree_eq_zero_of_derivative_eq_zero x)
     exact (not_le_of_gt (natDegree_derivative_lt hd.ne')) (natDegree_le_of_dvd dvd der)
-  obtain ⟨t,ht⟩ := Infinite.exists_not_mem_finset
-    (W.roots.toFinset.image fun a => -B.eval a / P.eval a)
-  refine ⟨t, (isCoprime_iff_aeval_ne_zero_of_isAlgClosed K K _ _).mpr ?_⟩
+  refine ⟨W.roots.toFinset.image (fun a => -B.eval a / P.eval a), fun t ht => ?_⟩
+  apply (isCoprime_iff_aeval_ne_zero_of_isAlgClosed K K _ _).mpr
   intro a
   by_contra! hh
   obtain ⟨z,z'⟩ := hh
@@ -93,6 +92,15 @@ theorem exists_separable_pencil [IsAlgClosed K] [CharZero K] {B P : K[X]}
   refine ⟨a, Multiset.mem_toFinset.mpr ((mem_roots hw).mpr wa), ?_⟩
   apply (div_eq_iff hp).mpr
   linear_combination -h0
+
+theorem exists_separable_pencil [IsAlgClosed K] [CharZero K] {B P : K[X]}
+    (cop : IsCoprime B P) (hd : 0 < B.natDegree) :
+    ∃ t : K, (B+C t*P).Separable := by
+  obtain ⟨bad,h⟩ := cofinite_separable_pencil cop hd
+  obtain ⟨t,ht⟩ := Infinite.exists_not_mem_finset bad
+  exact ⟨t,h t ht⟩
+
+#print axioms cofinite_separable_pencil
 
 /-- The inverse Hankel matrix gives a polynomial dual to the highest
     coefficient. Its coprimality with the minimal relation is proved at every root. -/
