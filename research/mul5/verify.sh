@@ -86,7 +86,8 @@ grep -Fq '470d5ce1400764999581fd26d5d72b00d990b0f4' "$scratch/lean-version"
 
 if [[ ${MUL5_SKIP_CACHE:-0} != 1 ]]; then
   mapfile -t imports < <(awk '/^(public |meta )*import Mathlib/ {print $NF}' \
-    $(git ls-files 'UnrestrictedBooleanMul/*.lean') | sort -u)
+    $(git ls-files 'UnrestrictedBooleanMul/*.lean') \
+    "$source_dir"/*.lean | sort -u)
   timed lake exe cache get "${imports[@]}"
 fi
 timed lake build +UnrestrictedBooleanMul.N5.Upper +UnrestrictedBooleanMul.N3 \
