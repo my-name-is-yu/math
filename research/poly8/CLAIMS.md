@@ -25,6 +25,14 @@ Run the complete verification suite from the repository root:
 | **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
 | **C** | Explicit full-product circuits give $M(96)\le6,989$ and $M(128)\le11,229$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
 | **L** | In each of the two remaining six-term profile orientations, a term with nonzero left $x$-coefficient and right constant coefficient cannot supply the missing $x$-coefficient. | `Rank6Last.lean` independently computes the tight output spaces and checks both finite cases. The complete rank proof is C. |
+| **C** | In every seven-term 21-product decomposition, at least five output vectors have nonzero coordinates at multiple places in each of nine specified CRT frames. | All 11,358,880 one-sided multisets per representative frame, every relative order and 614 concrete component exclusions. [Definitions and replay](RESIDUALS.md#local-sections-and-coverage) |
+| **C** | For either representative frame, five shared pairs drawn from a common five-element subset of the 40 seed pairs, with any right permutation, cannot complete a 21-product scheme with sixteen pure outputs. | 78,960,960 labelled choices per frame; independent component exclusions for all 6 and 14 survivors. [Five-slot replay](RESIDUALS.md#five-shared-slots-from-the-seed-factors) |
+| **C** | Every fixed residual on at most five slots in each of the three published seed tables retains its original rank. For the NIST seed this holds through eight slots. With arbitrary output refitting on the retained terms, at least eight original NIST input products must change. | Three full coefficient tables, all small residuals, the earlier outside-dimension bound, and all 319,770 eight-subsets. [Residual search and exact scope](RESIDUALS.md#fixed-residual-tensors) |
+| **L** | Seven rank-one matrices cannot cover the projected slices of the unique critical NIST eight-slot residual with the remaining triples fixed. | `RankExchange.ResidualSeven.no_seven` on the coefficient table; three minors on an explicitly checked 7-space. [Formal statement](ResidualSeven.lean) |
+| **C** | Every symmetric eight-term 25-product scheme needs at least six outputs with support at multiple places in each of seven CRT frames. | All 9,342,250,176 five-form multisets per representative frame, the common-coordinate coverage and twelve exact local exclusions. [Proof and commands](RESIDUALS.md#transfer-to-symmetric-eight-term-multiplication) |
+| **C** | The two cubic CRT multipliers in the standard seven-term layout jointly require twelve general products. | Incidence constraints from all 49 units, all possible first-pure forms, and the 12-term upper construction. This numerical result already follows from Wang's cyclic result. [Proof](RESIDUALS.md#the-two-cubic-fields-together) |
+
+The fixed seven-term residual and five-pairing checks take about 9 seconds, the four-shared coverage and independent component replay take about 3 minutes, and the symmetric eight-term section check takes about 12 seconds on the research host. All three commands are in [the reproduction instructions](RESIDUALS.md#reproduction).
 
 The new 21-slot restrictions apply to arbitrary left multisets with the
 stated incidences and to independently chosen right factors.
@@ -42,6 +50,7 @@ correct child circuit. The project uses Lean's bundled standard library.
 The relevant `#print axioms` output is:
 
 ```text
+'RankExchange.ResidualSeven.no_seven' depends on axioms: [propext, Quot.sound]
 'PolyMul.correct_of_coefficients' depends on axioms: [propext, Quot.sound]
 'PolyMul.nist6_product_count' does not depend on any axioms
 'PolyMul.nist7_product_count' does not depend on any axioms

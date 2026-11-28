@@ -25,7 +25,7 @@ surviving coset has a representative with at most floor(`d/2`) ones on the
 punctured positions, so the residual has parameters
 `[l−d,k−1,≥ceil(d/2)]`. At `[12,5,≥5]` the case `d≥6` would give, after
 zero padding if necessary, a `[6,4,≥3]` code, in which disjoint radius-one
-balls would require `7·16>64` words. Thus `d=5). The residual is
+balls would require `7·16>64` words. Thus `d=5`. The residual is
 `[7,4,≥3]`; any parity check has all seven distinct nonzero 3-bit columns.
 Up to column permutation it is the residual used in `verify_rank5.py`. Fix
 the minimum word `11111 0000000`, lift each of the four prescribed residual
@@ -627,3 +627,12 @@ through dimension three. An input-pair obstruction and a 20-comparison
 DRAT certificate exclude their respective joint completions. The
 scope, count formula and reproduction commands are given in
 [Reusable restrictions on left profiles](PROFILE_CUTS.md).
+
+
+## Seven-term constructions and shared CRT outputs
+
+Three certified 22-product schemes supply residuals. The complete checks
+give a necessary condition on every 21-product algorithm in nine output
+coordinate frames, including independent input factors. The structured
+five-slot test checks 78,960,960 labelled pairings in each of the two
+representative frames. [Proof, counts and reproduction](RESIDUALS.md)

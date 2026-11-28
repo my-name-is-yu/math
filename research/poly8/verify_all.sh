@@ -49,10 +49,11 @@ fi
 printf '\n== Lean kernel ==\n'
 mkdir "$work/olean"
 export LEAN_PATH="$work/olean"
-for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last RankExchange RankTransfer MarkedRestriction; do
+for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last RankExchange RankTransfer MarkedRestriction ResidualSeven; do
   "$lean" -DwarningAsError=true -o "$LEAN_PATH/$module.olean" "./$module.lean" | tee "$work/$module.out"
 done
-if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out" "$work/MarkedRestriction.out"; then exit 1; fi
+if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out" "$work/MarkedRestriction.out" "$work/ResidualSeven.out"; then exit 1; fi
+grep -q 'RankExchange.ResidualSeven.no_seven' "$work/ResidualSeven.out"
 grep -q 'RankExchange.MarkedRestriction.marked_local_cover' "$work/MarkedRestriction.out"
 grep -q 'RankExchange.eight_excludes_22' "$work/RankTransfer.out"
 grep -q 'PolyCircuit.P8.bound' "$work/Recurrences.out"
@@ -60,6 +61,10 @@ printf 'Lean elapsed: %s seconds\n' "$((SECONDS-begin))"
 
 printf '\n== Coefficients and gate counts ==\n'
 start=$SECONDS
+"$py" -B crt_seed.py 7 > "$work/crt7.txt"
+"$py" -B jet_seed7.py > "$work/jets7.txt"
+cmp fixtures/p7-jets-r22.txt "$work/jets7.txt"
+"$py" -B verify.py --self-test "$work/crt7.txt" "$work/jets7.txt"
 "$py" -B crt_seed.py 8 > "$work/crt8.txt"
 "$py" -B verify.py --self-test fixtures/p5-r13.txt nist6.txt nist7.txt nist8.txt "$work/crt8.txt"
 "$py" -B verify_rank5.py
@@ -155,6 +160,12 @@ g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o "$work/quotient"
 g++ -std=c++20 -O3 -march=native verify_rank7_sets.cpp -o "$work/sets"
 "$py" -B verify_rank7_sums.py "$work/quotient" --set-checker "$work/sets" --check-escape-capacities
 g++ -std=c++20 -O3 rank_span.cpp -o "$work/profile-span"
+g++ -std=c++20 -Wall -Wextra -pedantic -O3 verify_rank_span.cpp -o "$work/span"
+g++ -std=c++20 -Wall -Wextra -pedantic -O3 verify_four_shared.cpp -o "$work/shared"
+"$py" -B verify_residuals.py "$work/profile-span" "$work/shared" "$work/span" "$work/crt7.txt"
+"$py" -B verify_four_shared.py "$work/shared" "$work/span"
+g++ -std=c++20 -Wall -Wextra -pedantic -O3 symmetric_crt_sections.cpp -o "$work/symmetric-sections"
+"$py" -B verify_symmetric_sections.py "$work/symmetric-sections" "$work/span"
 "$py" -B verify_rank7_pairs.py "$work/profile-span"
 "$py" -B verify_rank7_marked.py "$work/profile-span"
 "$py" -B profile_cuts.py derive "$work/quotient" > "$work/generated-profile-cuts.txt"
@@ -170,7 +181,6 @@ printf 'Rank certificates: %s seconds\n' "$((SECONDS-start))"
 
 printf '\n== Independent finite span checks ==\n'
 start=$SECONDS
-g++ -std=c++20 -Wall -Wextra -pedantic -O3 verify_rank_span.cpp -o "$work/span"
 check_span() {
   local rows=$1 label=$2
   "$work/span" > "$work/$label.span"

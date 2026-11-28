@@ -24,6 +24,14 @@ passes every nonzero input-pair test with the same assignment. Twenty
 comparisons of input products suffice to exclude it once the local right
 restrictions are used. [Rules, witnesses and DRAT](PROFILE_CUTS.md)
 
+Any 21-product scheme must have at least five outputs spanning multiple
+CRT places in each of nine coordinate frames. This condition allows arbitrary
+left and right input factors. In the NIST scheme, replacing up to eight
+complete triples cannot save a product. The unique critical eight-slot
+residual has a Lean-checked obstruction. At eight terms, any symmetric
+25-product scheme needs at least six outputs supported at multiple places
+in each of seven CRT frames. [Certificates and scope](RESIDUALS.md)
+
 For every positive block length $m$, the saved XOR circuits give these upper
 bounds on the total number of two-input XOR and AND gates.
 

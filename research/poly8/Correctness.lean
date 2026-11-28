@@ -123,6 +123,12 @@ private def nist8Terms : List SeedTerm := parseTerms (include_str "nist8.txt")
 private def atBit (bits : List Char) (i : Nat) : Bool :=
   bits.getD i '0' == '1'
 
+/-- One coefficient of a specified triple in the checked seven-term input table. -/
+def nist7SlotCoefficient (slot i j k : Nat) : Bool :=
+  match nist7Terms[slot]? with
+  | none => false
+  | some t => atBit t.left i && atBit t.right j && atBit t.output k
+
 private def seedLeft (t : SeedTerm) (i : Fin n) := atBit t.left i.val
 private def seedRight (t : SeedTerm) (j : Fin n) := atBit t.right j.val
 private def seedOutput (t : SeedTerm) (d : Nat) := atBit t.output d
