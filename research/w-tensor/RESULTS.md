@@ -26,3 +26,44 @@ lean research/w-tensor/Contraction.lean
 python3 research/w-tensor/verify_cuts.py
 python3 research/w-tensor/count_directions.py
 ```
+
+## 2026-11-28 23:42 JST · 通常ランクの確定
+
+**複素数上で、8モードの $R(I_2\otimes W\otimes W)=16$、9モードの $R(W^{\otimes3})=20$。** 各モードを分けたまま一般に
+$$
+R\!\left(I_k\otimes\bigotimes_{i=1}^m W_{d_i}\right)
+=k\,2^{m-1}\!\left(2+\sum_{i=1}^m(d_i-2)\right)
+\qquad(k,m\ge1,\ d_i\ge2)
+$$
+を得た。上界には円分体上の明示分解も付けた。[一般公式と証明](EXACT_RANK.md)
+
+### 文献と適用範囲
+
+Chen–Friedland の補題15は、指定項を消しつつ可逆な行列に縮約できることを使う。今回の $R(U)=16$ を代入すると $R(W^{\otimes3})\ge17$。定理10の $R(W\otimes W)\ge8$ は、7項を仮定し、二つの $W$ で同じ項を選んで別々に縮約したとき、共通の6個の積ベクトルが独立かつ従属になることを使う。Open Problems 16(3) が今回の8モードの問題を明記している。[Chen–Friedland](https://arxiv.org/pdf/1708.08578)
+
+2025年の Canino–Casarotti–Santarsiero により一般の上界が得られる。2026年の Behr は二つの $W_d$ の部分対称ランクについて非平衡次数のアポラリティを使う。Zhu–Nie の2026年11月の原稿は部分対称ランクをモーメント行列で決定する。今回使った変更は、別のモードに左・右の評価関数を置き、各段で既知のモーメントを元の変数に関して多重線形に保つこと。$I_k$ の階数1因子は行列値の重みとして残す。[Canino–Casarotti–Santarsiero](https://arxiv.org/abs/2512.05828) · [Behr](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/behr-tr29-2026-09-13/manuscript/TR29_two_factor_rank.pdf) · [Zhu–Nie](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/main.pdf)
+
+### 厳密に検証した分解と補題
+
+8・16・20項分解の64・256・512成分を再確認した。一般公式の下界では、仮想分解の各項が左右の評価行列に階数1の寄与をする。多重線形モーメントが非対角ブロックを消し、有理関数の逆変数をゼロに特殊化すると、対角ブロックの行列式が非零と分かる。小さい段階では $R(W)=3$、$R(I_2\otimes W)=6$、$R(I_2\otimes I_2\otimes W)=12$ を再現した。第1段には行列汎関数と Lovitz–Petrov の分割定理による別証明、第2段には行列ペンシルによる別証明がある。[行列汎関数の小さい例](MATRIX_FUNCTIONALS.md)
+
+一般化の鋭さは、$k=3$ の二乗で24、$k=2,(d_1,d_2)=(2,4)$ で16、$k=1,(d_1,d_2)=(4,5)$ で14などを厳密行列計算と円分体の成分検査で確認した。一般の下界自体は任意の体に通用する。別の厳密検算で $\mathbb F_3,\mathbb F_5$ 上の $U$ の16項と、$\mathbb F_5$ 上の $W^{\otimes3}$ の20項を確認した。どちらの複素数テンソルも境界ランクは8。数値最適化の残差からのランク判定は使っていない。
+
+### 方向の例外配置
+
+$3\times4$ の唯一の項数表は排除した。三つのゼロ縮約の6項支持がそれぞれ二つの $e_0$ モードを固定する。三組は互いに素で、残る組み方は「両方の $W$ にまたがる組が三つ」か「またがる組が一つ」。どちらも、ある係数の行列 $I_2$ を1項で表すことになり矛盾する。
+
+同じ零関係の検査を既存の $4\times4$ の971表に適用し、79表を排除した。残り892表および5方向以上の配置は、方向表を拡張せず一般の下界で排除した。通常ランクの判定には残る配置がない。[零支持の解析](ZERO_SUPPORTS.md)
+
+### 再実行
+
+先の四つのコマンドに加え、専用ワークツリーのルートで次を実行する。
+
+```sh
+python3 -B research/w-tensor/check_zero_supports.py
+python3 -B research/w-tensor/verify_moments.py
+```
+
+### 次に独立に検証できる点
+
+本題への補題15の転送と、一般の $I_k,W_d$ での上界との一致を確認した。Lean の範囲は縮約の座標計算・項消去・比較の算術。一般公式を機械検証する次の単位は、有理関数体上で対角ブロックを特殊化して非退化を示す補題。

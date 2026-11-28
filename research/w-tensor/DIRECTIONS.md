@@ -59,4 +59,4 @@ The $r=15,k=2$ comparison also gives tangent planes with an identity mode retain
 
 Choose two projected products $a_1\otimes d_1,a_2\otimes d_2$ with independent $a_1,a_2$; they form a basis of $K$. If $d_1,d_2$ are proportional, $V=A\otimes L'$ for a three-dimensional $L'$ containing $L$. Otherwise the only nonzero pure directions in $K$ are the two basis directions. Each corresponds to a plane $L_i'$ containing $L$, and any surviving term on a different $A$-direction must have $C,D$ both proportional to $e_0$. The same argument works with $A,B$ exchanged. It relates surviving tails to the occupied identity directions using their coordinates over $\mathbb C$.
 
-The remaining step is to enforce these planes and the six-term relations simultaneously across different tight supports. The integer search stops at four directions per identity mode.
+The zero-support comparison in [ZERO_SUPPORTS.md](ZERO_SUPPORTS.md) excludes the $3\times4$ table and 79 of the 971 $4\times4$ tables. The separate [moment proof](EXACT_RANK.md) settles the rank for all direction counts.
