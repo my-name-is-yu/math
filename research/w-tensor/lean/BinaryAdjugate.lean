@@ -15,7 +15,7 @@ def adjugateTest (b : Basis J K[X] A) (D : A) (row : J → K[X]) : A →ₗ[K[X]
   (∑ j, row j • LinearMap.proj j).comp
     ((Algebra.leftMulMatrix b D).adjugate.mulVecLin.comp b.equivFun.toLinearMap)
 
-private theorem on_multiple (b : Basis J K[X] A) (D : A) (row : J → K[X]) (y : A) :
+theorem adjugate_on_multiple (b : Basis J K[X] A) (D : A) (row : J → K[X]) (y : A) :
     adjugateTest b D row (D*y) =
       (Algebra.leftMulMatrix b D).det * ∑ j,row j*b.equivFun y j := by
   let M := Algebra.leftMulMatrix b D
@@ -54,7 +54,7 @@ theorem weights_of_adjugate (b : Basis J K[X] A) (D : A) (row : J → K[X])
     have h : a j • tests j = (C (a j) : K[X]) • tests j :=
       (IsScalarTower.algebraMap_smul K[X] (a j) (tests j)).symm
     rw [h,map_smul];rfl
-  have dT : det ∣ T P := by rw [hy];exact ⟨_,on_multiple b D row y⟩
+  have dT : det ∣ T P := by rw [hy];exact ⟨_,adjugate_on_multiple b D row y⟩
   have dDiff : det ∣ T P-N := by
     rw [rankEq,show N = _ from rfl,← Finset.sum_sub_distrib]
     apply Finset.dvd_sum
@@ -101,7 +101,7 @@ theorem adjugate_idempotent_weights (b : Basis J K[X] A) (D : A) (row : J → K[
     simp [L,div_eq_mul_inv,mul_comm]
   have skip (x : A) (hz : π x=0) : L x=0 := by
     obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp hz)
-    rw [evalL,on_multiple]
+    rw [evalL,adjugate_on_multiple]
     have dvd : p ∣ d*(∑ j, row j*b.equivFun y j) := ((normalize_associated d).dvd).trans (dvd_mul_right ..)
     rw [(modByMonic_eq_zero_iff_dvd pm).mpr dvd,eval_zero,zero_div]
   choose lift hl using fun s : S => Ideal.Quotient.mkₐ_surjective K (Ideal.span ({D} : Set A))

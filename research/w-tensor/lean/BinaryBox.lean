@@ -39,7 +39,7 @@ private theorem bounded_apply (b : Basis J F A) {x y : A}
   rw [map_mul]
   simpa using mul_le_mul' (hx i j) (hy j)
 
-private theorem bounded_powers (b : Basis J F A) {z : I → A} (reg : ∀ i, boundedMultiplier b (z i))
+theorem bounded_powers (b : Basis J F A) {z : I → A} (reg : ∀ i, boundedMultiplier b (z i))
     (j : I → ℕ) : boundedMultiplier b (∏ i,z i^j i) := by
   classical
   apply Finset.prod_induction (fun i => z i^j i) (boundedMultiplier b) (fun _ _ => multiplier_mul b) (bounded_one b)

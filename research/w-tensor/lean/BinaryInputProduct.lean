@@ -151,7 +151,7 @@ theorem source_inverse_regular (s : List (SourceBlock K)) (i : Fin s.length) :
   exact generic_inverse _ _ V d dn bd eq
 
 #print axioms source_inverse_regular
-private theorem ell_one (s : List (SourceBlock K)) : (coordinateRing (sourcePencils s)).ell=1 := by
+theorem ell_one (s : List (SourceBlock K)) : (coordinateRing (sourcePencils s)).ell=1 := by
   induction s with
   | nil => rfl
   | cons f s ih =>

@@ -1,12 +1,12 @@
 # Equality for products of binary forms
 
-**Written theorem (P).** Let each $F_i$ be a nonzero binary form of positive degree $d_i$ over $\mathbb C$. Keep all $\sum_i d_i$ binary modes separate. Write $c_i$ for the least degree of a nonzero homogeneous apolar relation, $r_i$ for the symmetric rank of $F_i$, and $C=\prod_i c_i$. Then
+**Kernel-checked theorem (L).** Let each $F_i$ be a nonzero binary form of positive degree $d_i$ over $\mathbb C$. Keep all $\sum_i d_i$ binary modes separate. Write $c_i$ for the least degree of a nonzero homogeneous apolar relation, $r_i$ for the symmetric rank of $F_i$, and $C=\prod_i c_i$. Then
 \[
  R_{\rm ord}\left(\bigotimes_i F_i\right)
  =R_{\rm ps}\left(\bigotimes_i F_i\right)
  = C+\sum_i(r_i-c_i)\prod_{j\ne i}c_j. \tag{1}
 \]
-Here a partially symmetric term uses one vector repeated in each block. An ordinary term allows a different vector in every mode. Sylvester's binary theorem gives $r_i=c_i$ if a square-free minimal relation exists and $r_i=d_i+2-c_i$ otherwise. Substituting these values gives precisely the [separate-mode lower bound](BINARY_FORMS.md). We prove the matching upper bound below. The exact calculations in this note establish upper certificates for the specified families and examples. The uniform ordinary lower bound is also L, starting with the original coefficient lists and unrestricted mode factors. The general matching upper bound is P. The [degree of the affine cover](BINARY_COVER.md) is L. [Lean theorem](lean/BinaryRank.lean)
+Here a partially symmetric term uses one vector repeated in each block. An ordinary term allows a different vector in every mode. Sylvester's binary theorem gives $r_i=c_i$ if a square-free minimal relation exists and $r_i=d_i+2-c_i$ otherwise. Substituting these values gives precisely the [separate-mode lower bound](BINARY_FORMS.md). We prove the matching upper bound below. The exact calculations in this note establish upper certificates for the specified families and examples. The uniform ordinary lower bound is also L, starting with the original coefficient lists and unrestricted mode factors. The general matching upper bound is L by the [source-pencil degree proof and rank assembly](lean/BinaryAssembly.lean). The residue proof in this document remains P. The [degree of the affine cover](BINARY_COVER.md) is L. [Lean theorem](lean/BinaryRank.lean)
 
 For two factors (1) reads $r_1r_2-(r_1-c_1)(r_2-c_2)$. In particular, for every binary $F$ over $\mathbb C$, the product with $W_3$ has ordinary and partially symmetric rank $2r(F)+c(F)$.
 
@@ -128,4 +128,4 @@ For the first map use $g=x^2$, $q=1-2x+2x^2+3x^3-x^4$, $L=1+x^2$. The second map
 
 Behr's Theorem 5.2 already gives the same numerical lower bound for the **partially symmetric** rank of two nonreduced binary factors. Proposition 5.3 handles a reduced factor, and Corollary 5.4 gives equality for two binary monomials. Zhu–Nie's Theorem 8.1 gives partially symmetric equality for products of binary monomials. Ballico–Bernardi–Christandl–Gesmundo discuss general rank-drop constructions and Sylvester theory. The matching residue construction for arbitrary binary forms and any number of separate blocks was not found in the sources checked. No priority claim is made. [Behr, pinned September 2026 manuscript](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/eb7c9d64f91757a82fbe9167e80ab9c1b7f36c22/references/behr-tr29-2026-09-13/manuscript/TR29_two_factor_rank.pdf) · [Zhu–Nie, pinned revision](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/main.pdf) · [Ballico et al., v2](https://arxiv.org/pdf/1803.01623v2)
 
-Run `python3 -B research/w-tensor/check_binary_residue.py` after installing the pinned requirements. The symbolic certificates, the sample Gram matrices, and the written uniform rank assertions are listed separately in [CLAIMS.md](CLAIMS.md).
+Run `python3 -B research/w-tensor/check_binary_residue.py` after installing the pinned requirements. The symbolic certificates, the sample Gram matrices, and the kernel-checked uniform rank equality are listed separately in [CLAIMS.md](CLAIMS.md).

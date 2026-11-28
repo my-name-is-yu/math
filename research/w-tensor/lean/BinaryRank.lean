@@ -131,8 +131,8 @@ theorem powers_of_chart_nodes (F : BinaryForm K) (u : K) (b : BinaryBlock K)
 
 /-- Find a monic chart and a symmetric-power budget for any nonzero binary
     form of positive degree over an algebraically closed field of characteristic zero. -/
-theorem exists_normal [IsAlgClosed K] [CharZero K] (F : BinaryForm K)
-    (hd : 0 < F.d) (hn : F.entry ≠ 0) : Nonempty F.Normal := by
+theorem exists_normal_pure [IsAlgClosed K] [CharZero K] (F : BinaryForm K)
+    (hd : 0 < F.d) (hn : F.entry ≠ 0) : ∃ N : F.Normal, N.b.hinges=0 ∨ N.b.passive=0 := by
   classical
   let n := F.apolarDegree-1
   have cn : n+1 = F.apolarDegree := by have := F.apolarDegree_pos hn; dsimp [n];omega
@@ -189,7 +189,9 @@ theorem exists_normal [IsAlgClosed K] [CharZero K] (F : BinaryForm K)
     apply double_dvd_of_not_separable
     intro hg
     simp [b,hg] at hh⟩
-  refine ⟨⟨u,b,bd,rfl,cn,A,?_⟩⟩
+  refine ⟨⟨u,b,bd,rfl,cn,A,?_⟩,?_⟩
+  rotate_left
+  · by_cases sep : G.Separable <;> simp [b,sep]
   apply powers_of_chart_nodes F u b bd rfl
   by_cases sep : G.Separable
   · have h := nodes_of_separable_apolar b G mon sep (dG ▸ ann)
@@ -200,6 +202,10 @@ theorem exists_normal [IsAlgClosed K] [CharZero K] (F : BinaryForm K)
   · have h := A.complementary_nodes
     have e : b.n+1+b.hinges+b.passive=b.n+1+b.hinges := by simp [b,sep]
     rwa [e] at h
+
+theorem exists_normal [IsAlgClosed K] [CharZero K] (F : BinaryForm K)
+    (hd : 0 < F.d) (hn : F.entry ≠ 0) : Nonempty F.Normal :=
+  ⟨(F.exists_normal_pure hd hn).choose⟩
 
 theorem symmetricRank_attained [IsAlgClosed K] [CharZero K] (F : BinaryForm K)
     (hd : 0 < F.d) (hn : F.entry ≠ 0) : F.HasPowers F.symmetricRank := by
@@ -233,17 +239,12 @@ private theorem reindex_decomposition {I : Type*} [Fintype I] {J L : I → Type*
   change f s ⟨i,j⟩ (q ⟨i,j⟩) = f s ⟨i,e i ((e i).symm j)⟩ (q ⟨i,j⟩)
   rw [Equiv.apply_symm_apply]
 
-/-- Ordinary tensor rank of any finite nonempty product of nonzero binary forms
-    of positive degrees, with a separate arbitrary binary vector in every slot.
-    The bound uses the intrinsic apolar degrees and single-form symmetric ranks. -/
-theorem ordinaryRank_product_ge [IsAlgClosed K] [CharZero K]
+theorem normal_budget [IsAlgClosed K] [CharZero K]
     {I : Type*} [Fintype I] [DecidableEq I] [Nonempty I] (F : I → BinaryForm K)
-    (degree_pos : ∀ i, 0 < (F i).d) (nonzero : ∀ i, (F i).entry ≠ 0) :
-    (∏ i, (F i).apolarDegree) + ∑ i,
-      ((F i).symmetricRank - (F i).apolarDegree) *
-        ∏ j : {j : I // j ≠ i}, (F j).apolarDegree ≤ ordinaryRank (product F) := by
+    (degree_pos : ∀ i, 0 < (F i).d) (N : ∀ i, (F i).Normal) :
+    (∏ i, ((N i).b.n+1)) + ∑ i, (N i).b.hinges *
+      ∏ j : {j : I // j≠i}, ((N j).b.n+1) ≤ ordinaryRank (product F) := by
   classical
-  let N := fun i => Classical.choice ((F i).exists_normal (degree_pos i) (nonzero i))
   let bs := fun i => (N i).b
   have cd (i : I) : Fintype.card ((bs i).Slot) = (F i).d := by
     rw [← (N i).degree_eq]
@@ -266,7 +267,23 @@ theorem ordinaryRank_product_ge [IsAlgClosed K] [CharZero K]
   have cnt : (∏ i, ((bs i).n+1)) + ∑ i,
       (bs i).hinges * ∏ j : {j : I // j ≠ i}, ((bs j).n+1) ≤ r := by
     simpa [Hinge,Fintype.sum_sigma] using lower
+  exact cnt
+
+/-- Ordinary tensor rank of any finite nonempty product of nonzero binary forms
+    of positive degrees, with a separate arbitrary binary vector in every slot.
+    The bound uses the intrinsic apolar degrees and single-form symmetric ranks. -/
+theorem ordinaryRank_product_ge [IsAlgClosed K] [CharZero K]
+    {I : Type*} [Fintype I] [DecidableEq I] [Nonempty I] (F : I → BinaryForm K)
+    (degree_pos : ∀ i, 0 < (F i).d) (nonzero : ∀ i, (F i).entry ≠ 0) :
+    (∏ i, (F i).apolarDegree) + ∑ i,
+      ((F i).symmetricRank - (F i).apolarDegree) *
+        ∏ j : {j : I // j ≠ i}, (F j).apolarDegree ≤ ordinaryRank (product F) := by
+  classical
+  let N := fun i => Classical.choice ((F i).exists_normal (degree_pos i) (nonzero i))
+  have cnt := normal_budget F degree_pos N
+  let bs := fun i => (N i).b
   have eqc (i : I) : (bs i).n+1 = (F i).apolarDegree := (N i).c_eq
+  change (∏ i, ((bs i).n+1)) + ∑ i, (bs i).hinges * ∏ j : {j : I // j ≠ i}, ((bs j).n+1) ≤ _ at cnt
   simp_rw [eqc] at cnt
   apply le_trans _ cnt
   apply Nat.add_le_add_left
