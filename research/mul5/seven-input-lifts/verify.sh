@@ -65,3 +65,9 @@ done
 output=$(lean local-cover/SemanticLower.lean)
 printf '%s\n' "$output"
 grep -Fxq "'SevenInputLifts.SemanticLower.no_six_semantic' depends on axioms: [propext, Classical.choice, Quot.sound]" <<< "$output"
+
+output=$(lean local-cover/RadicalTwins.lean)
+printf '%s\n' "$output"
+for theorem in same_radicals seven_is_exception; do
+  grep -Fxq "'SevenInputLifts.RadicalTwins.$theorem' depends on axioms: [propext, Quot.sound]" <<< "$output"
+done
