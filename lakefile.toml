@@ -1,6 +1,6 @@
 name = "w_tensor_verification"
 version = "0.1.0"
-defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank", "BinaryNorm", "BinaryCover", "BinaryFiber", "BinaryFiberAlgebra", "BinaryPencilChart", "BinarySheets", "BinaryCharacters", "BinaryCyclicRank", "BinaryReduced", "BinaryJetWeights", "BinaryJetRank", "BinarySpecialize", "BinaryGenericJacobian", "BinaryCritical", "BinaryPointCount", "BinaryAvoid", "BinaryMotion", "BinaryCut", "BinaryPresentation"]
+defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank", "BinaryNorm", "BinaryCover", "BinaryFiber", "BinaryFiberAlgebra", "BinaryPencilChart", "BinarySheets", "BinaryCharacters", "BinaryCyclicRank", "BinaryReduced", "BinaryJetWeights", "BinaryJetRank", "BinarySpecialize", "BinaryGenericJacobian", "BinaryCritical", "BinaryPointCount", "BinaryAvoid", "BinaryMotion", "BinaryCut", "BinaryPresentation", "BinaryWeightKernel", "BinaryStableMoments", "BinaryProper", "BinaryAdjugate", "BinaryRecenter", "BinaryBox"]
 
 [[require]]
 name = "mathlib"
@@ -165,4 +165,28 @@ srcDir = "research/w-tensor/lean"
 
 [[lean_lib]]
 name = "BinaryPresentation"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryWeightKernel"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryStableMoments"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryProper"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryAdjugate"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryRecenter"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryBox"
 srcDir = "research/w-tensor/lean"

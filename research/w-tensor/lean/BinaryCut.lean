@@ -43,7 +43,7 @@ theorem choose_poles (g q L : I → K[X]) (δ : I → ℕ)
     (degree : ∀ i, (q i).natDegree < (g i).natDegree)
     (cop : ∀ i, IsCoprime (g i) (q i)) (cl : ∀ i, IsCoprime (g i) (L i))
     (qn : ∀ i, q i ≠ 0) (ln : ∀ i, L i ≠ 0) :
-    ∃ b : I → K, ∀ (t : K) (z : I → K), (∀ i, (g i).eval (z i)=t*(q i).eval (z i)) →
+    ∃ b : I → K, (∀ i, (q i).eval (b i) ≠ 0) ∧ ∀ (t : K) (z : I → K), (∀ i, (g i).eval (z i)=t*(q i).eval (z i)) →
       t*(∏ i, ((X-C (b i))^δ i).eval (z i))=0 → (∏ i,(L i).eval (z i)) ≠ 0 := by
   classical
   let bad := Finset.univ.biUnion fun i => (L i).roots.toFinset.image fun x => (g i).eval x/(q i).eval x
@@ -65,7 +65,7 @@ theorem choose_poles (g q L : I → K[X]) (δ : I → ℕ)
     have nz := Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul hx) _ mem
     simp [nq] at nz
   choose b hb using nb
-  refine ⟨b,fun t z eq dz => Finset.prod_ne_zero_iff.mpr ?_⟩
+  refine ⟨b,fun i => (hb i).1,fun t z eq dz => Finset.prod_ne_zero_iff.mpr ?_⟩
   intro i _ zero
   have copz := (isCoprime_iff_aeval_ne_zero_of_isAlgClosed K K _ _).mp (cop i) (z i)
   have nq : (q i).eval (z i) ≠ 0 := by intro h;simpa [h,eq i] using copz

@@ -50,7 +50,11 @@ for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     BinaryCover.generic_transverse BinaryCover.cofinite_transverse BinaryCover.split_reduced_algebra \
     BinaryCover.reduced_of_point_matrices BinaryCover.good_base_times BinaryCover.avoid_base_times \
     BinaryCover.reduced_transverse_cut BinaryCover.cofinite_split_cut BinaryCover.choose_poles \
-    BinaryCover.presentation_image BinaryCover.normalized_cut_points; do
+    BinaryCover.presentation_image BinaryCover.normalized_cut_points BinaryCover.normalized_distinct_tuples \
+    BinaryCover.split_separates BinaryCover.common_weights_iff BinaryCover.weights_of_adjugate \
+    BinaryCover.constant_pencil_moments BinaryCover.stable_apolar_row BinaryCover.proper_response \
+    BinaryCover.zero_polynomial_response BinaryCover.regular_fraction BinaryCover.degree_box_response \
+    BinaryCover.pencil_family_points; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 
@@ -74,7 +78,7 @@ fi
 for check in check_upper_certificates verify_decompositions verify_cuts count_directions \
     check_zero_supports verify_moments audit_equations check_grouped dicke_audit rational_w_upper \
     field_and_koszul_audit check_mm_w_koszul followup_examples check_binary_quintic check_binary_forms \
-    check_cube_grouping check_cube_grouping_upper check_finite_upper check_binary_residue check_cyclic_sextics check_repeated_fibers check_quadrature check_binary_gram check_binary_cover; do
+    check_cube_grouping check_cube_grouping_upper check_finite_upper check_binary_residue check_cyclic_sextics check_repeated_fibers check_quadrature check_binary_gram check_binary_cover check_binary_response; do
     step python3 -B "research/w-tensor/$check.py"
 done
 
