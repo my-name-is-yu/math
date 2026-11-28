@@ -44,6 +44,7 @@ Morse の固定コードから13 ANDの係数、ブール ANF、回路と制限�
 | --- | --- |
 | 高次ランク1の量的転送定理 | [専用 draft PR](https://github.com/my-name-is-yu/math/pull/10)。核証明と鋭い例は自己完結。著者・版の確定とアーカイブ登録は半日程度。 |
 | 二元符号による5出力下界と Mul₅ の k+b≥15 | [専用 draft PR](https://github.com/my-name-is-yu/math/pull/11)。正規化から実回路への帰着まで L。ランク1パッケージを含むコミット全体を保存し、著者・版・DOI登録を確定する作業は半日程度。 |
+| 11 AND の最終列と検査法の限界 | [専用 draft PR](https://github.com/my-name-is-yu/math/pull/12)。漸化式は L。有限検査は独立に再生でき、一般回路への条件は[主張一覧](terminal-flags/CLAIMS.md)に明記。条件付き結果としての版確定・DOI登録は半日程度。 |
 | 8入力の固定切片と定ランク分岐 | [専用 draft PR](https://github.com/my-name-is-yu/math/pull/9)。切片の構成と被覆は単独で再現可能。一般下界の文章部分の形式化は数日から数週の見積もり。 |
 | 7入力・3出力の全分類と下界転送 | [専用 draft PR](https://github.com/my-name-is-yu/math/pull/8)。唯一の7積同値類、意味論的二次回路の下界の Lean 証明、全切片の構成、5ゲートの検査を同梱。DOI 用にこの単位を選ぶ場合、リリース版・著者表記・アーカイブ対象の確定とメタデータ登録は半日程度。 |
 | 6入力・3出力の全分類 | [専用 draft PR](https://github.com/my-name-is-yu/math/pull/7)。144代表の一般下界と全被覆を同梱。7入力のパッケージからは独立してリリースでき、版の確定とDOI登録は半日程度。 |
