@@ -49,10 +49,10 @@ fi
 printf '\n== Lean kernel ==\n'
 mkdir "$work/olean"
 export LEAN_PATH="$work/olean"
-for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences; do
+for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last; do
   "$lean" -DwarningAsError=true -o "$LEAN_PATH/$module.olean" "./$module.lean" | tee "$work/$module.out"
 done
-if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out"; then exit 1; fi
+if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out"; then exit 1; fi
 grep -q 'PolyCircuit.P8.bound' "$work/Recurrences.out"
 printf 'Lean elapsed: %s seconds\n' "$((SECONDS-begin))"
 

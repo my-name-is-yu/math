@@ -5,14 +5,14 @@ enumerations cover every admissible input profile, and a single coefficient
 excludes the two remaining left/right orientations. The saved 17-product
 scheme supplies the upper bound. [Rank proof](RANK.md#exact-rank-17)
 
-For every positive block length \(m\), the saved XOR circuits give these upper
+For every positive block length $m$, the saved XOR circuits give these upper
 bounds on the total number of two-input XOR and AND gates.
 
 | Split | Bound |
 | ---: | --- |
-| 6 | \(M(6m) \le 17M(m)+82m-26\) |
-| 7 | \(M(7m) \le 22M(m)+103m-30\) |
-| 8 | \(M(8m) \le 26M(m)+137m-37\) |
+| 6 | $M(6m) \le 17M(m)+82m-26$ |
+| 7 | $M(7m) \le 22M(m)+103m-30$ |
+| 8 | $M(8m) \le 26M(m)+137m-37$ |
 
 Lean checks the gate schedules, their coefficient identities, and the arbitrary
 block-length circuit construction. Independent Python checks verify every
@@ -30,8 +30,8 @@ tar, zstd, and sha256sum, run from the repository root:
 ./research/poly8/verify_all.sh
 ```
 
-The command obtains pinned Lean and Python versions and a pinned drat-trim
-source file. Lean builds with its bundled standard library. The 96- and 128-term
+The command fetches the pinned Lean release, Python packages, and
+drat-trim source file. Lean builds with its bundled standard library. The 96- and 128-term
 tests fetch the Find–Peralta circuit archive and verify its SHA-256. The workflow
 uses the same command.
 [Dependency and evidence details](CLAIMS.md) ·

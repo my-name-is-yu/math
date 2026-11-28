@@ -82,7 +82,8 @@ def verify_coverage(raw_table, candidates, binary):
         description = f"{13-d} {len(capacities)} {len(masks)} {all_free}\n"
         description += "".join(f"{f} {k}\n" for f, k in sorted(capacities))
         description += "".join(f"{mask}\n" for mask in sorted(masks))
-        result = subprocess.run([str(binary)], input=description, capture_output=True, text=True, check=True)
+        result = subprocess.run([str(binary)], input=description, capture_output=True, text=True)
+        require(result.returncode == 0, f"duplicate anchors={d}: {result.stderr.strip()}")
         print(f"duplicate anchors={d} {result.stdout.strip()}", flush=True)
     return profiles
 

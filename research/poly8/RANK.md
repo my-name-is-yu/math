@@ -264,7 +264,9 @@ convergence or conflict limit enters this exclusion.
    by both sides has zero $x$-coefficient. Thus all 16 terms together
    give zero at coefficient $(i,j,k)=(1,0,1)$, whereas $x\cdot1=x$.
    The independent checker verifies this coefficient directly and allows
-   every possible pairing of the two profile lists. Separately
+   every possible pairing of the two profile lists. The Lean module
+   `Rank6Last.lean` independently checks the tight spaces and this
+   coefficient obstruction for both profiles. Separately
    `profile_pair_sat.py` encodes the full coefficient equations with
    exactly one matching and output choice per term. Both residual
    CNFs are UNSAT and their DRAT is replayed by drat-trim.

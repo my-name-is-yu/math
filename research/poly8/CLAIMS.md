@@ -19,6 +19,7 @@ Run the complete verification suite from the repository root:
 | **L** | For every $m>0$, $M(6m)\le17M(m)+82m-26$, $M(7m)\le22M(m)+103m-30$, and $M(8m)\le26M(m)+137m-37$. | The saved two-input XOR gate schedules and their arbitrary-length transfer. $M$ counts two-input XOR and AND with free wiring and signal reuse. [Model and comparison](LINEAR.md) |
 | **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
 | **C** | Explicit full-product circuits give $M(96)\le6,989$ and $M(128)\le11,229$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
+| **L** | In each of the two remaining six-term profile orientations, a term with nonzero left $x$-coefficient and right constant coefficient cannot supply the missing $x$-coefficient. | `Rank6Last.lean` independently computes the tight output spaces and checks both finite cases. The complete rank proof is C. |
 
 ## Lean kernel checks
 
@@ -45,11 +46,15 @@ The relevant `#print axioms` output is:
 'PolyCircuit.P6.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PolyCircuit.P7.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PolyCircuit.P8.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rank6Last.orientation0_checked' depends on axioms: [propext]
+'Rank6Last.orientation1_checked' depends on axioms: [propext]
+'Rank6Last.no_coefficient' depends on axioms: [propext, Quot.sound]
+'Rank6Last.allowed_of_tight' depends on axioms: [propext, Quot.sound]
 ```
 
 All finite Lean checks use kernel evaluation. The suite uses pinned Lean and builds
 its local modules in a temporary directory and checks the printed axioms.
-The module checks took about 100 s in a mixed-load Linux run.
+The recurrence module checks took about 100 s in a mixed-load Linux run. The two rank-6 orientations and their coefficient lemma took 33 s.
 
 ## Computation and certificates
 
@@ -74,7 +79,7 @@ prints its own elapsed times.
 
 The SAT proofs certify their exact CNFs. Coverage for the whole six-term
 rank calculation comes from the separate finite subspace and coefficient
-checkers. No general rank exclusion at seven or eight terms is claimed.
+checkers. The current general rank intervals at seven and eight terms are 19–22 and 21–26, respectively.
 
 ## Prose lemmas
 
