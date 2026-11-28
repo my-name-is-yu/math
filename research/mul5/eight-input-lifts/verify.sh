@@ -11,7 +11,7 @@ trap 'rm -rf -- "$tmpdir"' EXIT
 run() {
   local start=$SECONDS
   printf '\n$'; printf ' %q' "$@"; printf '\n'
-  "$@"
+  "$@" || return "$?"
   printf 'Elapsed %ds\n' "$((SECONDS-start))"
 }
 
