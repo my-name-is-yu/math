@@ -23,6 +23,7 @@ for source in cover_slopes audit_slopes five_histories; do
 done
 python3 -B local-cover/verify_cover.py "$tmpdir/cover_slopes" "$tmpdir/audit_slopes"
 python3 -B local-cover/verify_geometry.py
+python3 -B local-cover/verify_twins.py
 python3 -B local-cover/verify_exception.py
 "$tmpdir/five_histories" > "$tmpdir/five-targets"
 python3 -B local-cover/verify_five.py "$tmpdir/five-targets"

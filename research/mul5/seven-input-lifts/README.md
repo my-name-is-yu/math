@@ -11,6 +11,8 @@ python3 -B research/mul5/seven-input-lifts/local-cover/synthesize.py 163885 1058
 
 The first command returns six gates for the known boundary example. The second replays the certificates and Lean declarations with Lean 4.35.0-rc3. The 136 section charts cover 35,651,584 labeled slopes, including 5,582 changes of chart checked on the full cube. Every one of the 11,592 remaining five-gate terminal spaces has an explicit five-product circuit. In the 21-dimensional space of homogeneous quadratic coefficients, exactly 975,297,576,960 three-spaces on labeled inputs lie in the exceptional orbit.
 
+Even knowing all seven component radicals as subspaces in the original coordinates leaves the cost undecided. Two triples with precisely the same radicals have zero and two expensive hyperplane directions respectively. A second pair has the same radicals and the same eight expensive hyperplanes, yet its full costs are six and seven. The four full circuits and all 508 section circuits can be replayed independently. [Witnesses and polar evaluations](local-cover/PROOF.md#what-the-radical-data-determine)
+
 ## The constant-rank part of the proof
 
 **For a three-output quadratic Boolean map on seven inputs, suppose that every nonzero output combination has polar rank six. If six unrestricted ANDs suffice, six products of affine inputs suffice.** This is a finite computer-assisted lower-bound transfer theorem. XORs and constants are free and unrestricted gates may reuse all previous AND outputs. A semantic quadratic circuit allows such reuse provided every wire has degree at most two. [Proof](PROOF.md) · [Verification levels](CLAIMS.md)
