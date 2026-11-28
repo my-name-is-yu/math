@@ -210,3 +210,9 @@ for n in 4 5 6; do /tmp/mul5-small-four-and "$n"; done
 - 全508切片の係数表を両側のアフィン切片で再生した。別セッションは新しいチェッカーを使わずに微分の定数性から根基を決定し、高コスト18切片を既存の6入力一般回路下界証明書に送った。7本の実際の根基の等しさと7積側の関数は Lean の `RadicalTwins.same_radicals`、`seven_is_exception` でも確認した。公理はともに `[propext, Quot.sound]`。 [専用PRのCI](https://github.com/my-name-is-yu/math/actions/runs/46187120670/job/141109404174)
 - 三つの二次形式の極化について、七つの根基ベクトルが三つのベクトル和の式を満たすとき、四根基による下界に現れる七つの極化値が一致する。入力数は任意。異なる二つの本質7入力例ではこれらがすべて0とすべて1。一般の `RadicalFrame.one_star_test` と7入力の物理的な下界 `no_six_from_one_bit` をカーネルで検査した。公開用の単一コマンドへの取り込みと、三つのベクトル和・一つの極化値による直接判定の照合を続ける。
 - 専用ワークツリーの `./research/mul5/verify.sh --full` は終了コード0。固定 Morse とローカルの38宣言の公理監査を通過し、53区間の合計2,140秒。実行開始後に加えた7入力の根基証明は別の単独検証で扱った。Mul₅ の一般回路に関する範囲は 11 ≤ MC ≤ 13。
+
+## 2026-11-29 05:39–05:45 JST | 公開単位の最終検証
+
+- 7入力の [draft PR #8](https://github.com/my-name-is-yu/math/pull/8) の確定コミットは `a9ae3628b1e17d0aa4a355ff5af5df41668d85a4`。統合ブランチとのパッケージ・CI定義の差分は空。固定版の `./research/mul5/seven-input-lifts/verify.sh` は186.0秒、終了コード0。push・PRの両CIも成功した。18切片の旧下界への座標変換は配布物に含めた。 [最終CI](https://github.com/my-name-is-yu/math/actions/runs/46187788553/job/141111490921)
+- 一つの極化値による6積排除を任意の7入力目標の物理的なアフィン積回路に結んだ `RadicalFrame.no_six_from_one_bit` の公理は `[propext, Classical.choice, Quot.sound]`。任意入力数の `one_star_test` は `[propext, Quot.sound]`。単独判定は既知の4,096代表と例外の168出力基底で照合済み。奇数次元での定ランク交代形式の構成に関する既存の幾何学的研究には Gow–Quinlan がある。ここで検査したのは具体的な回路下界への含意で、著者らの分解定理を前提にしていない。 [Gow–Quinlan v1](https://arxiv.org/abs/0709.0741v1)
+- 成果の公表水準は、明示的な根基・極化下界はL、全切片の構成・座標変換はC、一般回路の全分類はCとP。三出力・本質入力8以上の一般転送と、Mul₅ の11または12 ANDの有無は未決。人間の査読・DOI登録は未実施。
