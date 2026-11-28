@@ -6,7 +6,7 @@
 
 | ID・水準 | 主張 | 検証 |
 | --- | --- | --- |
-| G7・L/C/P | 7入力・3出力の全非零成分が極化ランク6なら、6 ANDまで一般下界をアフィン積モデルから転送できる。固定した6入力目標への全262,144拡張のうち、512通りの厳密値が7。 | 代表283の構成と相殺はL。全入力上界・独立した7入力二次下界・高次ランク別の有限検査はC。回路から各場合への帰着はP。Morseおよび6入力分類への依存なし。約32秒。[係数表・宣言と公理](seven-input-lifts/CLAIMS.md) |
+| G7・L/C/P | 7入力・3出力の全非零成分が極化ランク6なら、6 ANDまで一般下界をアフィン積モデルから転送できる。固定した6入力目標への全262,144拡張のうち、512通りの厳密値が7。 | 代表283の構成と相殺、一般の根基条件による6アフィン積下界、その8代表すべてへの適用はL。全入力上界・別の下界検査・高次ランク別の有限検査はC。一般回路から各場合への帰着はP。Morseへの依存なし。[係数表・宣言と公理](seven-input-lifts/CLAIMS.md) |
 | G3・C | 6入力の全3独立出力の二次写像で一般・全二次の最小値が一致する。 | `./research/mul5/triple-transfer/verify.sh`、約48秒。被覆と係数表を全検証し、全144代表で無制限ワイヤの閉包証明書を独立に検証。上流依存なし。[主張・二高次方向族のL宣言](triple-transfer/CLAIMS.md) |
 | G4・C/L | 6入力・4独立出力でも、一般6対全二次7の厳密な差が生じる。この新例の15個の3出力射影は一般・全二次とも5が3件、6が12件。 | 厳密値はC、構成と高次ランク1は `FourOutputGap.both_compute`、`FourOutputGap.same_nonzero_high` でL。上流依存なし。[証明書・検査時間・公理](four-output-gap/CLAIMS.md) |
 | G・L/C | 6入力・5出力の二次写像に一般6、全二次7のギャップがあり、一般回路の高次ランクは1。 | `RankOneGapCertificate.mc_gapTarget`、`RankOneGapCertificate.gapTarget_quadratic_exact` が回路モデルで厳密値を証明する。15ビット係数の下界は `no_six_affine_products`、ANF の下界は `no_six_quadratic_circuit` と `no_five_unrestricted_circuit`。独立な高次ランク・係数表検査は [反例の主張一覧](transfer-gap/CLAIMS.md)。 |

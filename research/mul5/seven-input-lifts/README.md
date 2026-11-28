@@ -13,7 +13,7 @@ A shear $x\mapsto x+zb$ adds the three polar linear forms in direction $b$ to th
 
 ## A concrete obstruction to extending the two slices
 
-Use $\ell_1=x_0+x_1+x_3+x_4$, $\ell_2=x_2$, $\ell_3=0$. Its packed slope is 283. Both slices cost six, while the complete map costs seven in both models. Its unrestricted seven-gate witness ends in two different gates with the same nonzero cubic part. Their sum has degree at most two. Lean checks this sum, the nonzero cubic coefficient on $x_0x_1x_2$, and both the unrestricted and affine-product realizations on all 128 assignments. A separate checker tests every six-product circuit that could realize the full seven-input target. [Lean witness](Witness.lean) · [Eight exceptional representatives](exceptions.jsonl)
+Use $\ell_1=x_0+x_1+x_3+x_4$, $\ell_2=x_2$, $\ell_3=0$. Its packed slope is 283. Both slices cost six, while the complete map costs seven in both models. Its unrestricted seven-gate witness ends in two different gates with the same nonzero cubic part. Their sum has degree at most two. Lean checks this sum, the nonzero cubic coefficient on $x_0x_1x_2$, and both the unrestricted and affine-product realizations on all 128 assignments. Lean also excludes every six-product affine circuit for all eight representatives by a polar-radical obstruction. An independent verifier reaches the same lower bound by enumerating three-product decompositions of rank-six output words. [Lean witness](Witness.lean) · [Lean lower bound](Exceptional.lean) · [Eight exceptional representatives](exceptions.jsonl)
 
 The full list of exceptional packed slopes under the chosen shear normalization is 283, 837, 1251, 1725, 2228, 2794, 3404, 3858. The slope packs the three six-bit linear coefficient words in order from least significant to most significant. A gate pair contains two masks selecting XORs of input wires followed by earlier gate wires. The output masks use the same ordering. All 4,088 positive representative tables and both circuits for each exception are evaluated on all 128 inputs. [Six-product tables](upper.jsonl)
 
@@ -25,7 +25,7 @@ From the repository root, with Bash, Python 3.10+, a C++20 compiler supporting 1
 ./research/mul5/seven-input-lifts/verify.sh
 ```
 
-The same command with `--finite-only` runs every finite check. The complete command took about 32 seconds locally. The package uses Lean's bundled Std and requires no other repository at runtime. CI installs the pinned Lean compiler and executes the same command.
+The same command with `--finite-only` runs every finite check. The complete check took 110 seconds locally. The finite-only profile took about 32 seconds. The package uses Lean's bundled Std and requires no other repository at runtime. CI installs the pinned Lean compiler and executes the same command.
 
 ## A necessary condition for a six-gate separation
 

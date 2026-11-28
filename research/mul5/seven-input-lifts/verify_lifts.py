@@ -135,6 +135,21 @@ def exclude_six(forms, codes):
                     assert required not in PLANES, "six-product solution"
 
 
+def radical_obstruction(forms):
+    words = sums(forms)
+    radicals = [0]
+    for q in words[1:]:
+        r, = [x for x in range(1,128) if polar(q,x) == 0]
+        radicals.append(r)
+    # In a hypothetical six-product representation, the four weight-three
+    # rows through a missing coefficient column have zero polar restriction
+    # to the span of their four radicals whenever the four radicals sum to zero.
+    for missing in range(1,8):
+        a,b,c,d = [v for v in range(1,8) if parity(v & missing)]
+        assert radicals[a] ^ radicals[b] ^ radicals[c] ^ radicals[d] == 0
+        assert parity(polar(words[a], radicals[b]) & radicals[c])
+
+
 def rows(name):
     return [json.loads(s) for s in (HERE / name).read_text().splitlines()]
 
@@ -161,6 +176,7 @@ def main():
             assert record['quadratic']['slope'] == r
             check_circuit(record['quadratic'], True, 7)
             exclude_six(seven_forms(r), codes)
+            radical_obstruction(seven_forms(r))
     assert all(seen) and (len(upper), len(exceptions)) == (4088, 8)
     print('262144 slopes; 261632 flat six-product circuits; 512 require seven flat products.')
     print('Eight nonlinear seven-gate witnesses: equal nonzero high parts; all outputs checked on 128 inputs.')
