@@ -39,12 +39,14 @@ for n in 4 5 6; do
   timed "$scratch/small-four-and" "$n"
 done
 if [[ "$profile" == --python-only ]]; then
+  timed ./seven-input-lifts/verify.sh --finite-only
   timed ./triple-transfer/verify.sh --finite-only
   timed ./four-output-gap/verify.sh --python-only
   timed ./transfer-gap/verify.sh --python-only
   exit 0
 fi
 
+timed ./seven-input-lifts/verify.sh
 timed ./triple-transfer/verify.sh
 timed ./four-output-gap/verify.sh
 timed ./transfer-gap/verify.sh

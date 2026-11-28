@@ -1,0 +1,38 @@
+# Seven-input transfer for triples of polar rank six
+
+**For a three-output quadratic Boolean map on seven inputs, suppose that every nonzero output combination has polar rank six. If six unrestricted ANDs suffice, six products of affine inputs suffice.** This is a finite computer-assisted lower-bound transfer theorem. XORs and constants are free and unrestricted gates may reuse all previous AND outputs. A semantic quadratic circuit allows such reuse provided every wire has degree at most two. [Proof](PROOF.md) · [Verification levels](CLAIMS.md)
+
+A fixed six-input map gives a case where the two slices are both optimally computable in six gates but the same budget cannot realize them jointly. Take homogeneous quadratic forms with coefficient words **16897, 692, 1356**, with bit positions given by the lexicographic pairs of six variables, starting at zero. For all triples of linear forms on six inputs, set $F_i(x,z)=q_i(x)+z\ell_i(x)$. Both $z=0$ and $z=1$ keep the same quadratic parts. On the seven-input domain every nonzero output combination still has polar rank six, since its restriction to $z=0$ already has rank six.
+
+| Exact ANDs in both circuit models | Slopes | Classes under input shears |
+| --- | ---: | ---: |
+| 6 | 261,632 | 4,088 |
+| 7 | 512 | 8 |
+
+A shear $x\mapsto x+zb$ adds the three polar linear forms in direction $b$ to the slopes, up to free affine outputs. All 64 shears have distinct effects. The checker reconstructs all 262,144 labeled slopes from disjoint classes. The zero class is the only class with a redundant input direction. A common polar radical must project to the seventh coordinate since the base has a nonsingular component. A radical of the form $(b,1)$ forces the slope triple to be the shear of the zero slope. Thus **262,080** slopes have seven essential input directions.
+
+## A concrete obstruction to extending the two slices
+
+Use $\ell_1=x_0+x_1+x_3+x_4$, $\ell_2=x_2$, $\ell_3=0$. Its packed slope is 283. Both slices cost six, while the complete map costs seven in both models. Its unrestricted seven-gate witness ends in two different gates with the same nonzero cubic part. Their sum has degree at most two. Lean checks this sum, the nonzero cubic coefficient on $x_0x_1x_2$, and both the unrestricted and affine-product realizations on all 128 assignments. A separate checker tests every six-product circuit that could realize the full seven-input target. [Lean witness](Witness.lean) · [Eight exceptional representatives](exceptions.jsonl)
+
+The full list of exceptional packed slopes under the chosen shear normalization is 283, 837, 1251, 1725, 2228, 2794, 3404, 3858. The slope packs the three six-bit linear coefficient words in order from least significant to most significant. A gate pair contains two masks selecting XORs of input wires followed by earlier gate wires. The output masks use the same ordering. All 4,088 positive representative tables and both circuits for each exception are evaluated on all 128 inputs. [Six-product tables](upper.jsonl)
+
+## Reproduce
+
+From the repository root, with Bash, Python 3.10+, a C++20 compiler supporting 128-bit unsigned integers, and the Lean version in this directory, run
+
+```sh
+./research/mul5/seven-input-lifts/verify.sh
+```
+
+The same command with `--finite-only` runs every finite check. The complete command took 32 seconds locally. The package uses Lean's bundled Std and requires no other repository at runtime. CI installs the pinned Lean compiler and executes the same command.
+
+## Boundary of the result
+
+Allowing one rank-four word changes a specific exclusion in the proof. An actual five-gate prefix with two independent high directions then returns two words of ranks six and four whose sum has rank six. Under the constant-rank-six hypothesis every such second return was excluded. A separate essential seven-input map with exactly one rank-four word has both an explicit nonlinear and a flat six-gate realization. Its other six words have rank six. This tests a failure of the proof condition and gives a case of transfer outside it. Triple-output separation on arbitrary seven-input maps remains unresolved here. [Boundary checker](verify_boundary.py) · [Mixed-rank circuit](mixed-rank.json)
+
+## Relation to prior work
+
+Mirwald and Schnorr treat scalar quadratic functions and pairs of quadratic functions. Boyar and Find relate bounds for quadratic circuits to binary codes and ask about optimality of quadratic circuits for vector-valued functions. We use coefficient codes to exclude flat circuits, then use the full Boolean wire histories to justify transferring this exclusion under the stated rank and gate bounds. Morse's four-term multiplication proof and five-term research led to the broader investigation. The checks here have no dependency on Morse's Lean declarations or on a value for five-term multiplication. The choice of base was informed by the earlier six-input certificate collection. The seven-input lower proof works directly from the displayed coefficients. [Mirwald–Schnorr (1992)](https://doi.org/10.1016/0304-3975(92)90235-8) · [Boyar–Find (2018)](https://doi.org/10.1016/j.tcs.2018.02.023) · [Morse, fixed revision](https://github.com/GregoryMorse/unrestricted-boolean-mul/tree/68dede67a4fdc23325bb0a6ecafb084777d4cefe) · [Six-input certificate revision](https://github.com/my-name-is-yu/math/tree/619326009f4fabcc6330f9273a15c6d6087fd660/research/mul5/triple-transfer)
+
+This software and its mathematical arguments were developed with AI assistance. They have not received human peer review. The independent computational review used a fresh AI session. [License](LICENSE) · [Citation metadata](CITATION.cff)

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the version of the seven-input transfer certificates you checked."
+title: "Six-AND transfer for constant-rank-six triples and seven-input slope certificates"
+type: software
+authors:
+  - name: math repository contributors
+repository-code: "https://github.com/my-name-is-yu/math"
+license: MIT
+keywords:
+  - multiplicative complexity
+  - quadratic Boolean forms
+  - unrestricted circuits
+  - finite certificates
