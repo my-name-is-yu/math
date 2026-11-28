@@ -73,4 +73,7 @@ theorem specialized_u_extra_det (g : Int) :
   simp [signedPermutations, signedPermutations.select, determinantExpansion,
     basicWithIdentity2, List.range, List.range.loop, List.zipIdx]
 
+#print axioms determinant_nonzero_before_specialization
+#print axioms specialized_u_extra_det
+
 end WTensor

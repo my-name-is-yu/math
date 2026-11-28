@@ -111,4 +111,11 @@ theorem comparison_bound (k r joint leftSpan rightSpan rightCount added : Nat)
     7 * k + joint ≤ r := by
   omega
 
+#print axioms contraction_coordinates
+#print axioms contraction_det
+#print axioms cofactor_kills
+#print axioms cofactor_det_ne_zero
+#print axioms contract_cons_of_killed
+#print axioms comparison_bound
+
 end WTensor

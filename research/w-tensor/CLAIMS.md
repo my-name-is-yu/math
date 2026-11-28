@@ -45,6 +45,26 @@ The kernel reports the following axioms.
 
 The lower proof applies coefficient comparison to arbitrary factors, identifies all Gram blocks, clears the polynomial denominators, and proves that the three block families force the claimed rank budget. Over a finite field the same decomposition maps into an infinite field with the same length. The equalities use the cubic perturbation identities for $W$ and the 20-term Chen–Friedland identity, then cast their rational coefficients into the field. [Lower-bound proof code](lean/MomentCertificate.lean) · [Field extension](lean/FieldExtension.lean) · [Exact upper-bound proof code](lean/RationalUpper.lean)
 
+### Auxiliary Lean checks
+
+These files check the local terms of Chen–Friedland's contraction and the earlier determinant calculation. The full transfer by Lemma 15 is written in [CONTRACTIONS.md](CONTRACTIONS.md). The exact ordinary-rank conclusions above use the polynomial proof in the Lean package.
+
+```sh
+lake env lean research/w-tensor/Contraction.lean
+lake env lean research/w-tensor/Specialization.lean
+```
+
+```text
+'WTensor.contraction_coordinates' depends on axioms: [propext]
+'WTensor.contraction_det' depends on axioms: [propext]
+'WTensor.cofactor_kills' does not depend on any axioms
+'WTensor.cofactor_det_ne_zero' depends on axioms: [propext]
+'WTensor.contract_cons_of_killed' depends on axioms: [Quot.sound]
+'WTensor.comparison_bound' depends on axioms: [propext, Quot.sound]
+'WTensor.determinant_nonzero_before_specialization' depends on axioms: [propext]
+'WTensor.specialized_u_extra_det' depends on axioms: [propext, Quot.sound]
+```
+
 ## C · Independent exact computations
 
 | Checked claim | Command | Time |
@@ -57,6 +77,10 @@ The lower proof applies coefficient comparison to arbitrary factors, identifies 
 | Rank-one upper decompositions for all 70 compressed nine-slot types recover all 15,773 entries. | `python3 -B research/w-tensor/check_cube_grouping_upper.py` | 1.70 s |
 | The literature's 16-term upper bound for the three-mode Kronecker cube is verified on all 512 entries over $\mathbb Q(i)$. | `python3 -B research/w-tensor/check_kronecker_cube.py` | 0.56 s |
 | The six upper tables over $\mathbb F_3$ and $\mathbb F_4$ reproduce all coefficients. Together with L lower bounds these give ranks 8 and 16 over both fields, rank 20 for the $\mathbb F_4$ cube, and 20–21 for the $\mathbb F_3$ cube. | `python3 -B research/w-tensor/check_finite_upper.py` | 0.06 s |
+| Finite direction-table counts (971 tables and 79 excluded by the recorded support checks) | `python3 -B research/w-tensor/count_directions.py` and `python3 -B research/w-tensor/check_zero_supports.py` | 0.48 s and 0.70 s |
+| Binary-field four-mode $D_{4,2}$ admits a five-term decomposition and no combination of at most four distinct nonzero pure terms | `python3 -B research/w-tensor/field_and_koszul_audit.py` | 0.41 s |
+| The sampled Dicke identities and exact cyclotomic decompositions in four, seven, and eight modes | `python3 -B research/w-tensor/dicke_audit.py` | 2.36 s |
+| The specified Koszul tests have rank 12 and the split-path matrix has rank 8 | `python3 -B research/w-tensor/check_mm_w_koszul.py` | 0.36 s |
 
 ```sh
 c++ -O3 -std=c++20 -Wall -Wextra -Werror research/w-tensor/check_f2_pair_certificate.cc -o /tmp/w2-f2-check
@@ -75,5 +99,7 @@ The [rational table](certificates/rational_upper.json) and [binary-field minima]
 | Rational interpolation for arbitrary-degree $W_d$ products, including the stated sufficient finite-field size. Binary-field ranks 9 and 18 for the square and identity-stabilized square, and the cube interval 23–27. [Coefficient fields](FIELDS.md) | The general interpolation, Sylvester dimension reduction, and rank transfer to the identity-stabilized tensor remain written. The binary-field enumeration has a separate C entry. |
 | Classification of the complex ranks of a binary quartic or quintic times $W_3$, with equality of ordinary and partially symmetric rank. [Binary quintics](BINARY_QUINTICS.md) | The uniform lower bounds for the two repeated-cubic strata and the generic square-free perturbations are written. The two explicit constructions have independent C checks. |
 | Dimension-comparison and substitution bounds on the ancillary tensor families. [Earlier lower bound](LOWER_BOUND.md) · [Method](METHOD.md) | The exact matrix and contraction identities have individual verifiers. The reductions involving arbitrary decompositions remain written. |
+| The two-direction and small multi-direction restrictions, exclusion of the unique three-by-four support, and the first two comparison rungs. [Directions](DIRECTIONS.md) · [Zero supports](ZERO_SUPPORTS.md) · [Matrix functionals](MATRIX_FUNCTIONALS.md) | The geometric reductions and exceptional configurations are written. The main rank exclusions also follow from the L theorem. |
+| Dichotomy of real and complex ranks for $D_{4,2}$, perturbations of $D_{5,2}$, and a family of inequivalent minimal square decompositions. [Dicke](DICKE.md) · [Method](METHOD.md) | The arguments apply to continuous families. The checks cover the listed explicit examples. |
 
 The register excludes negative search results. The unresolved general binary-form product and mixed grouped cube are recorded as open cases in their research notes.
