@@ -63,7 +63,7 @@ At $k=4$, all four syndromes must coincide. The four nonzero outputs sum to zero
 
 ## Replay
 
-From this directory the following commands take about six seconds for both Python runs together, plus compilation. The two-bit control tests the residual criterion against direct completion on 63 small instances, including eight successes. The independent checker also verifies each output quotient and forced local factor with the raw solver.
+From this directory the following commands take about six seconds for both Python runs together, plus compilation. The two-bit control tests the residual criterion against direct completion on 63 small instances, including eight successes. A second control tries all 27 nonzero output assignments on each of 35 two-bit triples, including two that supply both prescribed slices. The independent checker also verifies each output quotient and forced local factor with the raw solver.
 
 ```sh
 g++ -std=c++20 -O3 rank_span.cpp -o /tmp/p8-search-span

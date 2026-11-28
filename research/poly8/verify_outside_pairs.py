@@ -418,6 +418,11 @@ def counts(binary, orders, ranks):
                     passed += 1
     four = sum(comb(len(g), 4) for g in groups.values())
     four_spaces = len(eligible_kernels(mods, ranks, 3, 5))
+    expected_four = {(2, 2, 3): (825664, 141), (3, 3, 1): (2230855, 106)}
+    require(
+        (four, four_spaces) == expected_four[orders],
+        "four-slot prefilter counts differ",
+    )
     out = sum(map(len, groups.values()))
     expected = {
         (2, 2, 3): (64851, 51462, 69222, 17495, 4, 253766),
@@ -477,6 +482,30 @@ def small_control():
             no += not direct
     require(yes > 0 and no > 0, "missing positive or negative control")
     print(f"two-bit direct control: {yes} completions, {no} exclusions")
+
+    # Two diagonal target slices, no remaining paid local factors. Test
+    # all output assignments directly, then test just the input differences.
+    successes = 0
+    for a, b, c in combinations(outer_points, 3):
+        direct = False
+        for weights in product((1, 2, 3), repeat=3):
+            result = [0, 0]
+            for point, w in zip((a, b, c), weights):
+                for j in range(2):
+                    if w >> j & 1:
+                        result[j] ^= point
+            direct |= result == [1, 8]
+        x, y = a ^ c, b ^ c
+        expected = x != y and x in (1, 8, 9) and y in (1, 8, 9)
+        require(
+            direct == expected,
+            "three-outside basis test disagrees with direct evaluation",
+        )
+        successes += direct
+    require(successes == 2, "two-bit triple control counts differ")
+    print(
+        f"two-bit triple control: {successes} completions among {comb(len(outer_points),3)}"
+    )
 
 
 if __name__ == "__main__":
