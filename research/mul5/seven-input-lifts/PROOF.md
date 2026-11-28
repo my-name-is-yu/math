@@ -1,4 +1,6 @@
-# Transfer up to six ANDs on seven inputs
+# Constant-rank-six transfer up to six ANDs on seven inputs
+
+The extension to every rank profile and budget is in the [full classification](local-cover/PROOF.md).
 
 Let $A$ be the affine functions on the Boolean cube. All dimensions of wire spaces below are modulo $A$. Let $T$ be the span of the quadratic parts of three outputs. Assume that all seven nonzero words of $T$ have alternating polar rank six. If an unrestricted circuit of $k\le6$ ANDs computes these outputs, products of affine inputs suffice with at most $k$ ANDs.
 

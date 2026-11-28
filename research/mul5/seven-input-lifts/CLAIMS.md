@@ -1,9 +1,17 @@
 # Claim ledger
 
-L denotes a Lean kernel declaration. C denotes a reproducible finite certificate with the stated interpretation. P denotes the written mathematical argument. Run `./research/mul5/seven-input-lifts/verify.sh` from the root (110 seconds locally). All checks in this directory run independently of upstream mathematical declarations.
+L denotes a Lean kernel declaration. C denotes a reproducible finite certificate with the stated interpretation. P denotes the written mathematical argument. Run `./research/mul5/seven-input-lifts/verify.sh` from the root. All checks in this directory run independently of upstream mathematical declarations.
 
 | Claim | Level and evidence |
 | --- | --- |
+| Every independent seven-input triple outside the unique exceptional orbit has a flat circuit of size at most six. The exception has a seven-product construction and no semantic quadratic circuit of size six. | C for the constructive cover, L for the explicit semantic lower bound. `local-cover/synthesize.py` emits a coefficient table for any given triple and checks all inputs. This positive six-product implication does not require unrestricted history reductions. |
+| For every seven-input quadratic triple the general, all-quadratic and flat optima coincide. The maximum is seven in exactly one input/output equivalence class. | Computer-assisted theorem (C+P). Explicit constructive charts and bounded-history checks are C. The passage from arbitrary circuits to the schedules below and in the constant-rank proof is P. [Full proof](local-cover/PROOF.md) |
+| All 35,651,584 labeled slopes over the 136 affordable charts are directly covered, transported to a covered chart, or transported to one of eight named exceptions. | C. `local-cover/verify_cover.py` with the two C++ verifiers compiled by the runner. An independent residual-rank computation reproduces all 338,816 labeled direct holes. Every chart change is checked on all 128 inputs. |
+| An expensive section has one of 19 full radical signatures. The whole signature can agree for a pair with opposite local outcomes. | C. `python3 -B local-cover/verify_geometry.py`. It independently excludes five flat products on the eight candidate six-input bases. |
+| Both normalized schedules with two high directions give 11,592 essential five-gate terminal spaces after the stated rank filters. All have five-product realizations. | C for the enumeration and the 128-point witnesses. `local-cover/five_histories.cpp` and `local-cover/verify_five.py`. The completeness proof for the schedules and rank filters is P. |
+| The eight exceptional triples lie in one orbit even with the output basis fixed. Its stabilizer as a three-space has order 168, giving 975,297,576,960 labeled three-spaces. | Orbit equivalences L, `SevenInputLifts.Orbit.exceptional_one_orbit`. Stabilizer enumeration C, `python3 -B local-cover/verify_exception.py`. The circuit classification uses the global cover. |
+| In arbitrary input dimension, a semantic quadratic circuit of any size can be replaced by the same number of affine products. All eight explicit targets exclude semantic quadratic circuits of size at most six. | L, `SevenInputLifts.Semantic.flatten`, `lower_to_quadratic`, `SevenInputLifts.SemanticLower.no_six_semantic`. The latter ties the actual target functions, short circuits and readouts to the polar obstruction. [General proof](local-cover/Flatten.lean) · [Concrete bridge](local-cover/SemanticLower.lean) |
+| A flat circuit on a section extends with one extra AND when the slopes span at most one direction modulo constants. Two independent components sharing the transverse radical direction suffice. | L in section coordinates, `SevenInputLifts.Semantic.extend_rank_one` and `extend_two_radicals`. The choice of adapted bases is linear algebra. [Proof](local-cover/Section.lean) |
 | For slope 283 the literal general and flat seven-AND expressions compute the indicated map. The two last general gates have quadratic sum and share a nonzero cubic coefficient. | L. `SevenInputLifts.circuits_correct`, `cancellation`, `nonzero_cubic`. |
 | A radical certificate supplies a six-affine-product impossibility theorem for a three-output map on seven inputs. All eight exceptional target functions meet it, with unrestricted affine factor constants and free affine output corrections. | L. `SevenInputLifts.Radical.flat_lower_of_radicals`, `SevenInputLifts.Radical.no_six_flat_circuit`, `SevenInputLifts.Exceptional.no_six_flat`. `first_is_witness` identifies the first family member with the literal witness. See [the geometric argument](PROOF.md#a-geometric-lower-certificate-using-four-radicals). |
 | All 262,144 slopes are covered in disjoint translation-shear classes of size 64. The 4,088 six-product upper circuits and the two seven-product circuits for each of eight exceptions compute their targets. | C. `python3 -B verify_lifts.py` in this directory checks all 128 inputs per table, all shear images and the nonlinear gates' full high parts. |
@@ -25,9 +33,28 @@ The Lean version is 4.35.0-rc3, compiler commit `470d5ce1400764999581fd26d5d72b0
 'SevenInputLifts.Radical.no_six_flat_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SevenInputLifts.Exceptional.first_is_witness' depends on axioms: [propext, Quot.sound]
 'SevenInputLifts.Exceptional.no_six_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenInputLifts.Orbit.exceptional_one_orbit' depends on axioms: [propext, Quot.sound]
+'SevenInputLifts.Semantic.affine_product_quadratic' depends on axioms: [propext, Quot.sound]
+'SevenInputLifts.Semantic.small_support_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenInputLifts.Semantic.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenInputLifts.Semantic.lower_to_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenInputLifts.Semantic.extend_rank_one' depends on axioms: [propext, Quot.sound]
+'SevenInputLifts.Semantic.extend_two_radicals' depends on axioms: [propext, Quot.sound]
+'SevenInputLifts.SemanticLower.no_six_semantic' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The complete standalone run took 110.3 seconds locally, including compilation. The finite-only profile took about 32 seconds. The following are separate warm local measurements. The C++ timings exclude compilation.
+A full local replay including the semantic circuit bridge took **156.4 seconds**. Use the one-command runner for the complete certificate inputs and the pinned compiler. Representative warm measurements for the new checks are below; the C++ times exclude compilation.
+
+| New check, relative to this package | Seconds |
+|---|---:|
+| `local-cover/verify_cover.py <cover_slopes> <audit_slopes>` | 3.00 |
+| `local-cover/verify_geometry.py` | 1.82 |
+| `local-cover/verify_exception.py` | 0.51 |
+| `five_histories > manifest` | 18.81 |
+| `local-cover/verify_five.py manifest` | 0.15 |
+| `local-cover/verify_solver.py` | 0.41 |
+
+The constant-rank portion alone previously took 110.3 seconds including compilation. The following are separate warm local measurements for that portion. The C++ timings exclude compilation.
 
 | Verifier | Seconds |
 | --- | ---: |
@@ -41,4 +68,4 @@ The complete standalone run took 110.3 seconds locally, including compilation. T
 | `verify_light_slices.py` | 0.12 |
 
 
-The P component covers the induction which simulates the symbolic high wire, the gate budget and the fresh-coordinate argument for circuits of arbitrary syntax. The finite checks certify the domain-specific cases consumed by this argument. A full Lean circuit semantics proof would need to connect those enumerations and the induction to the same typed circuit model. The claims concern three independent outputs and the specified rank and cost range.
+The P component covers the induction which simulates the symbolic high wire, the gate budget and the fresh-coordinate argument for circuits of arbitrary syntax. The finite checks certify the domain-specific cases consumed by this argument. A full Lean circuit semantics proof would need to connect those enumerations and the induction to the same typed circuit model. The five-gate proof also uses the first-blade argument, the two possible high-birth schedules, and standard symplectic reduction. The extension to dependent triples is given in the full proof. The seven-input theorem makes no assertion about triples of higher essential arity.

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the version of the seven-input transfer certificates you checked."
-title: "Six-AND transfer for constant-rank-six triples and seven-input slope certificates"
+title: "Exact transfer for quadratic triples on seven inputs and the unique seven-product orbit"
 type: software
 authors:
   - name: math repository contributors
