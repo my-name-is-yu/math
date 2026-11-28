@@ -145,20 +145,22 @@ def verify_jet_symmetry(seeds):
         assert {reduce_by(substitute_table(row, mapping), state) for row in seeds[2].values()} == set(seeds[word])
 
 
-def check_jet_closure(g):
-    _, affine, _, capacity, targets = target_data()
+def check_jet_closure(entry):
+    g, with_pstar = entry
+    _, affine, rational, capacity, targets = target_data()
     # Grant the P* capacity after the first jet, even if the circuit has
     # not yet generated its P* return. It lies in the eventual ambient.
-    wire = [*affine, *capacity, targets[1], g]
-    ambient = [*affine, *targets, capacity[0], g]
-    assert matrix_rank(wire) == len(wire) == 19 and matrix_rank(ambient) == len(ambient) == 22
-    assert matrix_rank([*ambient, *wire]) == 22
+    base = capacity if with_pstar else rational
+    extras = [capacity[0], g] if with_pstar else [g]
+    wire = [*affine, *base, targets[1], g]
+    ambient = [*affine, *targets, *extras]
+    assert matrix_rank(wire) == len(wire) and matrix_rank([*ambient, *wire]) == len(ambient)
     while len(wire) < len(ambient):
         step = first_target_gain(wire, ambient)
         if not step:
             break
         wire.append(step[0] & step[1])
-    return len(wire) - len(affine) - 2
+    return len(wire) - len(affine) - len(extras)
 
 
 def main():
@@ -171,8 +173,10 @@ def main():
     verify_jet_symmetry(seeds)
     print("72 literal post-jet states, 24 at place zero", flush=True)
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        ranks = list(pool.map(check_jet_closure, seeds[2].values()))
-    assert ranks == [6] * 24
+        ranks = list(pool.map(check_jet_closure, [(g, False) for g in seeds[2].values()] +
+                              [(g, True) for g in seeds[2].values()]))
+    assert ranks == [4] * 24 + [6] * 24
+    print("All 72 post-jet states stop at target rank 4 without a second defect")
     print("All 72 post-jet states stop at target rank 6, including an eventual P* birth")
 
 

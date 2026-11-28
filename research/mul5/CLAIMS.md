@@ -1,0 +1,43 @@
+# 主張一覧
+
+**L** は Lean カーネル、**C** は再現可能な有限検査、**P** は文章の証明。L と C の再現は `./research/mul5/verify.sh --full`。時刻と所要時間は [RESULTS.md](RESULTS.md) にも記録する。依存定理のビルド水準と、未ビルドの上流モジュールは [DEPENDENCIES.md](DEPENDENCIES.md) に記載する。
+
+## L・C の主結果
+
+| ID・水準 | 主張 | 検証 |
+| --- | --- | --- |
+| G・L/C | 6入力・5出力の二次写像に一般6、全二次7のギャップがあり、一般回路の高次ランクは1。 | [反例の主張一覧](transfer-gap/CLAIMS.md)。`./transfer-gap/verify.sh`。独立検査はローカル約17秒、クリーンCI約12秒。 |
+| L1・L | 一般のワイヤ空間の次元勘定により、二次目標の次元 (m) と高次ランク (
+ho) の和は AND数以下。 | `Circuit.quotientRank_add_outputRank_le`。 |
+| L2・L | アフィン制限で消えた独立ワイヤ方向を、制限先の AND 下界に加えられる。 | `Circuit.gate_bound_of_affine_restriction`。可視性パッチを当てた固定 Morse の冗長ゲート削除を使用。 |
+| L3・L | 二次目標に非アフィンなアフィン積が含まれず、余裕が高々1なら、同コスト以下の全二次回路が存在する。 | `Circuit.quadratic_of_one_spare_no_affine_product`、`quadratic_transfer_one_spare`。 |
+| L4・L | 3/8未満の支持率を持つ二次ブール関数は、二つのアフィン関数の積。四つのファイバー指示関数を使う高次ランク1の局所的な組み替えにも、定理として検査済みの条件がある。 | `N4.QuadraticCode.factor_of_weight_lt_three_eighths`、`LocalTransfer.factor_of_weight_lt_three_eighths`、`RankOneFiber.recover_with_light_high`、`RankOneFiber.recover_high_use_from_balanced_partition`。後二者は関数空間の定理で、最初の二定理が重み条件を供給する。 |
+| L4a・L | 高次方向が一本に限られ、最初の高次ゲートを得た時点で重み1/4未満の高次代表があれば、AND数を増やさず全二次回路に移せる。 | `LocalTransfer.transfer_with_light_high`。各接頭部の二次空間を維持する。 |
+| L5・L | Mul₄ の一般下界は9。Mul₅ の一般回路は少なくとも11 ANDを要し、最小回路は11・12・13のどれか。 | `--full`。固定 Morse の `N4.mc_mul_four`、`N4.mul_four_lower`、ローカルの `LocalMul5.mul_five_ge_eleven`、`LocalMul5.tight_minimum_range`。必要な範囲をローカルで証明し、TightCircuit/TightSuffix への import を避けた。 |
+| L6・L | 非冗長な Mul₅ 回路の最終余剰は (9+e+
+ho=k)。11 ANDで接頭部に二次余剰があり全体に高次があれば、最終組は ((e,
+ho)=(1,1))。純二次接頭部の包含も確認済み。 | `LocalMul5.final_excess`、`LocalMul5.eleven_after_quadratic_defect_one`、`LocalMul5.quadratic_prefix_contained`。接頭部は固定 Morse から取り出した積の補題を使用。 |
+| C1・L/C | Morse の13 AND回路は Mul₅ を計算する。 | `N5.five_formula`、`N5.five_computes`、`N5.mul_five_upper`。`python3 -B verify_certificates.py upper`、全1,024入力、1秒未満。 |
+| C2・C | Morse の修復反例は同じ三次部分を持つ。返った二次形式の512個の目標平行移動のランク分布は4が8、6が32、8が248、10が224。 | `python3 -B verify_certificates.py return`、1秒未満。係数表から ANF と交代ランクを再現。 |
+| C3・C | 有効な余剰43類のうち42類で、192個の線形制限のいずれかがその余剰を消す。 | `python3 -B audit/audit_effective.py` 約2秒。 有効とは、二つの分解可能な代表の差が有理評価積の空間の外にあること。回路の排除には L2 と Mul₄ 下界を使う。 |
+| C4・C | (P_*) の即時返りの局所検査では18の吸収因子、288チャート、130,320実現可能パラメータ組。容量追加後の2,196補正類は全8,784代入辺で83軌道にまとまる。 | `python3 -B audit/audit_feedback.py` 約19秒。探索コードと独立。軌道の命題は容量を加えた空間について成立。 |
+| C5・C | 二つの指定履歴は二つの余剰方向を全768制限で保ち、指定した最終候補空間における閉包は目標次元4で停止する。一様な超平面高次ランク減少も、指定した別の四次履歴で失敗する。 | `python3 -B verify_certificates.py escapes` 約10〜17秒、`python3 -B verify_hyperplane_drop.py` 1秒未満、全2,046超平面。二高次例の和の式は `two_high_escape_sum` でも検査。 |
+| C6・C | 4入力以下の全二次写像の一般回路とアフィン積の最適値が一致。 | `python3 -B verify_small_quadratic.py` 約1秒。全2,825部分空間と、二次になる非自明な二次因子対23,808組を直接検査。 [有限検査からの論証](SLACK_AND_SMALL_CASES.md) |
+| C7・C | 6入力・4 AND・目標次元3・高次ランク1の記載の正規形で、221,531個の終端目標を4以下のアフィン積で実現できる。 | `c++ -O3 -std=c++20 verify_small_four_and.cpp -o /tmp/mul5-small && /tmp/mul5-small 6`。実行約6秒。正規形への帰着は下の P1。 |
+| C8・C | 6入力・5 AND・高次ランク1で高次が第2 ANDに生まれる二つの正規形から、37,730,438個の4次元目標が到達可能で、全て5以下のアフィン積で実現できる。 | `/tmp/mul5-small 6 --five-early`、約10分30秒。目標次元3の部分空間にも同じ上界が従う。正規形への帰着は下の P1。 |
+| C9・C | (\mathbb F_2[t]/(t^3+t+1)) の乗算の一般 AND 数は6。 | `python3 -B verify_field_multiplication.py` 約27秒。全64入力の係数表と、全63線形超平面で各155個の最初の積を調べる閉包証明書。L3 の条件を満たす制限なので、4 ANDなら全二次。 |
+
+上の L について固定版で得た `#print axioms` は、反例の Lean 定理を除き次の3件である。反例の Lean 定理は `[propext]` のみ。完全名は表の名前に `UnrestrictedBooleanMul.` を付けたもの。別枝の有限検査を説明する Lean 宣言は [検査する一覧](check_axioms.py) にある。
+
+```text
+depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## P の箇所と成立条件
+
+| ID | 主張と依存 | P に残る理由 |
+| --- | --- | --- |
+| P1 | 小入力での純二次接頭部の正規形と、高次が第2・第3 ANDで生まれる因子の同値変形。目標次元が2以下の場合は Mirwald–Schnorr の結果を使う。 | 正規化の一般性の証明は文章。正規形に入った後の全列挙は C7・C8、部分範囲は別実装でも査読。 |
+| P2 | Mul₅ の11 ANDで二次余剰1・高次ランク1となる有効類の排除。有効42類は L2 とビルド済みの Mul₄ 下界、残りの (P_*) は L6 と実ゲートの両順序の有限検査を使う。 | 全ゲート履歴から有限チャートへの帰着と、閉包の結合に文章の証明が残る。上流の TightCircuit/TightSuffix は未ビルドで、この結論の必須仮定にはしていない。 [履歴](PSTAR_HISTORIES.md) |
+| P3 | 純二次の Mul₅ の11 AND以下は、零剰余の有理3積と、二次余剰平面での容量上界で排除できる。 | `python3 -B verify_quadratic_budget.py` 約2秒と L6 は個別に検証済み。両者の橋は文章の証明。全二次12の排除は上流の固定ソースで別途確認した。 |
+| P4 | 初めて高次が生じるゲートが第2・第3のランク1回路と、ランク1で5 AND以下の回路は、同コストの全二次回路に移せる。 | 軽い高次代表を得るアフィン正規化と、重み3/8の等号での二積分解が文章の証明。 [証明と残る場合](TRANSFER.md) |

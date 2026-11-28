@@ -117,6 +117,7 @@ def main():
     parser.add_argument("--stop", type=int)
     args = parser.parse_args()
     cases = histories()
+    assert len(cases) == 83
     print(f"{sum(size for _, size in cases):,} correction classes, {len(cases)} orbits", flush=True)
     check_covariance(cases)
     active = cases[args.start:args.stop]
@@ -126,6 +127,7 @@ def main():
             counts[rank] += size
             print(f"{i:03d} {case} size={size} closure_rank={rank}", flush=True)
     print("Target ranks weighted by orbit size:", dict(sorted(counts.items())))
+    assert counts == {5: sum(size for _, size in active)}
 
 
 if __name__ == "__main__":

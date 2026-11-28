@@ -1,0 +1,36 @@
+# 依存関係と確認水準
+
+上流は Gregory Morse の固定コミット `68dede67a4fdc23325bb0a6ecafb084777d4cefe`。Lean 4.35.0-rc3 のコンパイラコミットは `470d5ce1400764999581fd26d5d72b00d990b0f4`。Mathlib は `c55e6e786f49471c72fbddbec5415808896aec1e` で、間接依存も上流の `lake-manifest.json` の SHA-256 を照合して固定する。下の表は本文とローカル定理が直接使う上流の結果を載せる。展開した公理の推移的閉包は `#print axioms` で検査する。 [固定ソース](https://github.com/GregoryMorse/unrestricted-boolean-mul/tree/68dede67a4fdc23325bb0a6ecafb084777d4cefe) · [公理の検査](check_axioms.py)
+
+| 水準 | 上流の宣言・資料 | このリポジトリでの役割 |
+| --- | --- | --- |
+| 手元でビルド | `N5.five_formula`, `N5.five_computes`, `N5.mul_five_upper` | 13 AND 上界。独立の真理値表検査も実行。 |
+| 手元でビルド | `mc_mul_three` | Mul₃ の回帰検査。 |
+| 手元でビルド | `Circuit.eraseGate`, `Circuit.finalWire_le_eraseGate`, `exists_minimalCircuit_all_nonredundant`, `mc_eq_of_lower_upper` | アフィン制限と非冗長化。修正は `Circuit.oldPrefix_le_erasedPrefix` の可視性1か所。 |
+| 手元でビルド | `N4.finalWire_finrank_le_affine_add`, `N4.circuitFlag_finrank`, `N4.wireSpace_mono`, `N4.wireSpace_zero`, `N4.wireSpace_succ` | 余裕補題、最初の AND を使う転送、接頭部と最終余剰。 |
+| 手元でビルド | `N4.affine_le_quadraticANFSpace`, `N4.affine_coeff_zero_of_two_le`, `N4.DegreeLE.mul`, `evalLinearEquiv`, `quadraticProjection_kills_affine` | 次数の判定、入力制限と二次射影。 |
+| 手元でビルド | `N5.fiveTargetProjection_Mul`, `N5.fiveTargetProjection_kills_affine`, `N5.mulTarget_five_finrank` | Mul₅ の目標がアフィンを法として次元9。 |
+| 手元でビルド | `N4.anf_mul_self`, `N4.absorption_of_eq`, `N4.QuadraticCode.minimum_weight`, `N4.QuadraticCode.minimum_word_factor`, `N4.QuadraticCode.factor_of_vanishes` | ブール環の冪等性と二次 Reed–Muller コード。 |
+| 手元でビルドした抽出 | `N5.quadratic_product_projection_alternative_ten` | `QuadraticFlattening.lean` の積の補題までをソースから取り出し、接頭部と容量への import を外して検査。ローカルの `quadratic_prefix_contained` に使用。 |
+| 手元でビルド | `N4.no_eight_gate_circuit`, `N4.mul_four_lower`, `N4.mc_mul_four` | 42有効クラスの制限による排除と、一般 Mul₅ 下界11の導出で使う。`lake build +UnrestrictedBooleanMul.N4.Main` と公理監査が成功。 |
+| ソースのみ | `N5.tight_minimal_mul_five_gate_cases`, `N5.exists_tight_minimal_mul_five`, `N5.final_defect_eq_sub_nine_of_nonredundant`, `N5.lastQuadraticPrefix_defect_lt_final` | サイズ11/12/13への帰着、台帳。必要なサイズと台帳はローカルの Lean で別証明。 |
+| ソースのみ | `N5.flagDefectRank_eq_quadratic_add_high`, `N5.elevenGate_final_oneHigh_of_lastQuadratic_defect_one`, `N5.twelveGate_final_oneHigh_of_lastQuadratic_defect_two` | 二種類の余剰と接尾部。11の最終分解に必要な含意はローカルで証明。12の接尾部は利用範囲外。 |
+| ソースのみ | `N5.capacity_obstruction`, `N5.no_twelve_decomposable_span`, `N5.no_circuit_of_final_defect_le_one`, `N5.no_all_quadratic_circuit_le_twelve`, `N5.retainedQuadraticProduct_decomposable`, `N5.not_firstOrderSaturation` | 公開資料の範囲と反例を照合。全二次12の排除は上流の主張。 |
+| 論文のみ | Mirwald–Schnorr (1992) §3 定理3.5–3.6、§4の最終定理 | 二次形式1本と2本について一般回路から1段二次回路へ転送。6入力・4 ANDの記述で、目標次元2以下に限って引用。 |
+| 論文のみ | Boyar–Find (2018) §4 | 中間値を次数2以下に制限しても最適値を保つかという問い。 |
+
+固定の上流を無改変でビルドすると `CircuitPruning.lean:64–65` の private 宣言参照で停止する。配布する可視性パッチ適用後は `CircuitPruning` をビルドできる。TightCircuit/TightSuffix は別の依存元 `N5/E2/LowSetGeometry.lean` にある `pq0` 等の可視性エラーで停止する。これらのモジュール全体のビルド成功は確認できていない。ローカルの代替は `Mul5Ledger.lean`、`Mul5RestrictionReduction.lean`、`QuadraticPrefixProjection.lean`。上流の積の補題を取り出した際に保持したライセンスは [LICENSE-MORSE](LICENSE-MORSE)。
+
+Morse の Mul₄ 論文では、有理点の初期化、四次シードを落とす制限、三次シードを一次ジェットに戻す議論、第2フィードバックの排除が構造部分に当たる。在庫表の一部は `N4.QuarticAllPairs` の `decide` でカーネル検査される。別添 C++ と Python は回帰検査で、最終 Lean 宣言はその出力を読み込まない。固定コミットの Mul₅ 向け CI が掲げる範囲は二次容量、全二次12の排除、13の上界。履歴を捨てた容量再開は修復記録が撤回し、一般12 AND は未決としている。 [Mul₄ 論文](https://arxiv.org/abs/2608.30238) · [N5 CI 範囲](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/n5/CI_SCOPE.md) · [修復記録](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/n5/PROOF_REPAIR.md)
+
+二次3形式の文献状況と GF(8) の値に付していた二次資料の2件は削除した。前者は原論文の問いを引用し、後者はこのリポジトリで個別に計算を再現する。 [Mirwald–Schnorr](https://doi.org/10.1016/0304-3975(92)90235-8) · [Boyar–Find](https://doi.org/10.1016/j.tcs.2018.02.023)
+
+## 独立査読
+
+別セッションで、誤りを仮定してから有効クラス、吸収、軌道の三箇所を再実装した。公開した検査は探索コードを読み込まない。
+
+- 非零で分解可能な代表がある171,900類のうち、有理目標空間 R で同一視しても分解可能な代表が2つ以上残る類が43個。192の制限はうち42個を消す。これは余剰の消滅の集計で、一般回路の AND 下界への含意は Mul₄ の9下界を使う。 [独立検査](audit/audit_effective.py)
+- 18個の吸収因子、四次候補に対する378個の五次非消滅、288の三次チャート、130,320件の実現可能なパラメータ組を独立に再現した。元の検査は四次非消滅と戻った二次形式の容量への所属を直接検査していなかった。追加検査で両方を確認した。 [独立検査](audit/audit_feedback.py)
+- 2,196補正類と全8,784代入辺から83軌道を確認した。元の検査が真理値表で照合したのは代表の辺だった。独立検査は全辺を照合し、補正の吸収には P* が生まれた後の二次容量が必要であることも確認した。実際の入力代入は出生順を保存する。補正による代表の変更で比較する対象は、容量を加えた後の空間である。 [独立検査](audit/audit_feedback.py) · [適用範囲](PSTAR_HISTORIES.md)
+
+リポジトリ外に報告できる候補はビルドの再現ログ、既知の反例の係数表、条件つきの枝の排除である。Morse への連絡は利用者が判断する。

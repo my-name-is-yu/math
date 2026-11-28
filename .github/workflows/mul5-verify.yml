@@ -1,0 +1,33 @@
+name: Mul5 verification
+on:
+  push:
+    paths: ['research/mul5/**', '.github/workflows/mul5-verify.yml']
+  pull_request:
+    paths: ['research/mul5/**', '.github/workflows/mul5-verify.yml']
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Check the research computations and upstream Mul4 proof
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          lean_url=https://github.com/leanprover/lean4/releases/download/v4.35.0-rc3/lean-4.35.0-rc3-linux.tar.zst
+          curl -fL --retry 4 "$lean_url" -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify
+        env:
+          MUL5_JOBS: 2
+          MUL5_PROFILE: ${{ inputs.full && '--full' || '--core' }}
+        run: ./research/mul5/verify.sh "$MUL5_PROFILE"

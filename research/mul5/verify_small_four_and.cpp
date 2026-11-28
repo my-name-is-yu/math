@@ -1,8 +1,12 @@
+// Exhaust normalized <=4-AND spaces; --five-early also checks 5 ANDs
+// with one high direction born at gate two. Other 5-AND cases are outside.
+
 #include <algorithm>
 #include <array>
 #include <bit>
 #include <cstdint>
 #include <cstdlib>
+#include <string_view>
 #include <iostream>
 #include <set>
 #include <unordered_set>
@@ -167,6 +171,59 @@ struct Search {
         }
     }
 
+    bool has_five_products(const std::vector<Word>& forms) const {
+        Basis inside;
+        for (const auto t : forms) if (t && is_decomposable[t]) inside.insert(t);
+        if (inside.rank == 4) return true;
+        for (const auto extra : decomposables) {
+            if (std::binary_search(forms.begin(), forms.end(), extra)) continue;
+            Basis next = inside;
+            for (const auto t : forms) {
+                if (is_decomposable[t ^ extra]) next.insert(t ^ extra);
+            }
+            if (next.rank == 5) return true;
+        }
+        return false;
+    }
+
+    void test_five_early() {
+        const Word d = monomial(0, 1);
+        const Word cubic = Word{1} << 7;
+        std::unordered_set<Word> terminal_targets;
+        for (const Word high : {cubic, cubic ^ expand(monomial(2, 3))}) {
+            std::set<std::vector<Word>> visited_low;
+            const auto after_three = returns({d}, high);
+            std::size_t terminals = 0;
+            for (const auto q : after_three) {
+                for (const auto r : returns({d, Word(q)}, high)) {
+                    auto middle = span({d, Word(q), Word(r)});
+                    std::sort(middle.begin(), middle.end());
+                    if (!visited_low.insert(middle).second) continue;
+                    for (const auto added : returns({d, Word(q), Word(r)}, high)) {
+                        ++terminals;
+                        auto forms = span({d, Word(q), Word(r), Word(added)});
+                        std::sort(forms.begin(), forms.end());
+                        // In sorted numerical order, indices 1, 2, 4 and 8
+                        // select the successive least independent vectors.
+                        // Each quadratic vector is 15 bits in six inputs.
+                        const Word key = forms[1] | (forms[2] << 15) |
+                                         (forms[4] << 30) | (forms[8] << 45);
+                        if (!terminal_targets.insert(key).second) continue;
+                        if (!has_five_products(forms)) {
+                            std::cerr << "Gap candidate, 5 AND: " << n << ' ' << high
+                                      << ' ' << d << ' ' << q << ' ' << r << ' ' << added << '\n';
+                            std::exit(2);
+                        }
+                    }
+                }
+            }
+            std::cout << "high at gate 2, seed=" << high << ": " << after_three.size()
+                      << " first returns, " << visited_low.size() << " distinct next spaces, "
+                      << terminals << " terminal occurrences, " << terminal_targets.size()
+                      << " cumulative distinct targets" << std::endl;
+        }
+    }
+
     void negative_control() const {
         if (n != 6) return;
         std::vector<Word> field_basis(3, 0);
@@ -227,9 +284,13 @@ struct Search {
 };
 
 int main(int argc, char** argv) {
-    const int n = argc == 2 ? std::atoi(argv[1]) : 6;
+    const int n = argc >= 2 ? std::atoi(argv[1]) : 6;
     if (n < 4 || n > 6) return 1;
     Search search(n);
+    if (argc == 3 && std::string_view(argv[2]) == "--five-early") {
+        search.test_five_early();
+        return 0;
+    }
     search.negative_control();
     search.test_gate_two();
     search.test_gate_three();
