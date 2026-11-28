@@ -71,10 +71,27 @@ lake env lean research/w-tensor/Specialization.lean
 'WTensor.specialized_u_extra_det' depends on axioms: [propext, Quot.sound]
 ```
 
+### General binary-form proof steps
+
+Run `lake env lean research/w-tensor/lean/BinaryQuadrature.lean` after `lake build` (3.56 s warm). The kernel checks the following individual statements. For the common-parameter statement the input includes cleared Bézout certificates for generic separability. The algebraic curve construction supplying good fibers and the resulting general rank equality have separate P entries. [Statements and proofs](lean/BinaryQuadrature.lean) · [Use in the argument](QUADRATURE.md)
+
+```text
+'WTensor.proper_fraction_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.distinct_hinge_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.common_simple_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.kernel_of_full_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.fiberCoefficient_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.fiberCoefficient_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.fiberCoefficient_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTensor.ordinaryDecomposition_groupMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
 ## C · Independent exact computations
 
 | Checked claim | Command | Time |
 |---|---|---:|
+| The affine quadrature checker derives Jacobian weights and certifies the separate cubic cube (20 tuples) and two identical-octic tables (32 tuples each) by all 64 or 81 block-weight classes. | `python3 -B research/w-tensor/check_quadrature.py` | 0.58 s |
+| Two disjoint 32-term tables for the product of identical octics each cover 65,536 entries over 20 projected parameter values. The first gives exact Gram block ranks $(16,4,4,4,4)$. The two specified catalecticants have the recorded ideal kernels. [Input](certificates/repeated_octic.py) | `python3 -B research/w-tensor/check_repeated_fibers.py` | 0.92 s |
 | The separate-mode 8-, 16-, and 20-term rational tables reproduce every one of the 64, 256 and 512 coordinates | `python3 -B research/w-tensor/check_upper_certificates.py` | 0.12 s |
 | The binary-field candidate coverage consists of all 97,155 three-dimensional and 200,787 four-dimensional subspaces, reduced to 158 eligible left spaces. The minima over their free assignments all equal 9. | Build and run the RREF checker below | 1.54 s build + 0.40 s check |
 | The concrete quintics $W_5+e_1^{\otimes5}$ and $D_{5,2}+e_0^{\otimes5}$ times $W_3$ each have an 11-term construction and exact sample Gram block ranks $(6,2,3)$. | `python3 -B research/w-tensor/check_binary_quintic.py` | 1.53 s |
@@ -101,6 +118,8 @@ The [rational table](certificates/rational_upper.json) and [binary-field minima]
 
 | Claim and scope | Reason this remains P |
 |---|---|
+| The [common-parameter quadrature lemma](QUADRATURE.md) with coprime binary inputs, including repeated covers and shared critical values, produces the stated number of distinct tuples with one set of weights for all coefficients. | The degree of the map on the normalization and the multivariate specialization argument are written. Core algebraic identities are L and the listed tables are C. |
+| For binary forms in the range of Question 7.4 of Ballico et al., the product has a unique minimum cactus scheme. Minimum reduced supports of arbitrary decomposable binary forms on the Segre–Veronese are unique precisely under the stated criterion. [Schemes and supports](BINARY_SUPPORTS.md) | The kernel argument for sections on arbitrary finite schemes and the general count of disjoint optimal reduced supports are written. Only the linear-algebra implication is L and the two example kernels are C. |
 | Formula for separate-mode $I_k$ times arbitrary-degree $W_{d_i}$, and the general Dicke formula, with complex partially symmetric equality. [W formula](EXACT_RANK.md) · [Dicke formula](DICKE.md) | The Lean development covers cubic $W_3$ blocks. The varying numbers of hinges, balanced Dicke blocks, and corrected right tests in the general formulas remain written. |
 | The grouping criterion, all ranks for two-copy groupings, and the interval $17\le R(W_3\otimes(W_3\boxtimes W_3))\le20$, over $\mathbb C$. [Grouping](GROUPED.md) | The grouped-coordinate extension and the two-slice reduction remain written. The incidence count and seven-term witness have separate C entries. |
 | Rank intervals for every nine-slot grouping, the two-term elimination criterion, and the grouped-square one-hinge lower bound 6 above border rank 4. [Cube groupings](CUBE_GROUPING.md) | Mode restrictions and the uniform rank argument use the written proofs. Orbit enumeration, the sample Gram blocks, and the upper bounds from published coefficient tables have exact checks. |

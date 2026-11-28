@@ -10,6 +10,8 @@ Here a partially symmetric term uses one vector repeated in each block. An ordin
 
 For two factors (1) reads $r_1r_2-(r_1-c_1)(r_2-c_2)$. In particular, for every binary $F$ over $\mathbb C$, the product with $W_3$ has ordinary and partially symmetric rank $2r(F)+c(F)$.
 
+The [standalone quadrature lemma](QUADRATURE.md) proves the upper step algebraically by monic remainders, including exceptional coefficients and repeated covers. The [scheme-uniqueness corollary](BINARY_SUPPORTS.md) applies the basic contraction and the freedom to vary the node set.
+
 ## Why the octic pencil works only in some cases
 
 The original rank-16 octic example used four powers to perturb $F$ and two powers for the direction of perturbation. In apolar coordinates its two independent tangent coefficients can both be scaled to one. The lower-order coefficients at the two support points remain free. The certificate below allows both to vary independently.
