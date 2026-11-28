@@ -26,6 +26,7 @@ timed() {
 timed python3 -B verify_certificates.py
 timed python3 -B verify_field_multiplication.py
 timed python3 -B verify_matrix_slices.py
+timed python3 -B projections/verify.py
 timed python3 -B audit/audit_effective.py
 timed python3 -B audit/audit_feedback.py
 timed python3 -B check_mul_circuit.py
