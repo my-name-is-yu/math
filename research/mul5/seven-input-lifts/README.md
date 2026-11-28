@@ -1,4 +1,17 @@
-# Seven-input transfer for triples of polar rank six
+# Exact transfer for quadratic triples on seven inputs
+
+**For every three-output quadratic Boolean map on seven inputs, the minimum number of AND gates agrees in unrestricted circuits, circuits with all wire values of degree at most two, and one layer of affine products.** The maximum is seven. Up to invertible input and output changes and free affine output terms, the unique seven-product three-space has coefficient words **920609, 18772, 4748**. All other triples admit at most six affine products. The global equality is a computer-assisted theorem with written circuit-to-case reductions. The independent semantic flattening theorem and the identification of the eight exceptional representatives are kernel checked. [Full proof](local-cover/PROOF.md) · [Claim levels and axioms](CLAIMS.md)
+
+Given any three 21-bit coefficient words in lexicographic pair order, the constructor returns an optimal flat circuit and checks its outputs on all 128 inputs. Input masks use bits 0 through 6. Output masks may also select the gates in order from bit 7. Free affine terms of the requested map can be added to the readouts.
+
+```sh
+python3 -B research/mul5/seven-input-lifts/local-cover/synthesize.py 163885 1058023 196733
+./research/mul5/seven-input-lifts/verify.sh
+```
+
+The first command returns six gates for the known boundary example. The second replays the certificates and Lean declarations with Lean 4.35.0-rc3. The 136 section charts cover 35,651,584 labeled slopes, including 5,582 changes of chart checked on the full cube. Every one of the 11,592 remaining five-gate terminal spaces has an explicit five-product circuit. In the 21-dimensional space of homogeneous quadratic coefficients, exactly 975,297,576,960 three-spaces on labeled inputs lie in the exceptional orbit.
+
+## The constant-rank part of the proof
 
 **For a three-output quadratic Boolean map on seven inputs, suppose that every nonzero output combination has polar rank six. If six unrestricted ANDs suffice, six products of affine inputs suffice.** This is a finite computer-assisted lower-bound transfer theorem. XORs and constants are free and unrestricted gates may reuse all previous AND outputs. A semantic quadratic circuit allows such reuse provided every wire has degree at most two. [Proof](PROOF.md) · [Verification levels](CLAIMS.md)
 
@@ -25,7 +38,7 @@ From the repository root, with Bash, Python 3.10+, a C++20 compiler supporting 1
 ./research/mul5/seven-input-lifts/verify.sh
 ```
 
-The same command with `--finite-only` runs every finite check. The complete check took 110 seconds locally. The finite-only profile took about 32 seconds. The package uses Lean's bundled Std and requires no other repository at runtime. CI installs the pinned Lean compiler and executes the same command.
+The same command with `--finite-only` runs every finite check. The complete check takes about three minutes with the compiler installed. Individual measurements and the axioms of each declaration are in [CLAIMS.md](CLAIMS.md). The package uses Lean's bundled Std and requires no other repository at runtime. CI installs the pinned Lean compiler and executes the same command.
 
 ## A necessary condition for a six-gate separation
 
@@ -33,9 +46,9 @@ The same command with `--finite-only` runs every finite check. The complete chec
 
 The necessary condition can occur. For the seven-input coefficient words **163885, 1058023, 196733** in lexicographic pair order, all 127 linear hyperplanes have supplied circuits of at most five products, and the full map has common optimum six. A general six-gate circuit with higher-degree cancellation agrees with the flat construction on all 128 inputs. The slice tables use four products on 11 hyperplanes and five on 116, with the same bounds for the parallel translates. These are upper bounds for the slices. [Literal certificates](all-slices-light.json) · [Full lower bound and slice verifier](verify_light_slices.py)
 
-## Boundary of the result
+## Boundary of the constant-rank argument
 
-Allowing one rank-four word changes a specific exclusion in the proof. An actual five-gate prefix with two independent high directions then returns two words of ranks six and four whose sum has rank six. Under the constant-rank-six hypothesis every such second return was excluded. A separate essential seven-input map with exactly one rank-four word has both an explicit nonlinear and a flat six-gate realization. Its other six words have rank six. This tests a failure of the proof condition and gives a case of transfer outside it. Triple-output separation on arbitrary seven-input maps remains unresolved here. [Boundary checker](verify_boundary.py) · [Mixed-rank circuit](mixed-rank.json)
+Allowing one rank-four word changes a specific exclusion in the proof. An actual five-gate prefix with two independent high directions then returns two words of ranks six and four whose sum has rank six. Under the constant-rank-six hypothesis every such second return was excluded. A separate essential seven-input map with exactly one rank-four word has both an explicit nonlinear and a flat six-gate realization. Its other six words have rank six. This tests a failure of the proof condition and gives a case of transfer outside it. The full classification also covers these mixed-rank boundaries. [Boundary checker](verify_boundary.py) · [Mixed-rank circuit](mixed-rank.json)
 
 ## Relation to prior work
 

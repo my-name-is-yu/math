@@ -1,4 +1,4 @@
-name: Seven-input constant-rank transfer
+name: Seven-input quadratic triple transfer
 on:
   push:
     paths:
