@@ -1,4 +1,7 @@
-"""Check separated-mode decompositions with rational arithmetic."""
+"""Check separated-mode decompositions with rational arithmetic.
+
+It verifies the three explicit constructions and leaves minimality to the lower-bound proofs.
+"""
 
 from fractions import Fraction
 from itertools import product

@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Runs the repository's checked Lean modules and the exact arithmetic checks.
+# The scope of each numerical check is given in research/w-tensor/CLAIMS.md.
+set -euo pipefail
+unset PYTHONOPTIMIZE
+cd "$(dirname "$0")"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+step() {
+    printf '\nRunning'
+    printf ' %q' "$@"
+    printf '\n'
+    local TIMEFORMAT='Elapsed: %3R s'
+    time "$@"
+}
+
+step lean --version
+step lake build
+for file in research/w-tensor/Contraction.lean research/w-tensor/Specialization.lean research/w-tensor/lean/*.lean; do
+    step lake env lean "$file" | tee -a "$tmp/lean.log"
+done
+# The claim theorems must appear and only Lean's standard axioms may be used.
+for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
+    ordinaryRank_I2WW_ge_16 ordinaryRank_WWW_ge_20 ordinaryRank_WW_eq_8 \
+    ordinaryRank_I2WW_eq_16 ordinaryRank_WWW_eq_20; do
+    grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
+done
+
+if awk '/depends on axioms:/ {
+    line = $0
+    sub(/^.*depends on axioms: \[/, "", line)
+    sub(/\]$/, "", line)
+    n = split(line, axiom, /, */)
+    for (i = 1; i <= n; i++)
+        if (axiom[i] != "propext" && axiom[i] != "Classical.choice" && axiom[i] != "Quot.sound") {
+            print $0
+            failed = 1
+        }
+} END { exit failed }' "$tmp/lean.log"; then
+    :
+else
+    printf 'A claim used an axiom outside the standard Lean axioms.\n' >&2
+    exit 1
+fi
+
+for check in check_upper_certificates verify_decompositions verify_cuts count_directions \
+    check_zero_supports verify_moments audit_equations check_grouped dicke_audit rational_w_upper \
+    field_and_koszul_audit check_mm_w_koszul followup_examples check_binary_quintic \
+    check_cube_grouping check_cube_grouping_upper check_finite_upper; do
+    step python3 -B "research/w-tensor/$check.py"
+done
+
+step c++ -O3 -std=c++20 -Wall -Wextra -Werror research/w-tensor/check_f2_pair_certificate.cc \
+    -o "$tmp/check-f2-pair"
+step "$tmp/check-f2-pair" research/w-tensor/certificates/f2_pair_spans.txt

@@ -1,0 +1,56 @@
+name = "w_tensor_verification"
+version = "0.1.0"
+defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "Contraction"
+srcDir = "research/w-tensor"
+
+[[lean_lib]]
+name = "Specialization"
+srcDir = "research/w-tensor"
+
+[[lean_lib]]
+name = "OrdinaryRank"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "PolynomialPole"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "LocalMoments"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "MomentContractions"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "MomentGram"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "ExtraBlocks"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "MomentCertificate"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "ConcreteRanks"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "FieldExtension"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "RationalUpper"
+srcDir = "research/w-tensor/lean"

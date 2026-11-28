@@ -9,6 +9,8 @@ $$
 
 All $2+\sum_i d_i$ modes are separate. For $k=1$, the two one-dimensional identity modes can be omitted. In particular $R(I_2\otimes W_3\otimes W_3)=16$ and $R(W_3^{\otimes3})=20$. Chen–Friedland's Lemma 15 also gives $R(W_3^{\otimes3})\ge17$ from the first equality. Chen–Friedland also record rank 16 for the three-mode Kronecker cube. [Chen–Friedland, Lemma 15 and Open Problem 16(3)](https://arxiv.org/pdf/1708.08578#page=9)
 
+The cubic cases have Lean-checked lower bounds over every field and exact ranks over characteristic zero. The general varying-degree formula below has a written proof. [Claim register](CLAIMS.md)
+
 ## Multilinear moments of an arbitrary decomposition
 
 Suppose there is a decomposition of length $r$. Write the vectors in the identity modes as $u_\nu,v_\nu\in\mathbb C^k$. In each individual binary mode, use a shear sending $e_0\mapsto e_0$, $e_1\mapsto e_1+\gamma e_0$. Choose $\gamma$ in that mode so that every transformed factor has nonzero $e_0$ coefficient. There are finitely many forbidden values. Absorb these coefficients into a scalar $w_\nu$ for each term. Its remaining normalized factors then have the form $e_0+\xi_{\nu,a}e_1$, one coordinate $\xi_{\nu,a}$ for each binary mode $a$. The transformed $W_{d_i}$ is $W_{d_i}+g_i e_0^{\otimes d_i}$, where $g_i$ is the sum of the shears in that block.

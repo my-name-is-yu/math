@@ -1,4 +1,7 @@
-"""Check the separate-mode moment matrices and character coefficients exactly."""
+"""Check the separate-mode moment matrices and character coefficients exactly.
+
+It checks the specified constructions and sampled Gram data. The universal lower bound uses the Lean proof.
+"""
 
 from fractions import Fraction as Q
 from itertools import product

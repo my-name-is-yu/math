@@ -1,4 +1,7 @@
-"""Check the coordinates of both cuts in LOWER_BOUND.md for small k."""
+"""Check the coordinates of both cuts in LOWER_BOUND.md for small k.
+
+The check covers coordinate identities at the listed sizes. Rank inequalities are proved in the accompanying note.
+"""
 
 from itertools import product
 

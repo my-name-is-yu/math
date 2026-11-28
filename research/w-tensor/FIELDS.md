@@ -19,7 +19,32 @@ The [exact checker](rational_w_upper.py) checks all entries for mixed degrees $(
 
 ## Small finite fields
 
-- **Two $W_3$ blocks over $\mathbb F_2$.** The rank is 9, verified without a solver by [f2_w_pair_exhaustive.cc](f2_w_pair_exhaustive.cc). A triple has 27 nonzero pure tensors. Shortest additive distances in its 256-element vector space compute every three-mode rank. In a hypothetical decomposition of length at most eight, the spans of the left and right triple factors have dimensions $p,q\ge3$. The flattening across the triples has rank one, so Sylvester's inequality gives $p+q\le9$. By swapping copies, it suffices to take $p=3$ or 4. Enumerate every such pure-generated left span containing $W$, group by the pure left factors $a$, and write $\sum_a a\otimes y_a$. After choosing a left basis, the other $y_a$ are free and the basis coefficients are forced. The exact sum of the known ranks of the $y_a$ is the length of a shortest expansion with that assignment. The program checks 10 assignments in dimension three and 17,571,433 in dimension four, with minimum 9 in both. The nine-term basis sum gives the upper bound.
+- **Two $W_3$ blocks over $\mathbb F_2$.** The rank is 9, verified without a solver by [f2_w_pair_exhaustive.cc](f2_w_pair_exhaustive.cc). A triple has 27 nonzero pure tensors. Shortest additive distances in its 256-element vector space compute every three-mode rank. In a hypothetical decomposition of length at most eight, the spans of the left and right triple factors have dimensions $p,q\ge3$. The flattening across the triples has rank one, so Sylvester's inequality gives $p+q\le9$. By swapping copies, it suffices to take $p=3$ or 4. Enumerate every such pure-generated left span containing $W$, group by the pure left factors $a$, and write $\sum_a a\otimes y_a$. After choosing a left basis, the other $y_a$ are free and the basis coefficients are forced. The exact sum of the known ranks of the $y_a$ is the length of a shortest expansion with that assignment. A separate [RREF checker](check_f2_pair_certificate.cc) reads the 158 recorded minima, enumerates each reduced row echelon basis by its pivots and free entries, and checks the total number of spaces against the Gaussian binomial count. The program checks 10 assignments in dimension three and 17,571,433 in dimension four, with minimum 9 in both. The nine-term basis sum gives the upper bound.
 - **$I_2\otimes W_3\otimes W_3$ over $\mathbb F_2$.** The rank is 18. A leg of the identity with exactly two directions gives two disjoint groups of at least nine terms by contracting that leg. Otherwise both legs have all three directions of $\mathbb P^1(\mathbb F_2)$. Align the matching of zero double contractions to the diagonal. The six off-diagonal survivor counts total $3r-\sum_i n_{ii}\le3r$, and each is at least nine. Thus $r\ge18$, and multiplying the two standard identity terms by the rank-nine decomposition gives 18.
 - **Three $W_3$ blocks over $\mathbb F_2$.** These arguments give $23\le R\le27$. In one $W$ mode the directions with nonzero $e_1$ coefficient form two classes. Each class can be killed by an invertible-matrix contraction, so each has at most $r-18$ terms by the preceding result. Contracting by $e_1^*$ keeps both classes and leaves $W_3^{\otimes2}$ times a pure factor, so their total is at least nine. This gives $r\ge23$. The exact rank in this interval remains open in the probe.
 - **Dicke $(4,2)$.** The ranks over $\mathbb C,\mathbb Q,\mathbb R,\mathbb F_2$ are $3,4,4,5$, respectively. The first three proofs are in [DICKE.md](DICKE.md). The finite-field value already appears as entry 27 of Bremner–Stavrou's Table 5 (orbit size 648). For $\mathbb F_2$, [field_and_koszul_audit.py](field_and_koszul_audit.py) enumerates disjoint pairs of subset sums of the 81 nonzero pure four-mode tensors and gives a five-term witness. Thus the field-independence proved for the $W_d$ family over $\mathbb Q,\mathbb R$ does not extend to all binary Dicke tensors. [Bremner–Stavrou, Table 5](https://arxiv.org/pdf/1112.0298)
+
+## Fields of size three and four
+
+A separate [table](certificates/finite_upper.json) and [checker](check_finite_upper.py) supply witnesses for the following small-field bounds. The lower bounds 8, 16 and 20 hold over both fields by the Lean theorems in [CLAIMS.md](CLAIMS.md).
+
+| Field | $R(W_3^{\otimes2})$ | $R(I_2\otimes W_3^{\otimes2})$ | $R(W_3^{\otimes3})$ |
+|---|---:|---:|---:|
+| $\mathbb F_3$ | 8 | 16 | 20–21 |
+| $\mathbb F_4$ | 8 | 16 | 20 |
+
+For these certificates put $B=e_1\otimes e_1\otimes e_0$ and $F(t)=W+tB$. For each nonzero $t$ its two terms are
+\[
+t^{-1}(e_0+t e_1)^{\otimes2}\otimes e_0+
+e_0^{\otimes2}\otimes(e_1-t^{-1}e_0).
+\]
+To obtain eight terms for the square, use $F(1)^{\otimes2}-B\otimes F(u)-F(v)\otimes B$ with $u+v=1$ and $uv\ne0$. Use $u=v=2$ in $\mathbb F_3$ and $u=\omega$, $v=\omega+1$ in $\mathbb F_4$, where $\omega^2=\omega+1$. The identity adds its two standard terms.
+
+In characteristic three, expand the identity
+\[
+W^{\otimes3}=F(-1)^{\otimes3}
++B\otimes F(1)\otimes F(1)
++F(1)\otimes B\otimes F(1)
++F(1)\otimes F(1)\otimes B+B^{\otimes3}.
+\]
+This gives $8+4+4+4+1=21$ terms. For $\mathbb F_4$, use the polynomial $H(s)=\bigotimes_{p\in\mathbb F_4^\times}[(s-p)W+sB]$. Its leading coefficient is $F(1)^{\otimes3}$ and its value at zero is $W^{\otimes3}$. Summing the evaluations over $s\ne0$ gives the constant coefficient plus the leading coefficient, since the sums of $s$ and $s^2$ vanish and the sum of $s^3$ equals one. Each of those three evaluations has rank at most four. Along with the leading coefficient this gives 20 terms. The case of a 20-term $\mathbb F_3$ cube remains open in this note.

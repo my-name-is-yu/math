@@ -1,4 +1,7 @@
-"""Exact checks of grouped W squares. This imports no PR verification code."""
+"""Exact checks of grouped W squares. This imports no PR verification code.
+
+The checks cover the recorded six-slot cases and exact Gram controls. The general grouping theorem is written in GROUPED.md.
+"""
 
 from collections import Counter
 from fractions import Fraction as F
@@ -160,6 +163,28 @@ def verify_grouped_failure(terms):
               f" off-diagonal G[{i},{j}]={g[i][j]}")
 
 
+def verify_one_grouped_hinge(terms):
+    # Use the 00 and 10 entries of the grouped hinge. The second copy's
+    # two remaining coordinates pair by the invertible W_2 matrix.
+    tau = F(2)
+    g = [[F(0) for _ in range(6)] for _ in range(6)]
+    for scale, (x, y, z) in terms:
+        z0, z1 = z[0], z[2]
+        if not z0 and not z1:
+            continue
+        h = z0 + tau * z1
+        assert h
+        rho = z1 / h
+        left = x + tuple(x[2+b] - rho*x[b] for b in range(2))
+        right = y + tuple(y[2+b] - rho*y[b] for b in range(2))
+        for i, j in product(range(6), repeat=2):
+            g[i][j] += scale*h*left[i]*right[j]
+    assert all(not g[i][j] for i, j in product(range(6), repeat=2) if (i < 4) != (j < 4))
+    assert rank([row[:4] for row in g[:4]]) == 4
+    assert rank([row[4:] for row in g[4:]]) == 2
+    print("Kronecker square with a single projected hinge: exact Gram block ranks (4,2)")
+
+
 def partitions(items):
     if not items:
         yield ()
@@ -197,4 +222,5 @@ if __name__ == "__main__":
     w_square_sum(((0, 3), (1, 4), (2, 5)), tri)
     verify_y(y)
     verify_grouped_failure(tri)
+    verify_one_grouped_hinge(tri)
     classification()

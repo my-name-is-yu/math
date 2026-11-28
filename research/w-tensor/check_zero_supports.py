@@ -1,4 +1,7 @@
-"""Test zero-contraction constraints on the existing direction tables."""
+"""Test zero-contraction constraints on the existing direction tables.
+
+It checks the stated necessary constraints for the enumerated tables. Unlisted direction counts are outside the check.
+"""
 
 from collections import Counter
 from itertools import combinations

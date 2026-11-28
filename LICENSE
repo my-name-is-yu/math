@@ -1,0 +1,9 @@
+The repository contributors license the software source and verification
+scripts under the MIT License (LICENSES/MIT.txt).
+
+The repository contributors license their mathematical write-ups, other
+documentation, and checked coefficient and enumeration tables under Creative
+Commons Attribution 4.0 International (LICENSES/CC-BY-4.0.txt).
+
+Version-pinned external dependencies remain under their own licenses. This
+repository does not redistribute the referenced papers.

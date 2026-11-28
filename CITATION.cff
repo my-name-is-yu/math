@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the version you verified."
+title: "Verification of ordinary tensor ranks of disjoint W products"
+type: software
+authors:
+  - name: "my-name-is-yu/math contributors"
+repository-code: "https://github.com/my-name-is-yu/math"
+license:
+  - MIT
+  - CC-BY-4.0

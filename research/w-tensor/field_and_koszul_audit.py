@@ -1,4 +1,7 @@
-"""Exact F2 Dicke minimum and MM2 Koszul slice probe."""
+"""Exact F2 Dicke minimum and MM2 Koszul slice probe.
+
+It checks the listed F2 subset sums and the determinant of the specified matrix. The reductions from tensor rank are in the notes.
+"""
 from itertools import combinations, product
 
 from sympy import Matrix, eye, kronecker_product, zeros

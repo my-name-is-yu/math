@@ -1,3 +1,9 @@
+"""Independent exact checks of moment identities and finite Gram examples.
+
+The checks use selected decompositions and a fixed seed. The uniform bound
+for all decompositions is established in the Lean modules.
+"""
+
 from itertools import product
 from random import Random
 from math import prod

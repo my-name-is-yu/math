@@ -1,4 +1,7 @@
-"""Exact checks for the small follow-up examples not covered by the Gram audits."""
+"""Exact checks for the small follow-up examples not covered by the Gram audits.
+
+It verifies the listed rational coefficient examples. General field and rank claims are in the notes.
+"""
 
 from fractions import Fraction as Q
 from itertools import product

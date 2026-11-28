@@ -1,4 +1,7 @@
-"""Independent exact tests of Dicke moment extension and cyclotomic witnesses."""
+"""Independent exact tests of Dicke moment extension and cyclotomic witnesses.
+
+The checks cover the stated parameter choices and exact cyclotomic arithmetic. The general Dicke identity is written in DICKE.md.
+"""
 from itertools import combinations, product
 from math import prod
 

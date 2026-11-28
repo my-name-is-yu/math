@@ -1,9 +1,11 @@
-// Exact certificate search for the ordinary rank of W_3 ⊗ W_3 over F_2.
+// Generates minima for candidate W-square spans over F2.
+// Finite enumeration only. The independent RREF checker verifies the table.
 #include <algorithm>
 #include <array>
 #include <cassert>
 #include <cstdint>
 #include <functional>
+#include <fstream>
 #include <iostream>
 #include <iterator>
 #include <map>
@@ -125,7 +127,14 @@ int optimum(const vector<Mask>& allowed, Mask w, const array<int, 256>& rank,
     return best;
 }
 
-int main() {
+int main(int argc, char **argv) {
+    std::ofstream certificate;
+    if (argc == 2) {
+        certificate.open(argv[1]);
+        assert(certificate);
+    } else {
+        assert(argc == 1);
+    }
     constexpr Mask w = (1 << 1) | (1 << 2) | (1 << 4);
     auto atoms = products();
     auto rank = ranks(atoms);
@@ -141,7 +150,13 @@ int main() {
             std::set_intersection(space.begin(), space.end(), atoms.begin(), atoms.end(),
                                   std::back_inserter(allowed));
             ++histogram[int(allowed.size())];
-            minimum = std::min(minimum, optimum(allowed, w, rank, assignments));
+            const int cost = optimum(allowed, w, rank, assignments);
+            minimum = std::min(minimum, cost);
+            if (certificate.is_open()) {
+                certificate << p << ' ' << cost;
+                for (Mask value : space) certificate << ' ' << value;
+                certificate << '\n';
+            }
         }
         best = std::min(minimum, best);
         std::cout << "dimension " << p << ", spans " << spans.size()

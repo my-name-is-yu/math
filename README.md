@@ -1,5 +1,42 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# Ordinary ranks of separate-mode W tensors
 
-# Math
+The ordinary tensor ranks over the complex numbers are
 
-Created in [T3 Code](https://t3.codes).
+| Tensor | Separate modes | Rank |
+|---|---:|---:|
+| $W_3\otimes W_3$ | 6 | 8 |
+| $I_2\otimes W_3\otimes W_3$ | 8 | 16 |
+| $W_3\otimes W_3\otimes W_3$ | 9 | 20 |
+
+The Lean kernel checks the lower bounds over **every field** and the exact ranks over **every field of characteristic zero**. Separate rational coefficient tables are checked by an independent Python verifier. The rank is the minimum length of a sum of elementary tensors with one vector for each original mode. The [Lean definition](research/w-tensor/lean/OrdinaryRank.lean) proves that this minimum exists for finite-dimensional tensors with at least one mode.
+
+The middle value answers Chen–Friedland's Open Problem 16(3). Their Lemma 15 then gives a nine-mode lower bound of 17. Here the formal proof gives the nine-mode lower bound of 20 directly. [Chen–Friedland, arXiv:1708.08578v2](https://arxiv.org/abs/1708.08578v2)
+
+## Reproduce
+
+Install Elan, Git, Bash, Python 3.12, and a C++20 compiler. Run these commands from a checkout.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+./verify
+```
+
+The first run fetches and builds the locked Lean dependencies. The [toolchain file](lean-toolchain) selects Lean 4.19.0 and the [manifest](lake-manifest.json) pins Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b` and all transitive dependencies. Mathlib uses Apache 2.0. The source build requires no Mathlib binary cache. The [CI workflow](.github/workflows/verify.yml) uses the same verification command.
+
+See the [claims and verification levels](research/w-tensor/CLAIMS.md), [research log](research/w-tensor/RESULTS.md), and [independent review notes](research/w-tensor/FRESH_REVIEW.md). See [LICENSE](LICENSE) for the code and documentation licenses and [CITATION.cff](CITATION.cff) for citation metadata.
+
+## Relation to prior work
+
+Zhu–Nie use test functions on the points in a symmetric-block decomposition and reciprocal specialization of their moment matrices. We place the left and right tests on different original modes. The known coefficient comparison is multilinear in the original mode indices, even for a decomposition with unrelated vectors in the modes of a block. Lean uses homogeneous hinge coordinates, clears all denominators, and evaluates the polynomial blocks at specified points. It proves the resulting matrix factors through one column for each summand. [Zhu–Nie, 16-page revision at b60a62d](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/main.pdf)
+
+The nine-page author-hosted manuscript addresses the partially symmetric lower bound. The copy checked on November 28, 2026 has SHA-256 `80dc9692a85cabe629255ef48c7e73948f6702f0252d72dbf006dde0edd3f3c4`. The pinned 16-page PDF has SHA-256 `668d6d3cfa6790d3b2900ded04097b6400b58323811ee3071b361abad4eda482`. [Zhu–Nie, author-hosted manuscript](https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-paper.pdf)
+
+Chen–Friedland already prove the square rank and give the 20-term cube construction via equation (17). An upper-bound framework for products of W tensors also appears in Canino–Casarotti–Santarsiero, Theorem 1.1 and Corollary 1.2. [Chen–Friedland v2](https://arxiv.org/pdf/1708.08578v2) · [Canino–Casarotti–Santarsiero v1](https://arxiv.org/html/2512.05828v1)
+
+## Scope
+
+Grouped modes change the problem. The three-mode Kronecker square has rank 7, and the three-mode Kronecker cube has rank 16. The [Dicke formula](research/w-tensor/DICKE.md), [nine-slot grouping table](research/w-tensor/CUBE_GROUPING.md), and [binary quartic and quintic classification](research/w-tensor/BINARY_QUINTICS.md) are accompanied by written proofs and separately checked examples. The core finite-field lower bounds can be strict, since a matching upper-bound decomposition may require field elements unavailable in the original field.
+
+This research used AI to develop the mathematics, write the verification code, and review the arguments. It has not undergone human peer review. The claim register specifies the evidence attached to each result.

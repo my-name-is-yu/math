@@ -1,4 +1,7 @@
-"""Exact matrix check for the secondary bound R(MM2 ⊗ W) >= 18."""
+"""Exact matrix check for the secondary bound R(MM2 ⊗ W) >= 18.
+
+It checks determinants of the specified exact matrices. The ranks of arbitrary decompositions are bounded in METHOD.md.
+"""
 from itertools import product
 
 from sympy import Matrix, eye, kronecker_product, zeros

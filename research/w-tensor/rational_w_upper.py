@@ -1,4 +1,7 @@
-"""Explicit ordinary-rank upper bounds over Q and sufficiently large prime fields."""
+"""Explicit ordinary-rank upper bounds over Q and sufficiently large prime fields.
+
+For the listed degrees and fields, it checks every coefficient of the interpolated construction. The general parameter range is proved in FIELDS.md.
+"""
 from fractions import Fraction
 from itertools import product
 from math import prod

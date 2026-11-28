@@ -1,4 +1,7 @@
-"""Enumerate necessary direction-multiplicity conditions at r=15."""
+"""Enumerate necessary direction-multiplicity conditions at r=15.
+
+It enumerates the specified integer multiplicities. Realizability of the tables over a field is outside the check.
+"""
 
 from collections import Counter
 from itertools import permutations
