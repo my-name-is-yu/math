@@ -82,9 +82,9 @@ def verify(archive, m, expected_gates):
     rows, base_gates = read_base(archive, m)
     if run_base(rows, [1 << i for i in range(m)], [1 << i for i in range(m)], m) != expected(m):
         raise ValueError("published base coefficient mismatch")
-    t, r, e = [Circuit.read(f"circuits/nist8-{name}.xor") for name in "TRE"]
+    t, r, e = [Circuit.read(f"circuits/jet8-{name}.xor") for name in "TRE"]
     for circuit, kind in zip((t, r, e), ("left", "R", "E")):
-        circuit.verify(*matrix_for("nist8.txt", kind))
+        circuit.verify(*matrix_for("fixtures/p8-jets-r26.txt", kind))
     width = 8*m
     columns = [run_xors(t, [1 << (block*m+j) for block in range(8)]) for j in range(m)]
     inputs = list(zip(*columns))
@@ -113,8 +113,8 @@ def main():
     args = parser.parse_args()
     if sha256(args.archive.read_bytes()).hexdigest() != ARCHIVE_SHA:
         raise ValueError("base archive SHA-256 mismatch")
-    verify(args.archive, 12, 6989)
-    verify(args.archive, 16, 11229)
+    verify(args.archive, 12, 6942)
+    verify(args.archive, 16, 11166)
 
 
 if __name__ == "__main__":

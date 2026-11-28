@@ -22,8 +22,9 @@ Run the complete verification suite from the repository root:
 | **L** | Every eight-term scheme with at most $r+2$ products induces a seven-term scheme with at most $r$ products. In particular the checked exclusion of seven-term budget 20 implies exclusion of eight-term budget 22. | `RankExchange.eight_to_seven` and `eight_excludes_22`. The transfer is L, its seven-term premise is C, and the resulting interval 23–26 is C. |
 | **L** | A linear projection of a product span covers the projected outputs and any marked term within its number of active slots, counted with multiplicity. A linear functional vanishing on all chosen terms vanishes on their span. | `RankExchange.MarkedRestriction.{active_length,marked_local_cover,separator}`. The numerical applications have level C. |
 | **L** | For every $m>0$, $M(6m)\le17M(m)+82m-26$, $M(7m)\le22M(m)+103m-30$, and $M(8m)\le26M(m)+137m-37$. | The saved two-input XOR gate schedules and their arbitrary-length transfer. $M$ counts two-input XOR and AND with free wiring and signal reuse. [Model and comparison](LINEAR.md) |
+| **L** | For every $m>0$, the refined circuits give $M(6m)\le17M(m)+80m-25$, $M(7m)\le22M(m)+101m-29$, and $M(8m)\le26M(m)+133m-36$. The fixed NIST eight-term matrices yield $26M(m)+133m-34$. | `PolyCircuit.P6.reduced_bound`, `P7.reduced_bound`, `P8.reduced_bound`, and `PolyCircuit.Jet8.bound` build on actual gate schedules; corresponding transfer theorems construct a circuit from any correct child. [Circuits and depths](LINEAR.md) |
 | **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
-| **C** | Explicit full-product circuits give $M(96)\le6,989$ and $M(128)\le11,229$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
+| **C** | Explicit full-product circuits give $M(96)\le6,942$ and $M(128)\le11,166$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
 | **L** | In each of the two remaining six-term profile orientations, a term with nonzero left $x$-coefficient and right constant coefficient cannot supply the missing $x$-coefficient. | `Rank6Last.lean` independently computes the tight output spaces and checks both finite cases. The complete rank proof is C. |
 | **C** | In every seven-term 21-product decomposition, at least five output vectors have nonzero coordinates at multiple places in each of nine specified CRT frames. | All 11,358,880 one-sided multisets per representative frame, every relative order and 614 concrete component exclusions. [Definitions and replay](RESIDUALS.md#local-sections-and-coverage) |
 | **C** | For either representative frame, five shared pairs drawn from a common five-element subset of the 40 seed pairs, with any right permutation, cannot complete a 21-product scheme with sixteen pure outputs. | 78,960,960 labelled choices per frame; independent component exclusions for all 6 and 14 survivors. [Five-slot replay](RESIDUALS.md#five-shared-slots-from-the-seed-factors) |
@@ -45,11 +46,19 @@ all-input correctness from the coefficient identities. The file also checks
 the product counts. The three `bound` theorems in `Recurrences.lean` use the
 actual saved `.xor` schedules and the minimum gate count defined in
 `BlockCircuit.lean`. `transfer` gives the explicit construction with any
-correct child circuit. The project uses Lean's bundled standard library.
+correct child circuit. ReducedRecurrences.lean checks the replacement output masks against each original schedule. JetRecurrence.lean checks the second eight-way decomposition and its overlap directly from the XOR circuits. The two additional modules compiled in about 20–30 seconds each. The project uses Lean's bundled standard library.
 
 The relevant `#print axioms` output is:
 
 ```text
+'PolyCircuit.P6.reduced_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P6.reduced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P7.reduced_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P7.reduced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P8.reduced_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.P8.reduced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.Jet8.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyCircuit.Jet8.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RankExchange.ResidualSeven.no_seven' depends on axioms: [propext, Quot.sound]
 'PolyMul.correct_of_coefficients' depends on axioms: [propext, Quot.sound]
 'PolyMul.nist6_product_count' does not depend on any axioms
@@ -106,8 +115,8 @@ prints its own elapsed times.
 | C | Independently verify 396, 637, and 960 scalar identities for the respective NIST schemes. A one-bit change is rejected in each. | `python3 -B verify.py --self-test nist6.txt nist7.txt nist8.txt` | under 1 s |
 | C | In the eight-term symmetric CRT candidate family, the 12 mixed pools with a low-degree place and the unmixed pool cannot use 25 terms. The six-term calibration pool has optimum 18. | The CRT proof loop in `verify_all.sh` regenerates 12 DRATs, checks the unmixed proof, and rechecks the six-term 17/18 pair. [Recipe](CRT_SAT.md#証明の再検査) | included in the 28 s SAT group |
 | C | For the other three mixed eight-term CRT pools, every quotient basis in the specified budget was checked. The independent counts are 6,997,132, 487,028, and 487,028. | `g++ -std=c++20 -O3 verify_rank_span.cpp -o /tmp/check-span && python3 -B rank_span_cases.py crt 8 25 \| /tmp/check-span` | a few seconds |
-| C | The 8-term fixed $R,E$ have XOR complexity at least39 and75, respectively. They are achieved with 52 and89 XORs here. | `linear_exact_sat.py` and drat-trim check transpose budgets27 and38 in `verify_all.sh`. [Transposition argument](LINEAR.md#sat-による固定行列のゲート下界) | included in the 28 s SAT group |
-| C | With three improved recurrences and the same catalogued inputs, 233 of 512 sizes improve versus the matched baseline. Of 107 sizes with comparison data, 41 improve over both the table and that baseline. | `python3 -B gate_bounds.py --output /tmp/gates.csv && cmp /tmp/gates.csv gates_to_512.csv` | under 1 s |
+| C | The 8-term fixed $R,E$ have XOR complexity at least39 and75, respectively. They are achieved with 51 and85 XORs here. | `linear_exact_sat.py` and drat-trim check transpose budgets27 and38 in `verify_all.sh`. [Transposition argument](LINEAR.md#sat-による固定行列のゲート下界) | included in the 28 s SAT group |
+| C | With three improved recurrences and the same catalogued inputs, 305 of 512 sizes improve versus the matched baseline. Of 107 sizes with comparison data, 61 improve over both the table and that baseline. | `python3 -B gate_bounds.py --output /tmp/gates.csv && cmp /tmp/gates.csv gates_to_512.csv` | under 1 s |
 | C | The individual 96/128 circuits have their stated counts and coefficients. | `python3 -B verify_published_blocks.py /path/to/BinPolMult.tar.gz`, with the checker’s archive SHA-256. | under 1 s |
 | C | From the six-term result, one obtains the lower bounds 18 for 6×7 and 19 for 7×7. The restriction transfer improves 594 entries of Wang's 7-term table. | `python3 -B transfer_rank_bounds.py`; use `--wang-p7` with the pinned comparison data to reproduce the count. [Transfer argument and data](RANK.md#transfer-to-seven-term-restrictions) | under 3 s |
 | C | The previously listed 6-, 7-, and 8-term seeds exclude improvements with at most two external quotient directions. | The final span checks in `verify_all.sh`. [Scope and arguments](METHOD.md) | several minutes |

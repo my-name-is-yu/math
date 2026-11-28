@@ -47,3 +47,6 @@ Wang の行列積に対する容量・配置法は、制限で消える第1因�
 
 
 7項の固定残差には Çalık ら §4.2 の22積表、および Fan–Hasan 型の多項式 CRT を使った。二つの三次体だけの乗算に12積必要という点は、Wang v11 の長さ7の二元巡回畳み込みのランク13から既に従う。今回は元の入力を二体へ射影できることと、単元49個を使う別の排除を有限検査した。9種類の出力座標に関する必要条件、三次ジェットを含む非対称な種、そこからの5積の再割り当ては、本リポジトリの係数表と列挙で検査する。[Çalık ら §4](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Fan–Hasan](https://ece.uwaterloo.ca/~ahasan/web_papers/journal_articles/web_Montgom_567.pdf) · [Wang v11](https://arxiv.org/abs/2603.07280v11) · [検証範囲](RESIDUALS.md)
+
+
+NISTの公開プロジェクトページにも8分割の既報値 `26M(m)+147m−40` が記載されている。今回の三次ジェットCRTは `26M(m)+133m−36`。96項・128項は照合した一次資料でそれぞれ6,993・11,280ゲートに対し、独立に合成・検査した回路は6,942・11,166ゲート。Chen–Kauers §5 は次数(7,7)の積数26を報告している。同論文から当該26本の全係数表を取得できなかったため、その特定の構成のXOR数は未比較。今回の比較表は出典を特定できた値と同一の再帰カタログを対象とする。[NISTプロジェクト](https://csrc.nist.gov/projects/circuit-complexity) · [Chen–Kauers v1](https://arxiv.org/abs/2502.06264v1) · [回路比較](LINEAR.md)

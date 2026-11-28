@@ -49,13 +49,15 @@ fi
 printf '\n== Lean kernel ==\n'
 mkdir "$work/olean"
 export LEAN_PATH="$work/olean"
-for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last RankExchange RankTransfer MarkedRestriction ResidualSeven; do
+for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences ReducedRecurrences JetRecurrence Rank6Last RankExchange RankTransfer MarkedRestriction ResidualSeven; do
   "$lean" -DwarningAsError=true -o "$LEAN_PATH/$module.olean" "./$module.lean" | tee "$work/$module.out"
 done
-if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out" "$work/MarkedRestriction.out" "$work/ResidualSeven.out"; then exit 1; fi
+if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/ReducedRecurrences.out" "$work/JetRecurrence.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out" "$work/MarkedRestriction.out" "$work/ResidualSeven.out"; then exit 1; fi
 grep -q 'RankExchange.ResidualSeven.no_seven' "$work/ResidualSeven.out"
 grep -q 'RankExchange.MarkedRestriction.marked_local_cover' "$work/MarkedRestriction.out"
 grep -q 'RankExchange.eight_excludes_22' "$work/RankTransfer.out"
+grep -q 'PolyCircuit.Jet8.bound' "$work/JetRecurrence.out"
+grep -q 'PolyCircuit.P8.reduced_bound' "$work/ReducedRecurrences.out"
 grep -q 'PolyCircuit.P8.bound' "$work/Recurrences.out"
 printf 'Lean elapsed: %s seconds\n' "$((SECONDS-begin))"
 
@@ -65,6 +67,10 @@ start=$SECONDS
 "$py" -B jet_seed7.py > "$work/jets7.txt"
 cmp fixtures/p7-jets-r22.txt "$work/jets7.txt"
 "$py" -B verify.py --self-test "$work/crt7.txt" "$work/jets7.txt"
+"$py" -B jet_seed8.py --inventory
+"$py" -B jet_seed8.py > "$work/jets8.txt"
+cmp fixtures/p8-jets-r26.txt "$work/jets8.txt"
+"$py" -B verify.py --self-test "$work/jets8.txt"
 "$py" -B crt_seed.py 8 > "$work/crt8.txt"
 "$py" -B verify.py --self-test fixtures/p5-r13.txt nist6.txt nist7.txt nist8.txt "$work/crt8.txt"
 "$py" -B verify_rank5.py
@@ -74,9 +80,13 @@ cmp fixtures/p7-jets-r22.txt "$work/jets7.txt"
 for n in 6 7 8; do
   "$py" -B verify_block.py "nist$n.txt" "circuits/nist$n-T.xor" "circuits/nist$n-T.xor" \
     "circuits/nist$n-R.xor" "circuits/nist$n-E.xor" 1 2 3 5 7
+  "$py" -B verify_block.py "nist$n.txt" "circuits/nist$n-T.xor" "circuits/nist$n-T.xor" \
+    "circuits/reduced$n-R.xor" "circuits/reduced$n-E.xor" 1 2 3 5 7
 done
 "$py" -B verify_block.py "$work/crt8.txt" circuits/crt8-T.xor circuits/crt8-T.xor \
   circuits/crt8-R.xor circuits/crt8-E.xor 1 2 3 5 7
+"$py" -B verify_block.py "$work/jets8.txt" circuits/jet8-T.xor circuits/jet8-T.xor \
+  circuits/jet8-R.xor circuits/jet8-E.xor 1 2 3 5 7
 "$py" -B gate_bounds.py --output "$work/gates.csv"
 cmp "$work/gates.csv" gates_to_512.csv
 if [[ -n ${YALE_ARCHIVE:-} ]]; then

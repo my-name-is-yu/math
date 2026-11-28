@@ -3,6 +3,9 @@
 import argparse
 import csv
 from pathlib import Path
+from functools import cache
+
+from linear_circuit import Circuit
 
 DATA = Path(__file__).with_name("published_gates.csv")
 
@@ -10,6 +13,17 @@ DATA = Path(__file__).with_name("published_gates.csv")
 def anchors(path=DATA):
     with path.open(newline="") as source:
         return [(int(n), int(cost), ref) for n, cost, ref in list(csv.reader(source))[1:]]
+
+
+@cache
+def verified_overhead(n):
+    folder = DATA.parent / "circuits"
+    inputs = "jet8" if n == 8 else f"nist{n}"
+    outputs = "jet8" if n == 8 else f"reduced{n}"
+    t = len(Circuit.read(folder / f"{inputs}-T.xor").gates)
+    r = len(Circuit.read(folder / f"{outputs}-R.xor").gates)
+    e = len(Circuit.read(folder / f"{outputs}-E.xor").gates)
+    return 2*t + e, r - e
 
 
 def catalogue(limit, improved):
@@ -24,10 +38,12 @@ def catalogue(limit, improved):
     for m in range(1, limit//2+2):
         for k, r, a, b in (
             (2, 3, 7, -3), (3, 6, 18, -6), (4, 9, 34, -12), (5, 13, 54, -19),
-            (6, 17, 82 if improved else 83, -26),
-            (7, 22, 103 if improved else 106, -30 if improved else -31),
-            (8, 26, 137 if improved else 147, -37 if improved else -40),
+            (6, 17, 83, -26),
+            (7, 22, 106, -31),
+            (8, 26, 147, -40),
         ):
+            if improved and k in (6, 7, 8):
+                a, b = verified_overhead(k)
             add(k*m, f"{k}-way m={m}", [(m, r)], a*m+b)
         add(2*m-1, f"2-way uneven m={m}", [(m, 2), (m-1, 1)], 7*m-8)
         add(2*m-2, f"2-way uneven-2 m={m}", [(m, 2), (m-2, 1)], 7*m-16)

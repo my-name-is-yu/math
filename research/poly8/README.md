@@ -37,14 +37,16 @@ bounds on the total number of two-input XOR and AND gates.
 
 | Split | Bound |
 | ---: | --- |
-| 6 | $M(6m) \le 17M(m)+82m-26$ |
-| 7 | $M(7m) \le 22M(m)+103m-30$ |
-| 8 | $M(8m) \le 26M(m)+137m-37$ |
+| 6 | $M(6m) \le 17M(m)+80m-25$ |
+| 7 | $M(7m) \le 22M(m)+101m-29$ |
+| 8 | $M(8m) \le 26M(m)+133m-36$ |
 
 Lean checks the gate schedules, their coefficient identities, and the arbitrary
 block-length circuit construction. Independent Python checks verify every
 coefficient of the 6-, 7-, and 8-term decompositions. Two concrete composed
-circuits use 6,989 gates at 96 terms and 11,229 gates at 128 terms.
+circuits use 6,942 gates at 96 terms and 11,166 gates at 128 terms.
+Among 107 sizes with published numeric comparisons, the new catalogue beats
+both the cited value and the matched baseline at 61.
 [Claims and verification levels](CLAIMS.md) ·
 [Gate counts through 512 terms](gates_to_512.csv)
 
@@ -68,7 +70,7 @@ uses the same command.
 
 The scalar coefficient matrices for six, seven, and eight terms come from
 Çalık, Dworkin, Dykas, and Peralta (2019), §4. This artifact provides new XOR
-schedules for the same linear maps and uses Find–Peralta's block recombination
+schedules for the same linear maps and an alternative eight-way CRT coefficient table. It uses Find–Peralta's block recombination
 and gate-count convention. Its gate table compares explicit source anchors
 and a matched recurrence catalogue. The rank proof uses Wang’s restriction
 bounds, which the included standard-library checker verifies from the

@@ -12,7 +12,7 @@ from math import comb, prod
 from pathlib import Path
 import subprocess
 
-from crt_seed import polynomial_remainder
+from crt_seed import jet_evaluations, polynomial_remainder
 from symmetries import reverse, shift_polynomial
 from verify_rank7 import linear_span, multiply, require
 from verify_rank7_flats import echelon
@@ -105,16 +105,6 @@ def controls(binary):
         print(f"dimension {n} control: {direct}/{result[0]} pass by both methods")
 
 
-def evaluations(width,orders,quadratic):
-    at0,at1,inf=orders
-    masks=[[(1<<j)&((1<<at0)-1) for j in range(width)],
-           [shift_polynomial(1<<j,width)&((1<<at1)-1) for j in range(width)]]
-    fields=([7] if quadratic else [])+[11,13]
-    masks.extend([[polynomial_remainder(1<<j,m) for j in range(width)] for m in fields])
-    masks.append([1<<(width-1-j) if width-1-j<inf else 0 for j in range(width)])
-    return masks,[1<<at0,1<<at1,*fields,1<<inf]
-
-
 def check_twelve(binary,places,inputs,mods,ranks):
     cases=set()
     jobs=[]
@@ -164,8 +154,8 @@ if __name__=="__main__":
     for orders,quad,orbit_size,expected in [((2,2,3),True,3,(591207738,408,0)),
                                            ((3,3,1),True,3,(702312047,798,12)),
                                            ((3,3,3),False,1,(211481197,511,0))]:
-        inputs,mods=evaluations(8,orders,quad)
-        outputs,_=evaluations(15,orders,quad)
+        inputs,mods=jet_evaluations(8,orders,quad)
+        outputs,_=jet_evaluations(15,orders,quad)
         coords=[sum(((v>>j)&1)<<k for k,v in enumerate(row))
                 for row,m in zip(outputs,mods) for j in range(m.bit_length()-1)]
         require(len(coords)==len(echelon(coords))==15,"output CRT is not invertible")

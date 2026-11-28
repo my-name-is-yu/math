@@ -3,6 +3,7 @@
 import argparse
 
 from verify_extensions import rank_one
+from symmetries import shift_polynomial
 
 
 def polynomial_remainder(value, modulus):
@@ -28,6 +29,16 @@ def crt_images(n):
     images = [[polynomial_remainder(1 << i, modulus) for i in range(n)]
               for modulus in moduli[n]]
     return images + [[1 << (n-1-i) if n-1-i < infinity else 0 for i in range(n)]]
+
+
+def jet_evaluations(width,orders,quadratic):
+    at0,at1,inf=orders
+    masks=[[(1<<j)&((1<<at0)-1) for j in range(width)],
+           [shift_polynomial(1<<j,width)&((1<<at1)-1) for j in range(width)]]
+    fields=([7] if quadratic else [])+[11,13]
+    masks.extend([[polynomial_remainder(1<<j,m) for j in range(width)] for m in fields])
+    masks.append([1<<(width-1-j) if width-1-j<inf else 0 for j in range(width)])
+    return masks,[1<<at0,1<<at1,*fields,1<<inf]
 
 
 def crt_masks(n):
