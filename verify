@@ -24,7 +24,7 @@ done
 # The claim theorems must appear and only Lean's standard axioms may be used.
 for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     ordinaryRank_I2WW_ge_16 ordinaryRank_WWW_ge_20 ordinaryRank_WW_eq_8 \
-    ordinaryRank_I2WW_eq_16 ordinaryRank_WWW_eq_20; do
+    ordinaryRank_I2WW_eq_16 ordinaryRank_WWW_eq_20 ordinaryRank_octic_opposite_W_ge_16; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 
@@ -48,7 +48,7 @@ fi
 for check in check_upper_certificates verify_decompositions verify_cuts count_directions \
     check_zero_supports verify_moments audit_equations check_grouped dicke_audit rational_w_upper \
     field_and_koszul_audit check_mm_w_koszul followup_examples check_binary_quintic check_binary_forms \
-    check_cube_grouping check_cube_grouping_upper check_finite_upper; do
+    check_cube_grouping check_cube_grouping_upper check_finite_upper check_binary_residue; do
     step python3 -B "research/w-tensor/$check.py"
 done
 

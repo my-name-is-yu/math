@@ -15,6 +15,7 @@ The definitions `WTensor.OrdinaryTensor`, `WTensor.HasOrdinaryDecomposition`, an
 
 | Claim | Modes | Field | Lean theorem in namespace `WTensor` |
 |---|---:|---|---|
+| $R(F_{a,-a}\otimes W_3)\ge16$ for every $a$, where octic entries by weight are $(a,1,0,0,0,0,0,1,-a)$ | 11 | Any field | `ordinaryRank_octic_opposite_W_ge_16` |
 | $R(W_3)\ge 3$ | 3 | Any field | `ordinaryRank_W_ge_3` |
 | $R(I_2\otimes W_3)\ge 6$ | 5 | Any field | `ordinaryRank_I2W_ge_6` |
 | $R(W_3^{\otimes2})\ge 8$ | 6 | Any field | `ordinaryRank_WW_ge_8` |
@@ -27,12 +28,14 @@ The definitions `WTensor.OrdinaryTensor`, `WTensor.HasOrdinaryDecomposition`, an
 ```sh
 lake build
 lake env lean research/w-tensor/lean/FieldExtension.lean
+lake env lean research/w-tensor/lean/OcticRestriction.lean
 lake env lean research/w-tensor/lean/RationalUpper.lean
 ```
 
 The kernel reports the following axioms.
 
 ```text
+'WTensor.ordinaryRank_octic_opposite_W_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WTensor.ordinaryRank_W_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WTensor.ordinaryRank_I2W_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WTensor.ordinaryRank_WW_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,6 +47,8 @@ The kernel reports the following axioms.
 ```
 
 The lower proof applies coefficient comparison to arbitrary factors, identifies all Gram blocks, clears the polynomial denominators, and proves that the three block families force the claimed rank budget. Over a finite field the same decomposition maps into an infinite field with the same length. The equalities use the cubic perturbation identities for $W$ and the 20-term Chen–Friedland identity, then cast their rational coefficients into the field. [Lower-bound proof code](lean/MomentCertificate.lean) · [Field extension](lean/FieldExtension.lean) · [Exact upper-bound proof code](lean/RationalUpper.lean)
+
+The separate [octic restriction](lean/OcticRestriction.lean) maps each arbitrary eleven-mode decomposition on $b=-a$ to an eight-mode decomposition of the same length. Together with the C upper table this gives ordinary and partially symmetric rank 16 for the entire complex one-parameter family.
 
 ### Auxiliary Lean checks
 
@@ -73,6 +78,7 @@ lake env lean research/w-tensor/Specialization.lean
 | The binary-field candidate coverage consists of all 97,155 three-dimensional and 200,787 four-dimensional subspaces, reduced to 158 eligible left spaces. The minima over their free assignments all equal 9. | Build and run the RREF checker below | 1.54 s build + 0.40 s check |
 | The concrete quintics $W_5+e_1^{\otimes5}$ and $D_{5,2}+e_0^{\otimes5}$ times $W_3$ each have an 11-term construction and exact sample Gram block ranks $(6,2,3)$. | `python3 -B research/w-tensor/check_binary_quintic.py` | 1.53 s |
 | The degree-seven and degree-eight two-double-root products with $W_3$ admit exact 14- and 16-term tables. Their sample Gram block ranks are $(8,2,4)$ and $(8,2,2,4)$. | `python3 -B research/w-tensor/check_binary_forms.py` | 11.33 s |
+| For every complex $a,b$, the normalized two-double-root octic $(a,1,0,0,0,0,0,1,b)$ times $W_3$ has the 16-term table (3). All 36 weight classes (2,048 entries) and the nonvanishing discriminant coefficient covering all parameter values are polynomial identities. Two triple-root tables have 17 and 40 terms (2,048 and 16,384 entries). A pair of octics of different multiplicity types has a 34-term table (65,536 entries). Three sample Gram matrices have ranks 16, 17 and 34. [Tables and proof](BINARY_EQUALITY.md) | `python3 -B research/w-tensor/check_binary_residue.py` | 20.17 s |
 | All 203 labelled partitions of two $W_3$ copies have the stated incidence counts. The grouped-square control is a seven-term decomposition checked on all 64 coordinates. | `python3 -B research/w-tensor/check_grouped.py` | 0.04 s |
 | All 21,147 nine-slot partitions lie in 162 orbits and compress to 70 types. The incidence checks identify 48 types admitting the direct moment coloring. | `python3 -B research/w-tensor/check_cube_grouping.py` | 0.08 s |
 | Rank-one upper decompositions for all 70 compressed nine-slot types recover all 15,773 entries. | `python3 -B research/w-tensor/check_cube_grouping_upper.py` | 1.70 s |
@@ -100,8 +106,9 @@ The [rational table](certificates/rational_upper.json) and [binary-field minima]
 | Rational interpolation for arbitrary-degree $W_d$ products, including the stated sufficient finite-field size. Binary-field ranks 9 and 18 for the square and identity-stabilized square, and the cube interval 23–27. [Coefficient fields](FIELDS.md) | The general interpolation, Sylvester dimension reduction, and rank transfer to the identity-stabilized tensor remain written. The binary-field enumeration has a separate C entry. |
 | Classification of the complex ranks of a binary quartic or quintic times $W_3$, with equality of ordinary and partially symmetric rank. [Binary quintics](BINARY_QUINTICS.md) | The uniform lower bounds for the two repeated-cubic strata and the generic square-free perturbations are written. The two explicit constructions have independent C checks. |
 | The companion-matrix lower bound (1) for arbitrary complex binary forms. It is sharp in ordinary and partially symmetric rank under the pencil condition, which always holds when each nonreduced block has one hinge. [Binary forms](BINARY_FORMS.md) | The variable-degree Hankel and Jordan-chain argument is written. The septic rank 14 and octic rank 16 use separately checked upper tables and sample Gram matrices. |
+| For any list of nonzero binary forms over an algebraically closed characteristic-zero field, the ordinary and partially symmetric product ranks equal $\prod c_i+\sum_i(r_i-c_i)\prod_{j\ne i}c_j$. A repeated factor with $d_i+2-2c_i>c_i$ cannot satisfy the earlier linear pencil condition. [Residue proof and obstruction](BINARY_EQUALITY.md) | The uniform companion-matrix lower bound, residue construction, and field transfer have written proofs. The C row above certifies the listed upper decompositions and sample matrices. |
 | Dimension-comparison and substitution bounds on the ancillary tensor families. [Earlier lower bound](LOWER_BOUND.md) · [Method](METHOD.md) | The exact matrix and contraction identities have individual verifiers. The reductions involving arbitrary decompositions remain written. |
 | The two-direction and small multi-direction restrictions, exclusion of the unique three-by-four support, and the first two comparison rungs. [Directions](DIRECTIONS.md) · [Zero supports](ZERO_SUPPORTS.md) · [Matrix functionals](MATRIX_FUNCTIONALS.md) | The geometric reductions and exceptional configurations are written. The main rank exclusions also follow from the L theorem. |
 | Dichotomy of real and complex ranks for $D_{4,2}$, perturbations of $D_{5,2}$, and a family of inequivalent minimal square decompositions. [Dicke](DICKE.md) · [Method](METHOD.md) | The arguments apply to continuous families. The checks cover the listed explicit examples. |
 
-The register excludes negative search results. The unresolved general binary-form product and mixed grouped cube are recorded as open cases in their research notes.
+The register excludes negative search results. The mixed grouped cube remains open in its research note. The binary-form product equality has a written proof and formalization remains open.
