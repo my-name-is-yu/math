@@ -30,6 +30,9 @@ timed python3 -B verify_field_terminal.py
 timed python3 -B audit/verify_terminal_sets.py
 timed "${CXX:-c++}" -O3 -std=c++20 verify_terminal_pencils.cpp -o "$scratch/terminal-pencils"
 timed "$scratch/terminal-pencils"
+timed "${CXX:-c++}" -O3 -std=c++20 verify_field16_sections.cpp -o "$scratch/field-sections"
+timed "$scratch/field-sections"
+timed python3 -B verify_field16_annihilators.py
 timed python3 -B verify_matrix_slices.py
 timed python3 -B projections/verify.py
 timed python3 -B audit/audit_effective.py

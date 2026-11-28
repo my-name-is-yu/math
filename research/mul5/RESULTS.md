@@ -244,3 +244,7 @@ for n in 4 5 6; do /tmp/mul5-small-four-and "$n"; done
 - 独立な GF(32) 符号証明を物理的な回路まで L に引き上げた。`FieldCode.no_code` は任意の12列から5つのピボットを選ぶ操作と、ソートした残り7列の全拡張を核で検査。深さ0～5の候補数 1,4,13,40,104,0。別の Python 表現での行末尾の候補数は 1,64,1400,10920,21840,0。`FieldCode.Field.pencil_bound` は31非零成分が各5アフィン積以上を要する任意入力数の5出力写像に適用可能。
 - `FieldCode.Field.polynomial_quadratic_lower`、`field_quadratic_lower`、`polynomial_rank_one_budget` は各々 `[propext, Classical.choice, Quot.sound]`。全1,024入力への結び付け、全31方向の極化、最終の不等式 k+b≥15 まで検査。完全な再現手順は `./research/mul5/field-code/verify.sh`。[draft PR #11](https://github.com/my-name-is-yu/math/pull/11) は #10 をベースにする。
 - 11 AND の最終列について、2出力定理から90本、飽和する二つの極化像の逆交代形式からさらに6本を排除。GF(16) の66本と互いに素で合計162/511、残り349本。 `python3 -B audit/verify_terminal_sets.py` と `c++ -O3 -std=c++20 verify_terminal_pencils.cpp` の独立再生に成功。計算は C、一般下界への適用は文献または GF(16) の文章帰着に条件付き。12 ANDの履歴列挙と全域SATは行っていない。
+
+### 2026-11-29 07:44 JST
+
+別セッションの全切片検査を再実行。10入力の8次元線形切片174,251件のうち目標次元7が53、8が4,614、9が169,584。53件の内訳は行列チャート32件と不均衡切片21件。後者の511スカラー全ての極化ランクは高々6。標準切片の11,811個の4出力空間中、全非零成分が極化ランク8となるのは3個。アフィン平行移動で極化は変化しないので、2次元のランク低下と GF(16) 全積を同時に得る検査は66列で尽きる。数値は C、式によるアフィン切片全体への帰着は P。別の2出力法と合わせた162列の条件付き排除、残り349列は変わらない。 [検査器と条件](FIELD16_SECTION_SCOPE.md)

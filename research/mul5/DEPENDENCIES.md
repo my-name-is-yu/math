@@ -54,3 +54,5 @@ Morse の Mul₄ 論文では、有理点の初期化、四次シードを落と
 11月29日07:35 JSTに固定された `N5.PrefixState` までの1,777ビルド項目が完了した。`capacity_obstruction`、`no_twelve_decomposable_span`、`no_all_quadratic_circuit_le_twelve` の出力は3宣言とも `[propext, Classical.choice, Quot.sound]`。これらを使わない独立な二元符号の下界も Lean で完結した。物理的回路から符号を取り出す `FieldCode.output_code` と、任意の12列に対する `FieldCode.no_code` により正規化の網羅性まで検査する。 [符号の全宣言](field-code/CLAIMS.md)
 
 独立した査読セッションが GF(32) のコード下界を再確認し、二本の形式でランクが飽和する場合の逆交代形式の制約を追加した。表を共有しない別実装で、6本の追加列それぞれに対する8次元空間の全ての部分空間を列挙した。96列には Mirwald–Schnorr の二形式定理を文献として使い、別の66列には当リポジトリの GF(16) の文章証明を使う。 [6列の直接検査](verify_terminal_pencils.cpp) · [適用範囲](FIELD_TERMINALS.md)
+
+8次元切片の再査読では174,251個を重複なく生成した。目標次元7の53切片中32個は通常の行列式チャートであり、残る21個の全511スカラー方向の極化ランクは高々6。標準切片の全11,811出力4空間から、全15方向が非退化なものは既約四次式の3剰余のみと確認した。GF(16) のコストに関する仮定を使う前の検査である。 [証明と検査器](FIELD16_SECTION_SCOPE.md)
