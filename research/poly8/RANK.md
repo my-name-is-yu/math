@@ -546,3 +546,41 @@ cd research/poly8
 g++ -std=c++20 -O3 rank_span.cpp -o /tmp/poly7-profile-span
 python3 -B verify_rank7_marked.py /tmp/poly7-profile-span
 ```
+
+### Kernel checks for normalization and transfer
+
+`RankExchange.lean` represents a binary matrix by its packed bits.
+`exchange_many` replaces generators by prescribed independent members of
+their span, preserving the span and the total count. The remaining
+generators belong to the original list. The four concrete normalization
+theorems compute the convolution slices and force the zero, infinity and
+one evaluation products at 6×6, 6×7, 7×7 and 8×8.
+
+`RankTransfer.lean` keeps rows 1–7 and columns 0–6 of each 8×8 matrix.
+This projection preserves XOR, sends every outer product to an outer
+product or zero, and its image of the output slices covers the 7×7
+slices. The normalized zero and infinity products both vanish.
+`eight_to_seven` constructs a 7-term scheme of budget $r$ from any
+8-term scheme of budget $r+2$. Its specialization `eight_excludes_22`
+takes the 7-term exclusion of budget 20 as its premise. The exhaustive
+finite proof of that premise remains a C-level claim.
+
+### Independent replay of the 1,239 quotient exclusions
+
+The Python audit orders occupied cosets modulo the target by decreasing
+rank contribution modulo the zero class. For a candidate quotient flat,
+choose its first occupied generator outside the span already selected.
+Every still missing coset has contribution at most that of this
+generator. If the resulting upper bound on the number of independent
+products falls short of the budget, no completion of this branch is
+needed. Otherwise the verifier builds both halves of the extended flat
+explicitly. At full dimension it checks target containment by binary
+elimination. Padding to the budget is valid because all rank-one matrices
+are available and the elementary matrices span the ambient space. The
+Python audit uses the original cosets throughout. The C++ verifier
+groups cosets after projecting along a chosen direction.
+
+```sh
+cd research/poly8
+python3 -B verify_rank7_flats.py
+```

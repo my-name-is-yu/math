@@ -49,10 +49,11 @@ fi
 printf '\n== Lean kernel ==\n'
 mkdir "$work/olean"
 export LEAN_PATH="$work/olean"
-for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last; do
+for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last RankExchange RankTransfer; do
   "$lean" -DwarningAsError=true -o "$LEAN_PATH/$module.olean" "./$module.lean" | tee "$work/$module.out"
 done
-if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out"; then exit 1; fi
+if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out"; then exit 1; fi
+grep -q 'RankExchange.eight_excludes_22' "$work/RankTransfer.out"
 grep -q 'PolyCircuit.P8.bound' "$work/Recurrences.out"
 printf 'Lean elapsed: %s seconds\n' "$((SECONDS-begin))"
 
@@ -150,6 +151,7 @@ g++ -std=c++20 -O3 -march=native verify_rank7_sets.cpp -o "$work/sets"
 g++ -std=c++20 -O3 rank_span.cpp -o "$work/profile-span"
 "$py" -B verify_rank7_pairs.py "$work/profile-span"
 "$py" -B verify_rank7_marked.py "$work/profile-span"
+"$py" -B verify_rank7_flats.py
 "$py" -B transfer_rank_bounds.py
 printf 'Rank certificates: %s seconds\n' "$((SECONDS-start))"
 

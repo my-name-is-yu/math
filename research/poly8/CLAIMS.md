@@ -18,6 +18,8 @@ Run the complete verification suite from the repository root:
 | **C** | The general bilinear rank of six-term full multiplication over F₂ is **17**. | A replay of 547 restriction-orbit proofs, independent verification of all 3,149 profiles, a missing coefficient in each of the two final orientations, and all 396 identities for the 17-product upper bound. [Exact proof](RANK.md#exact-rank-17) |
 | **C** | The general bilinear rank of seven-term full multiplication over F₂ is **21 or 22**. | The 19-product test takes about 6 s. The 20-product test uses the rectangular certificate, 1,190 strengthened restrictions and 187 orbits of additive quadruples. The independent final set search takes 7 min of CPU time. The upper certificate satisfies all 637 identities. [Proof and commands](RANK.md#excluding-twenty-products-by-pair-sums) |
 | **C** | The general rank of the six-by-seven full product is at least **19**. Any seven-term rank-20 algorithm has distinct left forms and distinct right forms. | The rectangular certificate checks 67 quotient exclusions, the coverage of 2,373 profiles and a tight-space obstruction for each. `verify_rect67.py` took 118 s. [Proof and commands](RANK.md#six-by-seven-and-the-form-of-a-twenty-term-algorithm) |
+| **L** | In each of the 6×6, 6×7, 7×7 and 8×8 product-span problems, the three evaluation matrices can be included simultaneously at the original budget, keeping the other generators from the original list. | `RankExchange.{six,rectangular,seven,eight}_normalize`, instantiated on the actual convolution slices. |
+| **L** | Every eight-term scheme with at most $r+2$ products induces a seven-term scheme with at most $r$ products. In particular the checked exclusion of seven-term budget 20 implies exclusion of eight-term budget 22. | `RankExchange.eight_to_seven` and `eight_excludes_22`. The transfer is L, its seven-term premise is C, and the resulting interval 23–26 is C. |
 | **L** | For every $m>0$, $M(6m)\le17M(m)+82m-26$, $M(7m)\le22M(m)+103m-30$, and $M(8m)\le26M(m)+137m-37$. | The saved two-input XOR gate schedules and their arbitrary-length transfer. $M$ counts two-input XOR and AND with free wiring and signal reuse. [Model and comparison](LINEAR.md) |
 | **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
 | **C** | Explicit full-product circuits give $M(96)\le6,989$ and $M(128)\le11,229$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
@@ -52,6 +54,13 @@ The relevant `#print axioms` output is:
 'Rank6Last.orientation1_checked' depends on axioms: [propext]
 'Rank6Last.no_coefficient' depends on axioms: [propext, Quot.sound]
 'Rank6Last.allowed_of_tight' depends on axioms: [propext, Quot.sound]
+'RankExchange.exchange_many' depends on axioms: [propext, Quot.sound]
+'RankExchange.six_normalize' depends on axioms: [propext, Quot.sound]
+'RankExchange.rectangular_normalize' depends on axioms: [propext, Quot.sound]
+'RankExchange.seven_normalize' depends on axioms: [propext, Quot.sound]
+'RankExchange.eight_normalize' depends on axioms: [propext, Quot.sound]
+'RankExchange.eight_to_seven' depends on axioms: [propext, Quot.sound]
+'RankExchange.eight_excludes_22' depends on axioms: [propext, Quot.sound]
 ```
 
 All finite Lean checks use kernel evaluation. The suite uses pinned Lean and builds
@@ -66,6 +75,7 @@ prints its own elapsed times.
 
 | Level | Claim or finite coverage check | Reproduce | Observed time |
 | --- | --- | --- | ---: |
+| C | All 67 rectangular and 1,172 supplementary quotient exclusions also pass an independent Python enumeration using the weights of the original cosets. | `python3 -B verify_rank7_flats.py`. Direct enumeration checks 27 two-term controls. | 187 s |
 | C | Each of the sixteen listed left profiles at length 21 is infeasible even with arbitrary right forms and outputs. | `python3 -B verify_rank7_marked.py /tmp/poly7-profile-span` after compiling `rank_span.cpp`. The 2,032 tests cover every partner for a marked slot, with 27 two-term controls and three 22-slot controls. [Construction and scope](RANK.md#one-marked-product-with-arbitrary-right-factors) | about 20 s |
 | C | All 1,536 oriented pairs of the sixteen listed seven-term profiles at length 21 fail a three-dimensional span test, allowing every slot pairing. | `python3 -B verify_rank7_pairs.py /tmp/poly7-profile-span` after compiling `rank_span.cpp`. [Scope and controls](RANK.md#fixed-profile-pairs-at-21-products) | 14 s |
 | C | The six-term Wang table covers 2,825 subspaces, with all 547 orbit proofs valid and rank at least 16 for the unrestricted tensor. An increased base-case claim is rejected. | `python3 -B verify_wang_p6.py proofs/wang/cert_full_q02_n06.pb.txt proofs/wang/cert_full_q02_n06.btp --self-test` | 1.2 s |
@@ -87,44 +97,9 @@ checkers. The current general rank intervals at seven and eight terms are 21–2
 
 ## Prose lemmas
 
-The arguments linking minimum decompositions to product spans, forcing the
-three evaluation anchors by basis exchange, and restricting active output
-vectors to $aV$ are stated in [RANK.md](RANK.md). Their finite uses are
-checked in the rank certificate. The abstract arguments have **P** level
-because the Lean development models complete gate circuits and coefficient
-identities and currently lacks the general tensor-rank interface.
-
-The transposition argument for the $R,E$ XOR lower bounds and the
-recurrence-catalogue rules are explained in [LINEAR.md](LINEAR.md). The
-two concrete improvements at 96 and 128 have separate circuit-level
-checks. Exact optimality of the other XOR schedules remains open.
-
-## Dependencies and publication units
-
-- Lean **4.19.0**, commit
-  `6caaee842e9495688c1567e78c0e68dbb96942aa`, and its bundled standard
-  library are Apache-2.0. `lean-toolchain` and the release archive
-  SHA-256 are pinned.
-- The proof suite pins PySAT **1.8.dev24** and six **1.17.0**. PySAT and
-  six are MIT-licensed. Bundled solvers retain their respective
-  upstream notices. The CI interpreter is Python **3.12.14**.
-  [PySAT license](https://github.com/pysathq/pysat/blob/1.8.dev24/LICENSE.txt)
-- The independent DRAT verifier is drat-trim at
-  `2e3b2dc0ecf938addbd779d42877b6ed69d9a985` under its MIT license.
-  The command pins its source hash and builds it.
-  [License](https://github.com/marijnheule/drat-trim/blob/2e3b2dc0ecf938addbd779d42877b6ed69d9a985/LICENSE)
-- Wang's certificate data are pinned to
-  `9db3d215267932ba3e8801a10655a2d538ed13d8`. Their MIT notice is included,
-  and the local Python checker replays the lower bounds without building
-  Wang's C++ implementation. [License](proofs/wang/LICENSE)
-- The independent concrete gate check fetches the external Yale circuit
-  archive by its SHA-256 and reads two data files. The archive is not
-  redistributed. [Author archive](https://www.cs.yale.edu/homes/peralta/CircuitStuff/BinPolMult.tar.gz)
-
-The XOR artifact can stand on its own with the Lean modules, gate schedules,
-checker, gate comparison data, and source citations. The rank-17 result is a
-separate citable unit using the 17-term witness, capacity certificate,
-included Wang data, and independent checkers. Each unit can be tagged for
-archival after the intended metadata and archive contents receive a human
-review. Allow roughly 30–60 minutes for that review and archive setup per
-unit. A DOI and archival release are publication steps.
+The identification of a minimum bilinear decomposition with a rank-one
+matrix span and the abstract tight-output argument are given in
+[RANK.md](RANK.md). These interfaces have **P** level. The profile and
+coefficient calculations that use them have finite checkers. The
+simultaneous basis exchange and the eight-to-seven restriction now have
+separate **L** statements in the packed binary matrix model.
