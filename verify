@@ -48,7 +48,9 @@ for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     BinaryCover.sheet_quotient_coeff BinaryBlock.jet_pair_rank \
     BinaryCover.finite_extension_eliminant BinaryCover.no_points_off_eliminant BinaryCover.parameter_derivation \
     BinaryCover.generic_transverse BinaryCover.cofinite_transverse BinaryCover.split_reduced_algebra \
-    BinaryCover.reduced_of_point_matrices; do
+    BinaryCover.reduced_of_point_matrices BinaryCover.good_base_times BinaryCover.avoid_base_times \
+    BinaryCover.reduced_transverse_cut BinaryCover.cofinite_split_cut BinaryCover.choose_poles \
+    BinaryCover.presentation_image BinaryCover.normalized_cut_points; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 

@@ -1,6 +1,6 @@
 name = "w_tensor_verification"
 version = "0.1.0"
-defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank", "BinaryNorm", "BinaryCover", "BinaryFiber", "BinaryFiberAlgebra", "BinaryPencilChart", "BinarySheets", "BinaryCharacters", "BinaryCyclicRank", "BinaryReduced", "BinaryJetWeights", "BinaryJetRank", "BinarySpecialize", "BinaryGenericJacobian", "BinaryCritical", "BinaryPointCount"]
+defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank", "BinaryNorm", "BinaryCover", "BinaryFiber", "BinaryFiberAlgebra", "BinaryPencilChart", "BinarySheets", "BinaryCharacters", "BinaryCyclicRank", "BinaryReduced", "BinaryJetWeights", "BinaryJetRank", "BinarySpecialize", "BinaryGenericJacobian", "BinaryCritical", "BinaryPointCount", "BinaryAvoid", "BinaryMotion", "BinaryCut", "BinaryPresentation"]
 
 [[require]]
 name = "mathlib"
@@ -149,4 +149,20 @@ srcDir = "research/w-tensor/lean"
 
 [[lean_lib]]
 name = "BinaryPointCount"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryAvoid"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryMotion"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCut"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryPresentation"
 srcDir = "research/w-tensor/lean"
