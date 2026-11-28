@@ -27,6 +27,18 @@ The Lean version is 4.35.0-rc3, compiler commit `470d5ce1400764999581fd26d5d72b0
 'SevenInputLifts.Exceptional.no_six_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The complete standalone run took 110.3 seconds locally, including compilation. The finite-only profile took about 32 seconds.
+The complete standalone run took 110.3 seconds locally, including compilation. The finite-only profile took about 32 seconds. The following are separate warm local measurements. The C++ timings exclude compilation.
+
+| Verifier | Seconds |
+| --- | ---: |
+| `verify_normalization.py` | 0.42 |
+| `one_direction.cpp` | 3.24 |
+| `two_directions.cpp` | 5.30 |
+| `audit_fifth.cpp` | 12.34 |
+| `verify_lifts.py` | 1.18 |
+| `verify_slices.py` | 1.62 |
+| `verify_boundary.py` | 0.08 |
+| `verify_light_slices.py` | 0.12 |
+
 
 The P component covers the induction which simulates the symbolic high wire, the gate budget and the fresh-coordinate argument for circuits of arbitrary syntax. The finite checks certify the domain-specific cases consumed by this argument. A full Lean circuit semantics proof would need to connect those enumerations and the induction to the same typed circuit model. The claims concern three independent outputs and the specified rank and cost range.
