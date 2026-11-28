@@ -319,3 +319,58 @@ python3 -B transfer_rank_bounds.py
 curl -fsSL 'https://media.githubusercontent.com/media/wcgbg/tensor-rank-lower-bound/9db3d215267932ba3e8801a10655a2d538ed13d8/certs/full/cert_full_q02_n07.pb.txt' -o /tmp/wang-p7.pb.txt
 python3 -B transfer_rank_bounds.py --wang-p7 /tmp/wang-p7.pb.txt
 ```
+
+## Seven-term lower bound by restriction profiles
+
+Let $S$ be a subspace of the seven-dimensional left input. Let $H_S$ be the
+span of the thirteen coefficient matrices of multiplication on
+$S\\times \\mathbb F_2[x]_{<7}$, with the listed polynomial basis of $S$
+as row coordinates. A budget $r$ is feasible exactly when $H_S$ lies in
+the span of at most $r$ rank-one matrices. For the sizes used below, any
+such basis can be extended to $r$ independent rank-one matrices in the
+ambient matrix space. Basis exchange then includes any supplied independent
+rank-one matrices in $H_S$. The checker recomputes their membership, rank,
+and independence. This fixes some left forms, possibly with multiplicity,
+while leaving the right forms independent.
+
+For each proper subspace $D$ of $S$, a left form in its annihilator
+kills its term on $D$. If $L(D)$ has already been proved, the total number
+of forms in that annihilator is at most $r-L(D)$. These inequalities apply
+simultaneously to the same multiset. The initial bound is the dimension of
+the product span $D\\cdot\\mathbb F_2[x]_{<7}$. For a plane, the three
+nonzero inputs each give an injective map of rank seven. Each nonzero left
+form is active on two of those inputs, so $2r\\ge21$.
+
+The certificate proceeds by increasing input dimension. At each record
+the verifier subtracts the forced multiplicities and enumerates subsets
+of the remaining slots down to the required cardinality. Each form has
+one slot for every occurrence allowed by its point bound. This covers
+every multiset. After a slot is chosen, a saturated inequality removes
+its remaining slots. Only a fully exhausted search proves the bound.
+Reversal and substitution by $x+1$ carry checked bounds to the actual
+image subspaces. The verifier checks both transformations on every pair
+of monomials and checks their invertibility. Missing records can only
+weaken a bound.
+
+| Left input dimension | Verified representatives | Descending checker nodes |
+| ---: | ---: | ---: |
+| 3 | 2,086 | 1,283 |
+| 4 | 2,086 | 5,778 |
+| 5 | 494 | 177,657 |
+| 6 | 31 | 206 |
+| 7 | 1 | 1 |
+
+All 124 hyperplanes complementary to the three rational evaluation
+cases have restricted rank at least 19. The three evaluation kernels
+have rank at least 18. At budget 19 the point capacities on either
+input are therefore zero at 124 forms and one at three forms. Their
+sum is three. This rules out every 19-term profile, before any pairing
+of left and right forms. The NIST 22-product certificate satisfies all
+637 coefficients. The standalone lower-bound check takes about six seconds
+and uses no external rank table.
+
+```sh
+cd research/poly8
+python3 -B verify_rank7.py proofs/rank7-restrictions.txt --self-test
+python3 -B verify.py --self-test nist7.txt
+```

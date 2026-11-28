@@ -36,3 +36,5 @@ Find–Peralta の刊行版 Table 4 における6項の区間は15〜17。NIST�
 ## 今回決着した6項
 
 刊行済みの比較区間は上の16〜17。Çalık ら §4.1 は左右同一の形式を候補に16積を探し、一般の乗算数が17との予想を記している。Wang v11 の16下界は左右独立にも適用される。今回はその制限表を独立に再検査し、D’Ambrosio と Wang が行列積に使った片側形式の容量制限、および出力空間による新たな絞り込みを6項に適用した。結果は左右独立の**一般双線形ランク17**。照合した一次文献では、一般の6項に対する17の既証明は確認できなかった。17積構成自体は既報。より広いAND回路の乗算計算量は別の問題である。[Çalık ら §4.1](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [Wang v11](https://arxiv.org/abs/2603.07280v11) · [Wang の容量と台の方法](https://arxiv.org/abs/2609.06725v2) · [今回の証明](RANK.md#exact-rank-17)
+
+Wang v11 の7項一般ランク下界は19。Çalık らの22積上界は、保存した係数表で再検査できる。今回の20下界は、Wang の7項証明書の数値に依存せず、出力の係数行列と部分空間ごとの多重度から再生できる。[Wang v11](https://arxiv.org/abs/2603.07280v11) · [Çalık ら §4](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928663) · [7項の証明](RANK.md#seven-term-lower-bound-by-restriction-profiles)

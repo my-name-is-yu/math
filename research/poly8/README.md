@@ -5,6 +5,10 @@ enumerations cover every admissible input profile, and a single coefficient
 excludes the two remaining left/right orientations. The saved 17-product
 scheme supplies the upper bound. [Rank proof](RANK.md#exact-rank-17)
 
+**The seven-term general rank lies between 20 and 22.** A standalone checker
+proves all 19-term profiles impossible, and the saved 22-product construction
+satisfies all 637 coefficient identities. [Seven-term certificate](RANK.md#seven-term-lower-bound-by-restriction-profiles)
+
 For every positive block length $m$, the saved XOR circuits give these upper
 bounds on the total number of two-input XOR and AND gates.
 
