@@ -143,7 +143,8 @@ int main(int argc, char** argv) try {
     unsigned id, left, rows;
     int budget;
     while (std::cin >> id >> left >> rows >> budget) {
-        if (left<1 || left>7 || rows>13 || budget<0 || budget>49)
+        // Thirteen convolution slices plus one designated product.
+        if (left<1 || left>7 || rows>14 || budget<0 || budget>49)
             throw std::runtime_error("invalid problem dimensions");
         Basis target;
         for (unsigned i=0; i<rows; ++i) {

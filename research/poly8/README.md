@@ -16,6 +16,12 @@ the three evaluation products and the eight-to-seven restriction.
 [Seven-term proof](RANK.md#excluding-twenty-products-by-pair-sums) ·
 [Rectangular proof](RANK.md#six-by-seven-and-the-form-of-a-twenty-term-algorithm)
 
+At the remaining budget of 21, two left-domain restrictions alone exclude
+20,979,505,520,122,030,063 normalized multisets. Two explicit profiles pass
+every single-slot test on all left domains through dimension three. Requiring
+one common choice of right partners excludes both, including a profile with
+a repeated form. [Rules, witnesses and DRAT](PROFILE_CUTS.md)
+
 For every positive block length $m$, the saved XOR circuits give these upper
 bounds on the total number of two-input XOR and AND gates.
 

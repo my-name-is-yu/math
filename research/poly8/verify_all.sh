@@ -49,10 +49,11 @@ fi
 printf '\n== Lean kernel ==\n'
 mkdir "$work/olean"
 export LEAN_PATH="$work/olean"
-for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last RankExchange RankTransfer; do
+for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences Rank6Last RankExchange RankTransfer MarkedRestriction; do
   "$lean" -DwarningAsError=true -o "$LEAN_PATH/$module.olean" "./$module.lean" | tee "$work/$module.out"
 done
-if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out"; then exit 1; fi
+if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out" "$work/MarkedRestriction.out"; then exit 1; fi
+grep -q 'RankExchange.MarkedRestriction.marked_local_cover' "$work/MarkedRestriction.out"
 grep -q 'RankExchange.eight_excludes_22' "$work/RankTransfer.out"
 grep -q 'PolyCircuit.P8.bound' "$work/Recurrences.out"
 printf 'Lean elapsed: %s seconds\n' "$((SECONDS-begin))"
@@ -152,10 +153,16 @@ done
 g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o "$work/quotient"
 "$py" -B verify_rect67.py "$work/quotient" "$work/profiles"
 g++ -std=c++20 -O3 -march=native verify_rank7_sets.cpp -o "$work/sets"
-"$py" -B verify_rank7_sums.py "$work/quotient" --set-checker "$work/sets"
+"$py" -B verify_rank7_sums.py "$work/quotient" --set-checker "$work/sets" --check-escape-capacities
 g++ -std=c++20 -O3 rank_span.cpp -o "$work/profile-span"
 "$py" -B verify_rank7_pairs.py "$work/profile-span"
 "$py" -B verify_rank7_marked.py "$work/profile-span"
+"$py" -B profile_cuts.py derive "$work/quotient" > "$work/generated-profile-cuts.txt"
+cmp "$work/generated-profile-cuts.txt" proofs/rank7-profile-cuts.txt
+"$py" -B verify_profile_cuts.py "$work/profile-span"
+"$py" -B verify_local_escapes.py
+"$py" -B right_separator_sat.py --cnf "$work/right-choices.cnf" --proof "$work/right-choices.drat"
+check_drat "$work/right-choices.cnf" "$work/right-choices.drat"
 "$py" -B verify_rank7_flats.py
 "$py" -B transfer_rank_bounds.py
 printf 'Rank certificates: %s seconds\n' "$((SECONDS-start))"

@@ -20,10 +20,15 @@ Run the complete verification suite from the repository root:
 | **C** | The general rank of the six-by-seven full product is at least **19**. Any seven-term rank-20 algorithm has distinct left forms and distinct right forms. | The rectangular certificate checks 67 quotient exclusions, the coverage of 2,373 profiles and a tight-space obstruction for each. `verify_rect67.py` took 118 s. [Proof and commands](RANK.md#six-by-seven-and-the-form-of-a-twenty-term-algorithm) |
 | **L** | In each of the 6×6, 6×7, 7×7 and 8×8 product-span problems, the three evaluation matrices can be included simultaneously at the original budget, keeping the other generators from the original list. | `RankExchange.{six,rectangular,seven,eight}_normalize`, instantiated on the actual convolution slices. |
 | **L** | Every eight-term scheme with at most $r+2$ products induces a seven-term scheme with at most $r$ products. In particular the checked exclusion of seven-term budget 20 implies exclusion of eight-term budget 22. | `RankExchange.eight_to_seven` and `eight_excludes_22`. The transfer is L, its seven-term premise is C, and the resulting interval 23–26 is C. |
+| **L** | A linear projection of a product span covers the projected outputs and any marked term within its number of active slots, counted with multiplicity. A linear functional vanishing on all chosen terms vanishes on their span. | `RankExchange.MarkedRestriction.{active_length,marked_local_cover,separator}`. The numerical applications have level C. |
 | **L** | For every $m>0$, $M(6m)\le17M(m)+82m-26$, $M(7m)\le22M(m)+103m-30$, and $M(8m)\le26M(m)+137m-37$. | The saved two-input XOR gate schedules and their arbitrary-length transfer. $M$ counts two-input XOR and AND with free wiring and signal reuse. [Model and comparison](LINEAR.md) |
 | **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
 | **C** | Explicit full-product circuits give $M(96)\le6,989$ and $M(128)\le11,229$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
 | **L** | In each of the two remaining six-term profile orientations, a term with nonzero left $x$-coefficient and right constant coefficient cannot supply the missing $x$-coefficient. | `Rank6Last.lean` independently computes the tight output spaces and checks both finite cases. The complete rank proof is C. |
+
+The new 21-slot restrictions apply to arbitrary left multisets with the
+stated incidences and to independently chosen right factors.
+[Definitions, counts and witnesses](PROFILE_CUTS.md)
 
 ## Lean kernel checks
 
@@ -61,6 +66,9 @@ The relevant `#print axioms` output is:
 'RankExchange.eight_normalize' depends on axioms: [propext, Quot.sound]
 'RankExchange.eight_to_seven' depends on axioms: [propext, Quot.sound]
 'RankExchange.eight_excludes_22' depends on axioms: [propext, Quot.sound]
+'RankExchange.MarkedRestriction.active_length' depends on axioms: [propext, Quot.sound]
+'RankExchange.MarkedRestriction.marked_local_cover' depends on axioms: [propext, Quot.sound]
+'RankExchange.MarkedRestriction.separator' depends on axioms: [propext]
 ```
 
 All finite Lean checks use kernel evaluation. The suite uses pinned Lean and builds
@@ -75,6 +83,8 @@ prints its own elapsed times.
 
 | Level | Claim or finite coverage check | Reproduce | Observed time |
 | --- | --- | --- | ---: |
+| C | One two-domain rule excludes 20,979,505,520,122,030,063 normalized length-21 left multisets. The 45 saved rows cover the sixteen source profiles with two to four rows each. Both escaping profiles below admit no joint right completion. | `python3 -B verify_profile_cuts.py /tmp/p7-span` after compiling `rank_span.cpp`. The pinned suite also regenerates and checks the 32-functional DRAT for the repeated profile. [Certificates](PROFILE_CUTS.md) | about 1 min for 6,442 local exclusions, under 1 s for DRAT |
+| C | Two normalized, independent 21-slot lists, one with a repeated left form, meet every one-marked-product test on every left domain of dimension at most three. Both left profiles meet the previous proper-space capacities. | `python3 -B verify_local_escapes.py` and the `--check-escape-capacities` option of the integrated seven-term sums verifier. [Coverage and quantifiers](PROFILE_CUTS.md#two-profiles-escape-every-one-slot-check-through-dimension-three) | about 2 s for local covers, capacity check included in rank suite |
 | C | At each width 3–8, adjoining one asymmetric product to the Hankel space gives a rank-one-generated subspace of dimension 5 for 18 ordered pairs and dimension 6 for six ordered pairs. Every other asymmetric pair gives dimension 4. | `python3 -B verify_marked_classes.py`. Anti-diagonal differences and Gaussian elimination independently identify the quotient classes. [Definitions and exceptional pairs](RANK.md#all-single-asymmetric-products-at-widths-three-through-eight) | under 1 s |
 | C | All 67 rectangular and 1,172 supplementary quotient exclusions also pass an independent Python enumeration using the weights of the original cosets. | `python3 -B verify_rank7_flats.py`. Direct enumeration checks 27 two-term controls. | 187 s |
 | C | Each of the sixteen listed left profiles at length 21 is infeasible even with arbitrary right forms and outputs. | `python3 -B verify_rank7_marked.py /tmp/poly7-profile-span` after compiling `rank_span.cpp`. The 2,032 tests cover every partner for a marked slot, with 27 two-term controls and three 22-slot controls. [Construction and scope](RANK.md#one-marked-product-with-arbitrary-right-factors) | about 20 s |

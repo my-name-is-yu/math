@@ -135,9 +135,13 @@ if __name__ == "__main__":
     parser.add_argument("quotient_checker",type=Path)
     parser.add_argument("--set-checker",type=Path)
     parser.add_argument("--emit",type=Path)
+    parser.add_argument("--check-escape-capacities",action="store_true")
     args=parser.parse_args()
     levels=replay(Path("proofs/rank7-restrictions.txt"))
     additional_bounds(str(args.quotient_checker.resolve()),levels)
+    if args.check_escape_capacities:
+        from verify_local_escapes import check_capacities
+        check_capacities(levels)
     triples,quads=circuits(levels)
     require(triples==[(54,91,109)] and len(quads)==1004,"sum catalogue mismatch")
     # A pair sum in the set requires a zero-sum triple. Every collision
