@@ -22,7 +22,7 @@
 
 固定の上流を無改変でビルドすると `CircuitPruning.lean:64–65` の private 宣言参照で停止する。配布する可視性パッチ適用後は `CircuitPruning` をビルドできる。TightCircuit/TightSuffix は別の依存元 `N5/E2/LowSetGeometry.lean` にある `pq0` 等の可視性エラーで停止する。これらのモジュール全体のビルド成功は確認できていない。ローカルの代替は `Mul5Ledger.lean`、`Mul5RestrictionReduction.lean`、`QuadraticPrefixProjection.lean`。上流の積の補題を取り出した際に保持したライセンスは [LICENSE-MORSE](LICENSE-MORSE)。
 
-Morse の Mul₄ 論文では、有理点の初期化、四次シードを落とす制限、三次シードを一次ジェットに戻す議論、第2フィードバックの排除が構造部分に当たる。在庫表の一部は `N4.QuarticAllPairs` の `decide` でカーネル検査される。別添 C++ と Python は回帰検査で、最終 Lean 宣言はその出力を読み込まない。固定コミットの Mul₅ 向け CI が掲げる範囲は二次容量、全二次12の排除、13の上界。履歴を捨てた容量再開は修復記録が撤回し、一般12 AND は未決としている。 [Mul₄ 論文](https://arxiv.org/abs/2608.30238) · [N5 CI 範囲](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/n5/CI_SCOPE.md) · [修復記録](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/n5/PROOF_REPAIR.md)
+Morse の Mul₄ 論文では、有理点の初期化、四次シードを落とす制限、三次シードを一次ジェットに戻す議論、第2フィードバックの排除が構造部分に当たる。在庫表の一部は `N4.QuarticAllPairs` の `decide` でカーネル検査される。別添 C++ と Python は回帰検査で、最終 Lean 宣言はその出力を読み込まない。固定コミットの Mul₅ 向け CI が掲げる範囲は二次容量、全二次12の排除、13の上界。履歴を捨てた容量再開は修復記録が撤回し、一般12 AND は未決としている。 [Mul₄ 論文](https://arxiv.org/abs/2608.30238v1) · [N5 CI 範囲](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/n5/CI_SCOPE.md) · [修復記録](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/n5/PROOF_REPAIR.md)
 
 二次3形式の文献状況と GF(8) の値に付していた二次資料の2件は削除した。前者は原論文の問いを引用し、後者はこのリポジトリで個別に計算を再現する。 [Mirwald–Schnorr](https://doi.org/10.1016/0304-3975(92)90235-8) · [Boyar–Find](https://doi.org/10.1016/j.tcs.2018.02.023)
 

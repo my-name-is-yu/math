@@ -22,7 +22,7 @@ python3 -B research/mul5/verify_restrictions.py
 - 実際の `u*V, (U+u+v)*(u*V)` の2ゲートは二次余剰1・高次方向1。行列 `[[1,t],[t+1,1]]` の制限で両余剰が消えるため、同履歴の完了には13 AND以上を要する。修復記録の `g+h` は有理点0の制限で消えるので、その既知履歴の11 AND完了も排除した。
 - `P*` の固定の2ゲート履歴 `d=u*U, h=a1*d` は、192行列の4平行移動ずつ計768回で両余剰を保つ。他方、同じ高次ワイヤを保持し、二次容量を与えた状態では、上流の探索と独立のランク比較で目標を増やす最初の積がない。したがってこの固定履歴も11 ANDで完了しない。
 - 残る仮定は、他の `P*` 高次代表、9有理点制限で消えなかった非有効クラス、高次相殺で後から生まれる二次余剰、高次方向2の分岐。12 ANDの全排除も残る。次は固定された `P*` の高次代表を、実際の二次容量内の因子対とアフィン部分で分類し、積の像のランク差を外積・消去で制御する方針が異なる。全域SATは使わなかった。
-- Mul₃ の `UnrestrictedBooleanMul.mc_mul_three` は同じ固定版で実ビルドし、公理出力も上と同じ3件を確認した。制限先の Mul₄ の下界は Morse の公開定理と `N4.mc_mul_four` の固定ソースに依拠した。手元の `lake build +UnrestrictedBooleanMul.N4.Main` は依存モジュールのコンパイルまで進み、今回の停止条件に達した時点で打ち切った。 [Mul₄ 論文](https://arxiv.org/abs/2608.30238) · [固定ソース](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N4/Main.lean)
+- Mul₃ の `UnrestrictedBooleanMul.mc_mul_three` は同じ固定版で実ビルドし、公理出力も上と同じ3件を確認した。制限先の Mul₄ の下界は Morse の公開定理と `N4.mc_mul_four` の固定ソースに依拠した。手元の `lake build +UnrestrictedBooleanMul.N4.Main` は依存モジュールのコンパイルまで進み、今回の停止条件に達した時点で打ち切った。 [Mul₄ 論文](https://arxiv.org/abs/2608.30238v1) · [固定ソース](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N4/Main.lean)
 
 ### 再現コマンド
 
@@ -118,3 +118,11 @@ for n in 4 5 6; do /tmp/mul5-small-four-and "$n"; done
 - `./transfer-gap/verify.sh` は Lean 4.35.0-rc3 で `QuadraticTransferGap.six_computes`、`seven_computes`、`high_projections` をカーネル検査する。各公理出力は `[propext]`。Python の独立検査は全64入力と全1,024最終候補空間を約17秒、別の交代ランク検査は約0.2秒。クリーンな GitHub Actions では独立閉包検査が約12秒で完了し、push と pull request の両実行が成功した。
 - Boyar–Find §2 の全ゲート二次以下の定義、§4 の一般の問い、Mirwald–Schnorr の1・2形式の範囲と照合した。題材を限定した draft PR を作成した。 [反例 PR](https://github.com/my-name-is-yu/math/pull/4) · [Boyar–Find](https://doi.org/10.1016/j.tcs.2018.02.023)
 - 反例の数値下界は探索から独立した閉包検査により C。上界と高次ランクは L。独立した幾何の証明も記録した。次に異なる方針で確認するなら、交差ブロックの下界を Lean 化して下界側も L に上げる。Mul₅ の11 AND全排除と、2×2行列積の6 ANDおよび GF(16)・GF(32) の一般値は未決の作業として扱う。
+
+## 2026-11-29 00:56–01:21 JST | 回路モデルの形式検証
+
+- 反例の下界側を Lean に上げた。`GapLowerCertificate.lean` の `no_six_affine_products` は15ビット係数モデルで、4,096個の線形因子対をカーネルの `decide` で検証する。`GapCircuitLower.lean` の `no_six_quadratic_circuit` はこれを実際の ANF 回路モデルへ接続する。`no_five_unrestricted_circuit` は目標の独立性と次元勘定で一般5 AND以下も排除する。
+- `GapCircuitExact.lean` で同じ5本の二次出力を計算する6 ANDと7 ANDの意味論的な回路を構築した。`RankOneGapCertificate.mc_gapTarget` と `RankOneGapCertificate.gapTarget_quadratic_exact` の公理は両方とも `[propext, Classical.choice, Quot.sound]`。係数モデルからの橋は約7秒、厳密値のファイルは約11秒でビルドした。独立版の高次ランク・上下界の全入力検査は別に維持した。 [厳密値の証明](GapCircuitExact.lean)
+- `LocalTransfer.transfer_with_light_high` は、最初の高次ゲートまでに相対重み1/4未満の高次代表があれば、ANDを増やさず二次ワイヤ全体を保存する。`LocalTransfer.flatten_quadratic_circuit` は全二次回路を1段アフィン積に平坦化する。両方とも通常の3公理のみ。反例の高次出生は第4 ANDであり、任意の先行ワイヤを足しても4分の1未満にはならない。 [適用範囲](TRANSFER.md)
+- 2×2行列積は `verify_matrix_slices.py` で全256入力を実行した。全255線形超平面で5アフィン積を排除できた。最初の高次が第2・第3 ANDに限られることを使う一般回路への帰着は文章で記録し、主張一覧では P とした。最初の高次の早期出生の同値変形を形式化すれば、この帰着をさらに検査できる。 [構造候補](STRUCTURED_CANDIDATES.md)
+- 反例専用の draft PR は公開リポジトリでクリーン CI を通過した。DOI用の候補単位は独立検査が動く反例フォルダで、版と著者表記の確定後にアーカイブできる。 [反例 PR](https://github.com/my-name-is-yu/math/pull/4)
