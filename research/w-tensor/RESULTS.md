@@ -136,3 +136,7 @@ lean research/w-tensor/Specialization.lean
 同じ八次形式二つの16モード積では、相異なる32点が20個の共通変数の値に載る。二つのパラメータで互いに素な32項分解を得て、それぞれ65,536成分を厳密に検算した。片方の Gram ブロックは $(16,4,4,4,4)$。三次形式三つの9モード積でも同じ求積検査器で20項を検算した（C）。一次文献の Question 7.4 の二元形式の場合は、最小 cactus スキームが各因子の最小スキームの積に一意に決まる（P）。非被約な場合も含む。一般公式の L 化には、有限自由代数上の単元とノルムの次数計算をつなぐ部分が残る。
 
 再実行はルートで `./verify`。個別には `lake env lean research/w-tensor/lean/BinaryQuadrature.lean`、`python3 -B research/w-tensor/check_quadrature.py`、`python3 -B research/w-tensor/check_repeated_fibers.py`。 [主張一覧](CLAIMS.md) · [自立した補題](QUADRATURE.md) · [一次文献と系](BINARY_SUPPORTS.md)
+
+### 03:56 JST · 重根の試験を任意次数で機械検証
+
+体上の次数 $c$ の最小漸化式から、先頭の Hankel 行列が可逆で、各スライスが $H_\ell=H_0J^\ell$ となるところまで Lean で検査した。重根 $a$ について、商環上の一次導関数 $f\mapsto f'(a)$ を左試験に取ると、$(z-a)^2 f$ を消し、$(z-a)\prod_j(1+t_j(z-a))$ に1を与える。重根が複数ある場合にも同じ定理を使える。上界側では、多変数の単根補間と、各底点の留数和から `HasOrdinaryDecomposition` の証人を作る段階まで L。後者は各係数の有理関数の正則性と局所留数の仮定を明示している。任意個の二元形式の一般等式は引き続き P。 [Lean定理と公理](CLAIMS.md) · [下界の詳細](BINARY_FORMS.md)

@@ -160,6 +160,63 @@ theorem distinct_hinge_minors {R I : Type*} [CommRing R] [DecidableEq I]
   rw [← Finset.mul_prod_erase s h ha, e, ← Finset.mul_prod_erase (s.erase a) h hba]
   ring
 
+
+/-- Tensor-product interpolation on a split simple fiber. Any element of the
+    tensor product algebra is a finite sum of these separated polynomials. -/
+theorem simple_product_fiber {K I A : Type*} [Field K] [Fintype I] [DecidableEq I] [Fintype A]
+    {J : I → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
+    (z : (i : I) → J i → K) (hz : ∀ i, Function.Injective (z i))
+    (P : A → I → K[X]) (w : A → K) :
+    let p := fun i => Lagrange.nodal Finset.univ (z i)
+    (∑ a, w a * ∏ i, fiberCoefficient (Fintype.card (J i)) (p i) (P a i)) =
+      ∑ node : ∀ i, J i, (∑ a, w a * ∏ i, (P a i).eval (z i (node i))) /
+        ∏ i, (p i).derivative.eval (z i (node i)) := by
+  classical
+  dsimp only
+  have h (a : A) (i : I) := fiberCoefficient_nodes Finset.univ (z i) (hz i).injOn (P a i)
+  simp only [Finset.card_univ] at h
+  simp_rw [h, Fintype.prod_sum, Finset.mul_sum, Finset.prod_div_distrib]
+  simp only [div_eq_mul_inv, Finset.sum_mul, mul_assoc]
+  exact Finset.sum_comm
+
+/-- Given proper rational functions for the entries and their local residues,
+    partial fractions produce an ordinary decomposition. Several distinct
+    atoms may be over the same base value. -/
+theorem decomposition_of_fiber_residues {K M B : Type*} [Field K] [Fintype M] [DecidableEq M]
+    {V : M → Type*} [Fintype B] [DecidableEq B] (base : B → K)
+    (hb : Function.Injective base) (hz : ∀ b, 0 ≠ base b) (m₀ : M) {r : ℕ}
+    (π : Fin r → B) (w : Fin r → K) (vec : Fin r → ∀ i, V i → K)
+    (T : OrdinaryTensor K V) (num : ((i : M) → V i) → K[X])
+    (hp : ∀ p, (num p).degree < Fintype.card B)
+    (hzero : ∀ p, T p = (num p).eval 0 / (Lagrange.nodal Finset.univ base).eval 0)
+    (hres : ∀ p b, (num p).eval (base b) /
+      (Lagrange.nodal Finset.univ base).derivative.eval (base b) =
+      ∑ s with π s = b, w s * ∏ i, vec s i (p i)) :
+    HasOrdinaryDecomposition T r := by
+  classical
+  let weight := fun s => -(w s / base (π s))
+  refine ⟨fun s i x => (if i = m₀ then weight s else 1) * vec s i x, fun p => ?_⟩
+  have ht := proper_fraction_at_zero Finset.univ base hb.injOn (fun b _ => hz b) (num p)
+    (by simpa using hp p)
+  rw [hzero, ht, ← Finset.sum_neg_distrib]
+  simp_rw [← div_div, hres, div_eq_mul_inv, Finset.sum_mul, ← Finset.sum_neg_distrib]
+  have grouped :
+      (∑ b, ∑ s with π s = b, -(w s * (∏ i, vec s i (p i)) / base b)) =
+      ∑ s, weight s * ∏ i, vec s i (p i) := by
+    rw [← Finset.sum_fiberwise Finset.univ π (fun s => weight s * ∏ i, vec s i (p i))]
+    apply Finset.sum_congr rfl
+    intro b _
+    apply Finset.sum_congr rfl
+    intro s hs
+    have heq := (Finset.mem_filter.mp hs).2
+    simp [weight, heq, div_eq_mul_inv, mul_comm, mul_assoc, mul_left_comm]
+  simp only [div_eq_mul_inv] at grouped
+  rw [grouped]
+  simp only [Finset.prod_mul_distrib, Finset.prod_ite_eq', Finset.mem_univ, if_true]
+
+#print axioms simple_product_fiber
+#print axioms decomposition_of_fiber_residues
+
 #print axioms proper_fraction_at_zero
 #print axioms distinct_hinge_minors
 #print axioms common_simple_fibers

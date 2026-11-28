@@ -27,7 +27,9 @@ for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     ordinaryRank_I2WW_eq_16 ordinaryRank_WWW_eq_20 \
     ordinaryRank_octic_W_ge_16 ordinaryRank_octic_opposite_W_ge_16 \
     fiberCoefficient_map fiberCoefficient_nodes fiberCoefficient_detects common_simple_fibers \
-    ordinaryDecomposition_groupMap kernel_of_full_contraction proper_fraction_at_zero distinct_hinge_minors; do
+    ordinaryDecomposition_groupMap kernel_of_full_contraction proper_fraction_at_zero distinct_hinge_minors \
+    simple_product_fiber decomposition_of_fiber_residues minimal_recurrence_hankel \
+    hankel_slices_from_recurrence first_jet_remainder repeated_root_hinge_pairing; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 

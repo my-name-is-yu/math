@@ -1,6 +1,6 @@
 name = "w_tensor_verification"
 version = "0.1.0"
-defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature"]
+defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel"]
 
 [[require]]
 name = "mathlib"
@@ -61,4 +61,8 @@ srcDir = "research/w-tensor/lean"
 
 [[lean_lib]]
 name = "BinaryQuadrature"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryHankel"
 srcDir = "research/w-tensor/lean"

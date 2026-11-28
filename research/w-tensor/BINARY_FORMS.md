@@ -32,6 +32,12 @@ uN^2=0,\qquad uNv=1.
 \]
 For a block of size at least two, the second-to-last row and last column in the standard upper Jordan convention suffice. For a reduced factor retain $N=J$ and use just the basic tests below.
 
+The same row has a basis-free description, useful for formal verification. Identify the companion space with $K[z]/(g)$ in its power basis. Take $v=1$ and $u(f)=f'(\lambda)$. Differentiating the monic division identity $f=(f\bmod g)+gQ$ shows that both evaluation and its first derivative descend to this quotient when $g(\lambda)=g'(\lambda)=0$. For $n=z-\lambda$ we get $u(n^2 f)=0$ and
+\[
+ u\!\left(n\prod_b(1+t_b n)\right)=1.
+\]
+These hold for any multiplicity at least two, any number of other repeated roots, and in arbitrary characteristic. Lean verifies these identities together with invertibility of $H_0$ from the finite recurrence and the exact slice identity $H_\ell=H_0J^\ell$. The determinant comparison for all blocks of arbitrary degrees remains written. [Kernel-checked statements](lean/BinaryHankel.lean)
+
 ## Rank of the weighted matrix
 
 Take an arbitrary decomposition of the grouped, projected tensor of all the factors. In a block write $x,y$ for the two arbitrary side vectors and $z_{a,0},z_{a,1}$ for the coordinates of hinge $a$ in an atom. Use a parameter $t_a$ and weight $h_a=z_{a,0}+t_a z_{a,1}$. Put $H=\prod_a h_a$ and $\rho_a=z_{a,1}/h_a$. Work over the rational function field in all parameters. Zero hinge factors contribute zero terms, and each other denominator is a nonzero polynomial.
