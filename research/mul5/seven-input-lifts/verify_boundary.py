@@ -3,7 +3,7 @@
 arbitrary mixed-rank triples are outside the scope of these examples."""
 from itertools import combinations_with_replacement
 import json
-from verify_lifts import HERE, X, MONOMIALS, PAIRS, check_circuit, parity, polar, select, seven_forms, sums
+from verify_lifts import HERE, X, PAIRS, check_circuit, parity, polar, seven_forms, sums
 
 
 def rank(q):
@@ -18,9 +18,14 @@ def main():
     fourth, fifth = (first ^ f) & (c ^ d), (first ^ g) & (a ^ c)
     p, q = first ^ h ^ j ^ fourth, h ^ fifth
     assert p == first ^ (d&e) ^ (c&f) ^ (d&f) and q == first ^ (a&g) ^ (c&g)
-    shadows = [sum(bit << i for i, (v, w) in enumerate(PAIRS)
-                   if (bit := (t >> ((1 << v) | (1 << w)) ^ t >> (1 << v) ^ t >> (1 << w) ^ t) & 1))
-               for t in (p, q)]
+    shadows = []
+    for t in (p, q):
+        shadow = 0
+        for i, (v, w) in enumerate(PAIRS):
+            both = (1 << v) | (1 << w)
+            bit = (t ^ (t >> (1 << v)) ^ (t >> (1 << w)) ^ (t >> both)) & 1
+            shadow |= bit << i
+        shadows.append(shadow)
     assert [rank(v) for v in sums(shadows)[1:]] == [6, 4, 6]
     assert h == (a&b&c) and (j ^ (e&d)) == (a&b&d)
     # A different, essentially seven-input triple with just one rank-four word.
