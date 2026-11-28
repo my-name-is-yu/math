@@ -45,7 +45,7 @@ $$
  r\ge 11+\dim\ker(\bar\rho: W/T\to W'/T').
 $$
 
-したがって11 AND 回路の2次元の余剰は、各制限でともに独立なまま残る必要がある。これは二次余剰がいつ生まれたかにも依存しない。Mul₄ に同じ型の制限をかけると $7-5+\operatorname{MC}(\mathrm{Mul}_3)=8$ が得られ、仮想の8 AND 回路の余剰にも同じ単射条件が課される。 [Morse の Mul₄ 定理](https://arxiv.org/abs/2608.30238) · [固定ソースの `mc_mul_three`](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N3.lean)
+したがって11 AND 回路の2次元の余剰は、各制限でともに独立なまま残る必要がある。これは二次余剰がいつ生まれたかにも依存しない。Mul₄ に同じ型の制限をかけると $7-5+\operatorname{MC}(\mathrm{Mul}_3)=8$ が得られ、仮想の8 AND 回路の余剰にも同じ単射条件が課される。 [Morse の Mul₄ 定理](https://arxiv.org/abs/2608.30238v1) · [固定ソースの `mc_mul_three`](https://github.com/GregoryMorse/unrestricted-boolean-mul/blob/68dede67a4fdc23325bb0a6ecafb084777d4cefe/UnrestrictedBooleanMul/N3.lean)
 
 ### 除外できる二次余剰
 
@@ -73,4 +73,12 @@ $A=P+tQ,\ B=(t+1)P+Q$ では行列式が $p$ で、$(t+1)A\equiv B\pmod p$ と�
 
 ## 先行研究との照合
 
-Boyar–Find の Theorem 3 は選んだ AND 出力の部分和が作る符号から得る下界で、同論文 §4 はその一般 XOR–AND 回路への拡張を問題にしている。本補題では入力制限と制限先の既知下界を用いる。Find–Peralta が整理した Kaminski 型の符号下界は二次回路を対象とする。Morse の N4 証明と N5 の修復記録で使う余剰勘定とは、同じ最終ワイヤ空間を入力制限で比較する点が異なる。線形代入と冗長ゲート削除は既知の手法であり、今回検証したのは制限後の余剰核を含む下界とその Mul₅ への適用である。 [Boyar–Find, DOI](https://doi.org/10.1016/j.tcs.2018.02.023) · [著者版 §4](https://arxiv.org/abs/1407.6169) · [Find–Peralta §5](https://pmc.ncbi.nlm.nih.gov/articles/PMC6774206/) · [Morse](https://arxiv.org/abs/2608.30238)
+Boyar–Find の Theorem 3 は選んだ AND 出力の部分和が作る符号から得る下界で、同論文 §4 はその一般 XOR–AND 回路への拡張を問題にしている。本補題では入力制限と制限先の既知下界を用いる。Find–Peralta が整理した Kaminski 型の符号下界は二次回路を対象とする。Morse の N4 証明と N5 の修復記録で使う余剰勘定とは、同じ最終ワイヤ空間を入力制限で比較する点が異なる。線形代入と冗長ゲート削除は既知の手法であり、今回検証したのは制限後の余剰核を含む下界とその Mul₅ への適用である。 [Boyar–Find, DOI](https://doi.org/10.1016/j.tcs.2018.02.023) · [著者版 §4](https://arxiv.org/abs/1407.6169) · [Find–Peralta §5](https://pmc.ncbi.nlm.nih.gov/articles/PMC6774206/) · [Morse](https://arxiv.org/abs/2608.30238v1)
+
+## 純二次の11 AND以下に対する独立な容量上界
+
+純二次回路では、最終ワイヤの二次射影を $E$、目標二次空間を $T$ とする。$T$ の次元は9なので、11 AND以下なら商 $E/T$ の次元は高々2。純二次回路の平坦化により、$E$ はその内部の分解可能形式で張れる。 [Lean の平坦化](RankOneTransfer.lean)
+
+$R$ を3有理点の評価積の空間とする。分解可能形式の $T$ による零剰余は $R$ 内にある。非零剰余ごとに一つの分解可能代表を選ぶと、他の代表との差は $T$ に属する。各剰余の差をさらに $R$ で割った空間について、有限検査は33本の直線と、同じ2次元平面が現れる10剰余を得る。$E/T$ に属する非零剰余は高々3個。これらの差を合わせた次元は高々4である。2次元の差空間が複数現れても同じ平面なので、この上限に変わりはない。
+
+代表を足して $T$ に戻る方向は、選んだ非零剰余間の線形関係から生じる。2元体の2次元空間では、異なる非零クラスが3つあっても、その関係は1次元である。従って分解可能形式が張る空間の $T$ との交わりは、高々 $3+4+1=8$ 次元。9次元の目標全体は入らない。この論証が有限の差空間集計を純二次回路の下界へ接続する。 [集計の検査](verify_quadratic_budget.py)
