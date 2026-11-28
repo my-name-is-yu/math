@@ -2,7 +2,7 @@
 
 **L** は Lean カーネル、**C** は再現可能な有限検査、**P** は文章の証明。L と C の再現は `./research/mul5/verify.sh --full`。時刻と所要時間は [RESULTS.md](RESULTS.md) にも記録する。依存定理のビルド水準と、未ビルドの上流モジュールは [DEPENDENCIES.md](DEPENDENCIES.md) に記載する。
 
-## L・C の主結果
+## 主結果と検証水準
 
 | ID・水準 | 主張 | 検証 |
 | --- | --- | --- |
@@ -11,16 +11,13 @@
 | G4・C/L | 6入力・4独立出力でも、一般6対全二次7の厳密な差が生じる。この新例の15個の3出力射影は一般・全二次とも5が3件、6が12件。 | 厳密値はC、構成と高次ランク1は `FourOutputGap.both_compute`、`FourOutputGap.same_nonzero_high` でL。上流依存なし。[証明書・検査時間・公理](four-output-gap/CLAIMS.md) |
 | G・L/C | 6入力・5出力の二次写像に一般6、全二次7のギャップがあり、一般回路の高次ランクは1。 | `RankOneGapCertificate.mc_gapTarget`、`RankOneGapCertificate.gapTarget_quadratic_exact` が回路モデルで厳密値を証明する。15ビット係数の下界は `no_six_affine_products`、ANF の下界は `no_six_quadratic_circuit` と `no_five_unrestricted_circuit`。独立な高次ランク・係数表検査は [反例の主張一覧](transfer-gap/CLAIMS.md)。 |
 | G-P・C | 5出力反例の非零な真部分空間372個では一般と全二次の最小AND数が一致する。3出力は最小3・4・5がそれぞれ1・18・136空間。4出力は最小5・6がそれぞれ3・28空間。 | `python3 -B research/mul5/projections/verify.py`（リポジトリ起点、約1分）。一般回路の閉包証明書と全64入力の構成を照合。上流定理への依存なし。[射影の検査範囲と証明](projections/README.md) |
-| L1・L | 一般のワイヤ空間の次元勘定により、二次目標の次元 (m) と高次ランク (
-ho) の和は AND数以下。 | `Circuit.quotientRank_add_outputRank_le`。 |
+| L1・L | 一般のワイヤ空間の次元勘定により、二次目標の次元 $m$ と高次ランク $ρ$ の和は AND 数以下。 | `Circuit.quotientRank_add_outputRank_le`。 |
 | L2・L | アフィン制限で消えた独立ワイヤ方向を、制限先の AND 下界に加えられる。 | `Circuit.gate_bound_of_affine_restriction`。可視性パッチを当てた固定 Morse の冗長ゲート削除を使用。 |
 | L3・L | 二次目標に非アフィンなアフィン積が含まれず、余裕が高々1なら、同コスト以下の全二次回路が存在する。 | `Circuit.quadratic_of_one_spare_no_affine_product`、`quadratic_transfer_one_spare`。 |
 | L4・L | 3/8未満の支持率を持つ二次ブール関数は、二つのアフィン関数の積。四つのファイバー指示関数を使う高次ランク1の局所的な組み替えにも、定理として検査済みの条件がある。 | `N4.QuadraticCode.factor_of_weight_lt_three_eighths`、`LocalTransfer.factor_of_weight_lt_three_eighths`、`RankOneFiber.recover_with_light_high`、`RankOneFiber.recover_high_use_from_balanced_partition`。後二者は関数空間の定理で、最初の二定理が重み条件を供給する。 |
 | L4a・L | 高次方向が一本に限られ、最初の高次ゲートを得た時点で重み1/4未満の高次代表があれば、AND数を増やさず全二次回路に移せる。 | `LocalTransfer.transfer_with_light_high`。各接頭部の二次空間を維持する。`LocalTransfer.flatten_quadratic_circuit` は、全二次回路を1段のアフィン積に平坦化する。 |
 | L5・L | Mul₄ の一般下界は9。Mul₅ の一般回路は少なくとも11 ANDを要し、最小回路は11・12・13のどれか。 | `--full`。固定 Morse の `N4.mc_mul_four`、`N4.mul_four_lower`、ローカルの `LocalMul5.mul_five_ge_eleven`、`LocalMul5.tight_minimum_range`。必要な範囲をローカルで証明し、TightCircuit/TightSuffix への import を避けた。 |
-| L6・L | 非冗長な Mul₅ 回路の最終余剰は (9+e+
-ho=k)。11 ANDで接頭部に二次余剰があり全体に高次があれば、最終組は ((e,
-ho)=(1,1))。純二次接頭部の包含も確認済み。 | `LocalMul5.final_excess`、`LocalMul5.eleven_after_quadratic_defect_one`、`LocalMul5.quadratic_prefix_contained`。接頭部は固定 Morse から取り出した積の補題を使用。 |
+| L6・L | 非冗長な Mul₅ 回路のゲート数は $k=9+e+ρ$。11 ANDで接頭部に二次余剰があり全体に高次があれば、最終組は $(e,ρ)=(1,1)$。純二次接頭部の包含も確認済み。 | `LocalMul5.final_excess`、`LocalMul5.eleven_after_quadratic_defect_one`、`LocalMul5.quadratic_prefix_contained`。接頭部は固定 Morse から取り出した積の補題を使用。 |
 | C1・L/C | Morse の13 AND回路は Mul₅ を計算する。 | `N5.five_formula`、`N5.five_computes`、`N5.mul_five_upper`。`python3 -B verify_certificates.py upper`、全1,024入力、1秒未満。 |
 | C2・C | Morse の修復反例は同じ三次部分を持つ。返った二次形式の512個の目標平行移動のランク分布は4が8、6が32、8が248、10が224。 | `python3 -B verify_certificates.py return`、1秒未満。係数表から ANF と交代ランクを再現。 |
 | C3・C | 有効な余剰43類のうち42類で、192個の線形制限のいずれかがその余剰を消す。 | `python3 -B audit/audit_effective.py` 約2秒。 有効とは、二つの分解可能な代表の差が有理評価積の空間の外にあること。回路の排除には L2 と Mul₄ 下界を使う。 |
