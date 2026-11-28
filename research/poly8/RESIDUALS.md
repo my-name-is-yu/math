@@ -260,3 +260,41 @@ g++ -std=c++20 -O3 symmetric_crt_sections.cpp -o /tmp/p8-sections
 g++ -std=c++20 -O3 verify_rank_span.cpp -o /tmp/p7-raw
 python3 -B verify_symmetric_sections.py /tmp/p8-sections /tmp/p7-raw
 ```
+
+## Local input products with arbitrary outputs
+
+Let $D_i=E_i\otimes E_i$. A *local input product* may have two different
+forms in $E_i$, and its output may be an arbitrary polynomial. The least
+number of such products is the sum of the local ranks for each layout
+in the table below. The checker verifies that the concatenation of bases
+of the $D_i$ is independent in the actual matrix space. Each component's
+multiplication slices consequently lie in its own direct summand. Projection
+onto that summand kills every product assigned elsewhere and forces at least
+the local rank at that place. Combining the checked local algorithms by
+CRT attains the sum.
+
+| Input length and layout | Exact local-input rank | Dimension of the whole local matrix span | Local rank-one points | Other rank-one points in the span |
+| --- | ---: | ---: | ---: | ---: |
+| 6 standard | 18 | 25 | 85 | 1 |
+| 7 standard | 22 | 31 | 126 | 0 |
+| 7 jets | 22 | 35 | 165 | 3 |
+| 8 orders 2,2,3 | 26 | 39 | 174 | 0 |
+| 8 orders 3,3,1 | 26 | 41 | 206 | 0 |
+| 8 orders 3,3,3 | 27 | 45 | 245 | 6 |
+
+For each zero-exception row, **two input products outside that whole
+span are necessary** to improve the local rank. All desired slices
+belong to the span. A sole outside product would have coefficient zero
+in the representation of every slice. After omitting it, all remaining
+rank-one points in the span are local and require the stated local budget.
+Thus this is a condition on fully asymmetric seven- or eight-term schemes
+with unrestricted outputs. It transfers to each invertible coordinate
+image. In the last row all six exceptions have unequal left and right
+forms, so the same conclusion holds there for symmetric algorithms.
+The checker expands all ordered nonzero inputs (3,969, 16,129 or 65,025
+pairs according to width), starting with a two-term exact control.
+
+```sh
+g++ -std=c++20 -O3 verify_rank_span.cpp -o /tmp/p7-raw
+python3 -B verify_local_inputs.py /tmp/p7-raw
+```
