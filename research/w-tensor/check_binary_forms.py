@@ -84,8 +84,8 @@ if __name__ == "__main__":
     check_components(terms, septic, degree=7, length=14)
     check_gram(terms, septic, (3,))
 
-    octic = QQ.algebraic_field(I * sqrt(3))
+    octic = QQ.algebraic_field(sqrt(7))
     terms = read_terms(data / "binary_octic_upper.json", "octic",
-        ["1", "i*sqrt(3)"], [1, I * sqrt(3)], octic)
-    check_components(terms, octic, degree=8, length=18)
-    check_gram(terms, octic, (2, 3))
+        ["1", "sqrt(7)"], [1, sqrt(7)], octic)
+    check_components(terms, octic, degree=8, length=16)
+    check_gram(terms, octic, (4, 5))
