@@ -11,6 +11,7 @@
 | 手元でビルド | `N4.affine_le_quadraticANFSpace`, `N4.affine_coeff_zero_of_two_le`, `N4.DegreeLE.mul`, `evalLinearEquiv`, `quadraticProjection_kills_affine` | 次数の判定、入力制限と二次射影。 |
 | 手元でビルド | `N5.fiveTargetProjection_Mul`, `N5.fiveTargetProjection_kills_affine`, `N5.mulTarget_five_finrank` | Mul₅ の目標がアフィンを法として次元9。 |
 | 手元でビルド | `N4.anf_mul_self`, `N4.absorption_of_eq`, `N4.QuadraticCode.minimum_weight`, `N4.QuadraticCode.minimum_word_factor`, `N4.QuadraticCode.factor_of_vanishes` | ブール環の冪等性と二次 Reed–Muller コード。 |
+| 手元でビルド | `quadraticProjection_mul_of_affine`, `quadraticProjection_X_mul_X'`, `squarefreeWedge_pair`, `N4.finalWire_finrank_le_affine_add`, `mc_eq_of_lower_upper` | 反例の厳密値の追加形式化で、係数証明書を ANF 回路モデルへ移す。Morse の Mul₄・Mul₅ の下界は使わない。 |
 | 手元でビルドした抽出 | `N5.quadratic_product_projection_alternative_ten` | `QuadraticFlattening.lean` の積の補題までをソースから取り出し、接頭部と容量への import を外して検査。ローカルの `quadratic_prefix_contained` に使用。 |
 | 手元でビルド | `N4.no_eight_gate_circuit`, `N4.mul_four_lower`, `N4.mc_mul_four` | 42有効クラスの制限による排除と、一般 Mul₅ 下界11の導出で使う。`lake build +UnrestrictedBooleanMul.N4.Main` と公理監査が成功。 |
 | ソースのみ | `N5.tight_minimal_mul_five_gate_cases`, `N5.exists_tight_minimal_mul_five`, `N5.final_defect_eq_sub_nine_of_nonredundant`, `N5.lastQuadraticPrefix_defect_lt_final` | サイズ11/12/13への帰着、台帳。必要なサイズと台帳はローカルの Lean で別証明。 |

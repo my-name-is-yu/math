@@ -6,13 +6,13 @@
 
 | ID・水準 | 主張 | 検証 |
 | --- | --- | --- |
-| G・L/C | 6入力・5出力の二次写像に一般6、全二次7のギャップがあり、一般回路の高次ランクは1。 | [反例の主張一覧](transfer-gap/CLAIMS.md)。`./transfer-gap/verify.sh`。独立検査はローカル約17秒、クリーンCI約12秒。 |
+| G・L/C | 6入力・5出力の二次写像に一般6、全二次7のギャップがあり、一般回路の高次ランクは1。 | `RankOneGapCertificate.mc_gapTarget`、`RankOneGapCertificate.gapTarget_quadratic_exact` が回路モデルで厳密値を証明する。15ビット係数の下界は `no_six_affine_products`、ANF の下界は `no_six_quadratic_circuit` と `no_five_unrestricted_circuit`。独立な高次ランク・係数表検査は [反例の主張一覧](transfer-gap/CLAIMS.md)。 |
 | L1・L | 一般のワイヤ空間の次元勘定により、二次目標の次元 (m) と高次ランク (
 ho) の和は AND数以下。 | `Circuit.quotientRank_add_outputRank_le`。 |
 | L2・L | アフィン制限で消えた独立ワイヤ方向を、制限先の AND 下界に加えられる。 | `Circuit.gate_bound_of_affine_restriction`。可視性パッチを当てた固定 Morse の冗長ゲート削除を使用。 |
 | L3・L | 二次目標に非アフィンなアフィン積が含まれず、余裕が高々1なら、同コスト以下の全二次回路が存在する。 | `Circuit.quadratic_of_one_spare_no_affine_product`、`quadratic_transfer_one_spare`。 |
 | L4・L | 3/8未満の支持率を持つ二次ブール関数は、二つのアフィン関数の積。四つのファイバー指示関数を使う高次ランク1の局所的な組み替えにも、定理として検査済みの条件がある。 | `N4.QuadraticCode.factor_of_weight_lt_three_eighths`、`LocalTransfer.factor_of_weight_lt_three_eighths`、`RankOneFiber.recover_with_light_high`、`RankOneFiber.recover_high_use_from_balanced_partition`。後二者は関数空間の定理で、最初の二定理が重み条件を供給する。 |
-| L4a・L | 高次方向が一本に限られ、最初の高次ゲートを得た時点で重み1/4未満の高次代表があれば、AND数を増やさず全二次回路に移せる。 | `LocalTransfer.transfer_with_light_high`。各接頭部の二次空間を維持する。 |
+| L4a・L | 高次方向が一本に限られ、最初の高次ゲートを得た時点で重み1/4未満の高次代表があれば、AND数を増やさず全二次回路に移せる。 | `LocalTransfer.transfer_with_light_high`。各接頭部の二次空間を維持する。`LocalTransfer.flatten_quadratic_circuit` は、全二次回路を1段のアフィン積に平坦化する。 |
 | L5・L | Mul₄ の一般下界は9。Mul₅ の一般回路は少なくとも11 ANDを要し、最小回路は11・12・13のどれか。 | `--full`。固定 Morse の `N4.mc_mul_four`、`N4.mul_four_lower`、ローカルの `LocalMul5.mul_five_ge_eleven`、`LocalMul5.tight_minimum_range`。必要な範囲をローカルで証明し、TightCircuit/TightSuffix への import を避けた。 |
 | L6・L | 非冗長な Mul₅ 回路の最終余剰は (9+e+
 ho=k)。11 ANDで接頭部に二次余剰があり全体に高次があれば、最終組は ((e,
@@ -24,10 +24,11 @@ ho)=(1,1))。純二次接頭部の包含も確認済み。 | `LocalMul5.final_ex
 | C5・C | 二つの指定履歴は二つの余剰方向を全768制限で保ち、指定した最終候補空間における閉包は目標次元4で停止する。一様な超平面高次ランク減少も、指定した別の四次履歴で失敗する。 | `python3 -B verify_certificates.py escapes` 約10〜17秒、`python3 -B verify_hyperplane_drop.py` 1秒未満、全2,046超平面。二高次例の和の式は `two_high_escape_sum` でも検査。 |
 | C6・C | 4入力以下の全二次写像の一般回路とアフィン積の最適値が一致。 | `python3 -B verify_small_quadratic.py` 約1秒。全2,825部分空間と、二次になる非自明な二次因子対23,808組を直接検査。 [有限検査からの論証](SLACK_AND_SMALL_CASES.md) |
 | C7・C | 6入力・4 AND・目標次元3・高次ランク1の記載の正規形で、221,531個の終端目標を4以下のアフィン積で実現できる。 | `c++ -O3 -std=c++20 verify_small_four_and.cpp -o /tmp/mul5-small && /tmp/mul5-small 6`。実行約6秒。正規形への帰着は下の P1。 |
-| C8・C | 6入力・5 AND・高次ランク1で高次が第2 ANDに生まれる二つの正規形から、37,730,438個の4次元目標が到達可能で、全て5以下のアフィン積で実現できる。 | `/tmp/mul5-small 6 --five-early`、約10分30秒。目標次元3の部分空間にも同じ上界が従う。正規形への帰着は下の P1。 |
+| C8・C | 6入力・5 AND・高次ランク1で高次が第2 ANDに生まれる二つの正規形から、37,730,438個の4次元目標が到達可能で、全て5以下のアフィン積で実現できる。 | `/tmp/mul5-small 6 --five-early`、約6分（初回版は10分30秒）。目標次元3の部分空間にも同じ上界が従う。正規形への帰着は下の P1。 |
 | C9・C | (\mathbb F_2[t]/(t^3+t+1)) の乗算の一般 AND 数は6。 | `python3 -B verify_field_multiplication.py` 約27秒。全64入力の係数表と、全63線形超平面で各155個の最初の積を調べる閉包証明書。L3 の条件を満たす制限なので、4 ANDなら全二次。 |
+| C10・C | 2×2行列積は7アフィン積で全256入力に一致し、7入力になる全255線形超平面の制限には6以上のアフィン積が必要。 | `python3 -B verify_matrix_slices.py` 約1秒。一般回路への帰着は P5。 |
 
-上の L について固定版で得た `#print axioms` は、反例の Lean 定理を除き次の3件である。反例の Lean 定理は `[propext]` のみ。完全名は表の名前に `UnrestrictedBooleanMul.` を付けたもの。別枝の有限検査を説明する Lean 宣言は [検査する一覧](check_axioms.py) にある。
+回路モデルの L 宣言について固定版で得た `#print axioms` は次の3件である。完全名は表の名前に `UnrestrictedBooleanMul.` を付けたもの。反例フォルダの真理値表宣言は `[propext]` のみ。下界の内部の有限宣言を含む出力は検証コマンドが再表示する。 [公理の検査一覧](check_axioms.py)
 
 ```text
 depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -41,3 +42,4 @@ depends on axioms: [propext, Classical.choice, Quot.sound]
 | P2 | Mul₅ の11 ANDで二次余剰1・高次ランク1となる有効類の排除。有効42類は L2 とビルド済みの Mul₄ 下界、残りの (P_*) は L6 と実ゲートの両順序の有限検査を使う。 | 全ゲート履歴から有限チャートへの帰着と、閉包の結合に文章の証明が残る。上流の TightCircuit/TightSuffix は未ビルドで、この結論の必須仮定にはしていない。 [履歴](PSTAR_HISTORIES.md) |
 | P3 | 純二次の Mul₅ の11 AND以下は、零剰余の有理3積と、二次余剰平面での容量上界で排除できる。 | `python3 -B verify_quadratic_budget.py` 約2秒と L6 は個別に検証済み。両者の橋は文章の証明。全二次12の排除は上流の固定ソースで別途確認した。 |
 | P4 | 初めて高次が生じるゲートが第2・第3のランク1回路と、ランク1で5 AND以下の回路は、同コストの全二次回路に移せる。 | 軽い高次代表を得るアフィン正規化と、重み3/8の等号での二積分解が文章の証明。 [証明と残る場合](TRANSFER.md) |
+| P5 | 2×2行列積の一般回路の最小値7。 | C10、余裕補題、全二次回路の平坦化と、最初の高次が第2・第3の場合の転送を使う。その早期出生の正規化が P。 [証明](STRUCTURED_CANDIDATES.md) |

@@ -11,6 +11,7 @@ LOCAL = ROOT + "LocalMul5."
 N5 = ROOT + "N5."
 TRANSFER = ROOT + "LocalTransfer."
 FIBER = ROOT + "RankOneFiber."
+GAP = ROOT + "RankOneGapCertificate."
 CORE = {
     ROOT + "mc_mul_three",
     ROOT + "Circuit.quotientRank_add_outputRank_le",
@@ -22,6 +23,19 @@ CORE = {
     TRANSFER + "factor_of_weight_lt_three_eighths",
     TRANSFER + "quadratic_schedule",
     TRANSFER + "transfer_with_light_high",
+    TRANSFER + "flatten_quadratic_circuit",
+    *(GAP + name for name in (
+        "every_wedge_allowed",
+        "certificate_no_three_codes",
+        "total_code_determine_core",
+        "at_most_two_signatures",
+        "core_zero_of_zero_key",
+        "no_six_affine_products",
+        "no_six_quadratic_circuit",
+        "no_five_unrestricted_circuit",
+        "mc_gapTarget",
+        "gapTarget_quadratic_exact",
+    )),
     *(FIBER + name for name in (
         "exists_light_correction",
         "exists_light_correction_high_use",

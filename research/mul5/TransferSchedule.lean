@@ -27,6 +27,21 @@ private theorem same_extension {n : Nat} (W : Submodule F₂ (ANF n))
     exact hsum
   exact le_antisymm (hv u v h) (hv v u (by simpa only [add_comm] using h))
 
+/-- Adding products that agree modulo the previous direction span preserves
+every prefix space. This lemma also applies to circuits of affine products. -/
+theorem wireSpace_eq_of_steps {n k : Nat} (low gen : Fin k → ANF n)
+    (hstep : ∀ i, low i + gen i ∈ wireSpace low i.val) :
+    ∀ j ≤ k, wireSpace low j = wireSpace gen j := by
+  intro j
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    intro hj
+    have hj' : j < k := by omega
+    rw [wireSpace_succ low hj', wireSpace_succ gen hj']
+    rw [← ih (by omega)]
+    exact same_extension _ (hstep ⟨j, hj'⟩)
+
 /-- A sequence of quadratic directions can be scheduled by XOR–AND gates
 when each direction is represented, modulo earlier quadratic wires, by one
 product of available factors. Zero products are permitted as padding. -/
@@ -39,16 +54,7 @@ theorem quadratic_schedule {n k : Nat} (low : Fin k → ANF n)
   classical
   choose p hp q hq hprod using hstep
   let product (i : Fin k) : ANF n := p i * q i
-  have hspace : ∀ j ≤ k, wireSpace low j = wireSpace product j := by
-    intro j
-    induction j with
-    | zero => simp
-    | succ j ih =>
-      intro hj
-      have hj' : j < k := by omega
-      rw [wireSpace_succ low hj', wireSpace_succ product hj']
-      rw [← ih (by omega)]
-      exact same_extension _ (hprod ⟨j, hj'⟩)
+  have hspace := wireSpace_eq_of_steps low product hprod
   let C : Circuit n k :=
     { gate := product
       left := p

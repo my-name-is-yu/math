@@ -25,6 +25,7 @@ timed() {
 
 timed python3 -B verify_certificates.py
 timed python3 -B verify_field_multiplication.py
+timed python3 -B verify_matrix_slices.py
 timed python3 -B audit/audit_effective.py
 timed python3 -B audit/audit_feedback.py
 timed python3 -B check_mul_circuit.py
@@ -122,7 +123,8 @@ compile() {
 }
 compile "$local_build/Mul5ProductAlternative.lean"
 for name in Slack AffineRestriction TwoHighEscape Mul5Ledger Mul5RestrictionReduction \
-  QuadraticPrefixProjection TransferFirstGate QuadraticWeight QuadraticCodes FiberWeight TransferSchedule RankOneTransfer; do
+  QuadraticPrefixProjection TransferFirstGate QuadraticWeight QuadraticCodes FiberWeight TransferSchedule \
+  RankOneTransfer GapLowerCertificate GapCircuitLower GapCircuitExact; do
   compile "$source_dir/$name.lean"
 done
 compile "$source_dir/UpstreamAxioms.lean"

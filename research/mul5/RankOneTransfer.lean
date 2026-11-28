@@ -60,6 +60,30 @@ private theorem correct_gate_of_light {n : Nat} (Old : Submodule F₂ (ANF n))
   rw [add_comm] at hsum
   exact ⟨u, v, hu, hv, hsum⟩
 
+/-- Any all-quadratic circuit is equivalent to one layer of affine products
+with the same cost and the same final wire space. -/
+theorem flatten_quadratic_circuit {n k : Nat} (C : Circuit n k)
+    (hC : C.finalWire ≤ quadraticANFSpace n) :
+    ∃ p q : Fin k → ANF n, ∃ hp : ∀ i, p i ∈ affine n, ∃ hq : ∀ i, q i ∈ affine n,
+      C.finalWire = (Circuit.ofAffineProducts p q hp hq).finalWire := by
+  have hstep (i : Fin k) :
+      ∃ p q, p ∈ affine n ∧ q ∈ affine n ∧ C.gate i + p * q ∈ wireSpace C.gate i.val := by
+    have hQ := (wireSpace_mono i.isLt.le : wireSpace C.gate i.val ≤ C.finalWire).trans hC
+    have hPos : 4 * truthWeight (eval (0 : ANF n)) < 2 ^ n := by
+      have hPow : 0 < 2 ^ n := Nat.two_pow_pos n
+      simpa [truthWeight, truthBit, eval_zero'] using hPow
+    have hG : DegreeLE 2 (C.left i * C.right i) := by
+      rw [← C.gate_eq i]
+      exact hC (gate_mem_finalWire C i)
+    obtain ⟨p,q,hp,hq,hprod⟩ := correct_gate_of_light _ hQ (C.left_mem i) (C.right_mem i)
+      (affine_le_wireSpace _ (one_mem_affine n)) 0 0 0 hPos (by simpa using hG)
+    refine ⟨p,q,hp,hq,?_⟩
+    simpa only [zero_smul, add_zero, ← C.gate_eq i] using hprod
+  classical
+  choose p q hp hq hprod using hstep
+  refine ⟨p, q, hp, hq, ?_⟩
+  exact wireSpace_eq_of_steps C.gate (fun i => p i * q i) hprod k le_rfl
+
 /-- A circuit whose wire space has just one possible high direction transfers
 to a quadratic circuit of the same cost when that direction has a light
 representative. The representative must be available by the first gate
@@ -136,4 +160,5 @@ end
 
 end UnrestrictedBooleanMul.LocalTransfer
 
+#print axioms UnrestrictedBooleanMul.LocalTransfer.flatten_quadratic_circuit
 #print axioms UnrestrictedBooleanMul.LocalTransfer.transfer_with_light_high
