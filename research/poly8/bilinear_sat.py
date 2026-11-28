@@ -139,7 +139,7 @@ def constrain_min_word(enc, output, activity, word, distance, activity_mask):
 
 def tensor_problem(n, rank, constrain, modular, first_support=None, *,
                    cross_support=False, wang=None, asym_min=0, right_n=None,
-                   left_min_word=None, left_activity=None, right_min_word=None):
+                   left_min_word=None, left_activity=None, right_min_word=None, required_products=()):
     enc = Encoding()
     m = right_n or n
     width = n+m-1
@@ -168,6 +168,10 @@ def tensor_problem(n, rank, constrain, modular, first_support=None, *,
             enc.clause([enc.neg(enc.equal_bits(u[s], a)), enc.neg(enc.equal_bits(v[s], b))])
         if s > len(left_places):
             enc.strict_order(u[s-1][::-1] + v[s-1][::-1], u[s][::-1] + v[s][::-1])
+
+    for left_form, right_form in required_products:
+        enc.clause([enc.both([enc.equal_bits(x, left_form), enc.equal_bits(y, right_form),
+                              enc.either(out)]) for x, y, out in zip(u, v, w)])
 
     for i, j in product(range(n), range(m)):
         products = [enc.both([u[s][i], v[s][j]]) for s in range(rank)]
@@ -278,6 +282,8 @@ def main():
     parser.add_argument("--cross-support", action="store_true")
     parser.add_argument("--wang", type=Path, help="one-sided orbit-table constraints up to dimension 3")
     parser.add_argument("--asym-min", type=int, default=0, help="restrict to a minimum wedge-span rank")
+    parser.add_argument("--mark-product", nargs=2, type=int, action="append", default=[],
+                        metavar=("LEFT", "RIGHT"), help="require this product in the normalized list")
     parser.add_argument("--first-support", nargs="+", type=int)
     parser.add_argument("--left-min-word", type=int, help="fix an input with exactly right-size active forms")
     parser.add_argument("--right-min-word", type=int, help="fix a right input with exactly n active forms")
@@ -295,6 +301,9 @@ def main():
         parser.error("invalid right size")
     if args.wang and args.right_size not in (None, args.n) and (args.n, args.right_size) != (5, 6):
         parser.error("rectangular Wang inequalities are provided for 5×6")
+    if any(not 0 < u < 1 << args.n or not 0 < v < 1 << (args.right_size or args.n)
+           for u, v in args.mark_product):
+        parser.error("marked product outside the input widths")
     if args.first_support and (len(args.first_support) != args.rank or
                                any(not 0 < x < 1 << args.n for x in args.first_support)):
         parser.error("invalid first support")
@@ -313,7 +322,7 @@ def main():
                                       args.modular, args.first_support, cross_support=args.cross_support,
                                       wang=args.wang, asym_min=args.asym_min, right_n=args.right_size,
                                       left_min_word=args.left_min_word, left_activity=args.left_activity,
-                                      right_min_word=args.right_min_word)
+                                      right_min_word=args.right_min_word, required_products=args.mark_product)
     if args.dimacs:
         clauses.to_file(str(args.dimacs))
     print(f"n={args.n} m={args.right_size or args.n} budget={args.rank} clauses={len(clauses.clauses)} vars={clauses.nv} "
@@ -321,6 +330,8 @@ def main():
           f"fixed_support={bool(args.first_support)} cross_support={args.cross_support} "
           f"wang={bool(args.wang)} asym_min={args.asym_min} left_min_word={args.left_min_word} "
           f"right_min_word={args.right_min_word} left_activity={args.left_activity}", flush=True)
+    if args.mark_product:
+        print(f"marked products: {args.mark_product}", flush=True)
     if args.encode_only:
         return
     with Solver(name="glucose4" if args.proof else "cadical195",
@@ -334,6 +345,10 @@ def main():
               f"conflicts={solver.accum_stats()['conflicts']}", flush=True)
         if status is True:
             terms = read_model(args.n, factors, solver.get_model(), args.right_size)
+            used_pairs = {(a,b) for a,b,_ in terms}
+            if any((bits(u,args.n), bits(v,args.right_size or args.n)) not in used_pairs
+                   for u,v in args.mark_product):
+                raise ValueError("model lacks a required nonzero-output product")
             if args.output:
                 sizes = str(args.n)
                 if args.right_size and args.right_size != args.n:

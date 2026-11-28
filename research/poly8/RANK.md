@@ -584,3 +584,36 @@ groups cosets after projecting along a chosen direction.
 cd research/poly8
 python3 -B verify_rank7_flats.py
 ```
+
+### All single asymmetric products at widths three through eight
+
+Let $H$ be the span of the convolution output slices. If a scheme uses
+$M=u\otimes v$ with $u\ne v$, its product span contains $H+\langle M\rangle$.
+Every rank-one matrix in this augmented space lies either in $H$ or in
+the single coset $M+H$. Any independent family of rank-one elements in the
+augmented space can be forced simultaneously by basis exchange. This
+gives a way to normalize the remaining search after marking one product.
+
+At each checked width from 3 through 8, the span of these rank-one
+elements has dimension 5 for **18** ordered pairs. They are the unequal
+ordered pairs in the three planes obtained from $\{1,2,3\}$ by variable
+translation and coefficient reversal. The dimension is 6 for **six**
+ordered pairs, formed from the two coordinate forms of reduction modulo
+$x^2+x+1$ and their sum. Every other asymmetric pair gives dimension 4.
+At seven terms the latter count is 15,978 and the quadratic plane has
+forms 54, 91 and 109. The dimensions count independent matrices inside
+the augmented space. The separate rank bounds concern the whole tensor.
+
+`verify_marked_classes.py` enumerates every rank-one matrix, groups by
+adjacent differences along anti-diagonals, and compares the partition
+against direct elimination of the output slices. It checks the
+exceptional pairs themselves. The three-term calibration at budget 6
+accepts marked pair (3,5) with a coefficient-checked scheme. Marked pair
+(1,2) at the same budget gives a checked DRAT. The full verifier runs
+both controls.
+
+```sh
+cd research/poly8
+python3 -B verify_marked_classes.py
+python3 -B bilinear_sat.py 7 21 --mark-product 54 91 --conflicts 20000
+```

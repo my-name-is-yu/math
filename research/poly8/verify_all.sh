@@ -64,6 +64,7 @@ start=$SECONDS
 "$py" -B verify_rank5.py
 "$py" -B minimum_word_cases.py 6
 "$py" -B verify_normalization.py
+"$py" -B verify_marked_classes.py
 for n in 6 7 8; do
   "$py" -B verify_block.py "nist$n.txt" "circuits/nist$n-T.xor" "circuits/nist$n-T.xor" \
     "circuits/nist$n-R.xor" "circuits/nist$n-E.xor" 1 2 3 5 7
@@ -125,6 +126,10 @@ check_drat "$work/et8-38.cnf" "$work/et8-38.drat"
 check_drat "$work/p3-5.cnf" "$work/p3-5.drat"
 "$py" -B bilinear_sat.py 3 6 --output "$work/p3-6.txt"
 "$py" -B verify.py --self-test "$work/p3-6.txt"
+"$py" -B bilinear_sat.py 3 6 --mark-product 3 5 --output "$work/p3-marked.txt"
+"$py" -B verify.py --self-test "$work/p3-marked.txt"
+"$py" -B bilinear_sat.py 3 6 --mark-product 1 2 --conflicts 50000 --dimacs "$work/p3-mark.cnf" --proof "$work/p3-mark.drat"
+check_drat "$work/p3-mark.cnf" "$work/p3-mark.drat"
 "$py" -B quotient_sat.py 3 5 --dimacs "$work/qp3-5.cnf" --proof "$work/qp3-5.drat"
 check_drat "$work/qp3-5.cnf" "$work/qp3-5.drat"
 "$py" -B quotient_sat.py 3 6 --output "$work/qp3-6.txt"
