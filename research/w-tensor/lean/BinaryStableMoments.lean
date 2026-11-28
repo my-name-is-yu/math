@@ -36,7 +36,7 @@ theorem constant_pencil_moments (p : Pencil K) (m : ℕ → K)
 
 /-- A monic polynomial is its leading power plus its vector of lower
     coefficients. This identity also covers the case n=0. -/
-private theorem split_monic {n : ℕ} {g : K[X]} (gm : g.Monic) (dg : g.natDegree=n+1) :
+theorem monic_split_coefficients {n : ℕ} {g : K[X]} (gm : g.Monic) (dg : g.natDegree=n+1) :
     g=X^(n+1) + BinaryBlock.coefficientsPoly (fun j : Fin (n+1) => g.coeff j) := by
   apply Polynomial.ext
   intro j
@@ -72,7 +72,7 @@ theorem stable_apolar_row (b : AffineBlock K) (moment : K[X] →ₗ[K] K)
   have qsum := coeffs (fun j => b.q.coeff j.val)
   rw [BinaryBlock.coefficientsPoly_repr _ b.dq,annQ _ hh] at qsum
   have gsum := annG h hh
-  rw [split_monic b.monic b.dg,mul_add,add_mul,map_add,coeffs, mul_assoc,← pow_add] at gsum
+  rw [monic_split_coefficients b.monic b.dg,mul_add,add_mul,map_add,coeffs, mul_assoc,← pow_add] at gsum
   change (∑ j : Fin (b.n+1), (C (b.q.coeff j)*X-C (b.g.coeff j))*C (m (j.val+h))) =
     C (m ((b.n+1)+h))
   have gs : -(∑ j : Fin (b.n+1), b.g.coeff j*m (j.val+h))=m (b.n+1+h) := by

@@ -54,7 +54,12 @@ for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
     BinaryCover.split_separates BinaryCover.common_weights_iff BinaryCover.weights_of_adjugate \
     BinaryCover.constant_pencil_moments BinaryCover.stable_apolar_row BinaryCover.proper_response \
     BinaryCover.zero_polynomial_response BinaryCover.regular_fraction BinaryCover.degree_box_response \
-    BinaryCover.pencil_family_points; do
+    BinaryCover.pencil_family_points BinaryCover.adjugate_idempotent_weights BinaryCover.input_pencil \
+    BinaryCover.InputPencil.stable BinaryCover.InputPencil.at_zero BinaryCover.InputPencil.original_test \
+    BinaryCover.numerator_one_cut BinaryCover.generic_left_matrix BinaryCover.generic_inverse \
+    BinaryCover.pencil_inverse_regular BinaryCover.original_product_at_zero BinaryCover.constant_product_middle \
+    BinaryCover.source_inverse_regular BinaryCover.source_det_at_zero BinaryCover.source_product_rule \
+    BinaryCover.source_numerator_at_zero BinaryCover.source_weights_of_degree; do
     grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
 done
 

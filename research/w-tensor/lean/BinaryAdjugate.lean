@@ -78,5 +78,50 @@ theorem weights_of_adjugate (b : Basis J K[X] A) (D : A) (row : J → K[X])
   exact (mul_eq_zero.mp h0).resolve_right den
 
 #print axioms weights_of_adjugate
+/-- A single constructive weight per point: apply the polynomial remainder
+    functional to a lift of the point idempotent. The identity holds
+    simultaneously for every element of the coordinate ring. -/
+theorem adjugate_idempotent_weights (b : Basis J K[X] A) (D : A) (row : J → K[X])
+    (split : (A ⧸ Ideal.span ({D} : Set A)) ≃ₐ[K] (S → K))
+    (den : (Algebra.leftMulMatrix b D).det.eval 0 ≠ 0) :
+    let d := (Algebra.leftMulMatrix b D).det
+    let response := fun x : A => ((adjugateTest b D row x %ₘ normalize d).eval 0)/d.eval 0
+    ∃ lift : S → A,
+      (∀ s j, split (Ideal.Quotient.mk _ (lift s)) j = if j=s then 1 else 0) ∧
+      ∀ x : A, response x=∑ s,response (lift s)*split (Ideal.Quotient.mk _ x) s := by
+  classical
+  let d := (Algebra.leftMulMatrix b D).det
+  let p := normalize d
+  have dn : d≠0 := fun h => den (by change d.eval 0=0;rw [h,eval_zero])
+  have pm : p.Monic := monic_normalize dn
+  let π := Ideal.Quotient.mkₐ K (Ideal.span ({D} : Set A))
+  let L : A →ₗ[K] K := (d.eval 0)⁻¹ • ((aeval (0 : K)).toLinearMap.comp
+    ((modByMonicHom p).comp ((adjugateTest b D row).restrictScalars K)))
+  have evalL (x : A) : L x=((adjugateTest b D row x %ₘ p).eval 0)/d.eval 0 := by
+    simp [L,div_eq_mul_inv,mul_comm]
+  have skip (x : A) (hz : π x=0) : L x=0 := by
+    obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp hz)
+    rw [evalL,on_multiple]
+    have dvd : p ∣ d*(∑ j, row j*b.equivFun y j) := ((normalize_associated d).dvd).trans (dvd_mul_right ..)
+    rw [(modByMonic_eq_zero_iff_dvd pm).mpr dvd,eval_zero,zero_div]
+  choose lift hl using fun s : S => Ideal.Quotient.mkₐ_surjective K (Ideal.span ({D} : Set A))
+    (split.symm (fun j => if j=s then 1 else 0))
+  have hlift (s j : S) : split (π (lift s)) j = if j=s then 1 else 0 := by
+    change split (Ideal.Quotient.mkₐ K _ (lift s)) j=_
+    rw [hl,split.apply_symm_apply]
+  refine ⟨lift,hlift,fun x => ?_⟩
+  let c := split (π x)
+  have hz : π (x-∑ s,c s • lift s)=0 := by
+    rw [map_sub,sub_eq_zero]
+    apply split.injective
+    ext j
+    simp only [map_sum,map_smul,Finset.sum_apply,Pi.smul_apply,hlift,smul_eq_mul,mul_ite,mul_one,mul_zero]
+    simp [c]
+  have eq := skip _ hz
+  rw [map_sub,sub_eq_zero,map_sum] at eq
+  simp only [map_smul,smul_eq_mul] at eq
+  simpa only [evalL,p,mul_comm] using eq
+
+#print axioms adjugate_idempotent_weights
 end
 end WTensor.BinaryCover
