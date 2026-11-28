@@ -15,6 +15,8 @@ done
 "$tmpdir/two_directions" "$tmpdir/prefixes"
 "$tmpdir/audit_fifth" "$tmpdir/prefixes"
 python3 -B verify_lifts.py
+python3 -B verify_slices.py
+python3 -B verify_light_slices.py
 python3 -B verify_boundary.py
 if [[ ${1:-} == --finite-only ]]; then exit 0; fi
 lean --version | grep -F '470d5ce1400764999581fd26d5d72b00d990b0f4'

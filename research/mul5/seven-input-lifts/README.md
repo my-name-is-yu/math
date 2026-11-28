@@ -25,7 +25,13 @@ From the repository root, with Bash, Python 3.10+, a C++20 compiler supporting 1
 ./research/mul5/seven-input-lifts/verify.sh
 ```
 
-The same command with `--finite-only` runs every finite check. The complete command took 32 seconds locally. The package uses Lean's bundled Std and requires no other repository at runtime. CI installs the pinned Lean compiler and executes the same command.
+The same command with `--finite-only` runs every finite check. The complete command took about 32 seconds locally. The package uses Lean's bundled Std and requires no other repository at runtime. CI installs the pinned Lean compiler and executes the same command.
+
+## A necessary condition for a six-gate separation
+
+**If a seven-input quadratic triple uses at most six general ANDs but more than six quadratic ANDs, all its six-dimensional affine hyperplanes have flat cost at most five.** Equivalently, if even one restriction has unrestricted optimum six, the full map has common optimum six or seven. A verifier covers the six-input slices using 1,328 flags. Seven of the eight possible hard bases accept **every** labeled slope with six products. The eighth is the exceptional family above. Slices with dependent outputs are included because every depth-two flag has an extension of flat cost at most five. This argument only uses upper circuits and explicit input changes from the six-input collection. [Slice proof](PROOF.md#when-an-optimal-six-input-slice-can-obstruct-transfer) · [Independent cover and lift verifier](verify_slices.py)
+
+The necessary condition can occur. For the seven-input coefficient words **163885, 1058023, 196733** in lexicographic pair order, all 127 linear hyperplanes have supplied circuits of at most five products, and the full map has common optimum six. A general six-gate circuit with higher-degree cancellation agrees with the flat construction on all 128 inputs. The slice tables use four products on 11 hyperplanes and five on 116, with the same bounds for the parallel translates. These are upper bounds for the slices. [Literal certificates](all-slices-light.json) · [Full lower bound and slice verifier](verify_light_slices.py)
 
 ## Boundary of the result
 
