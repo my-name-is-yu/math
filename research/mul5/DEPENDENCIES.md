@@ -16,7 +16,8 @@
 | 手元でビルド | `N4.no_eight_gate_circuit`, `N4.mul_four_lower`, `N4.mc_mul_four` | 42有効クラスの制限による排除と、一般 Mul₅ 下界11の導出で使う。`lake build +UnrestrictedBooleanMul.N4.Main` と公理監査が成功。 |
 | ソースのみ | `N5.tight_minimal_mul_five_gate_cases`, `N5.exists_tight_minimal_mul_five`, `N5.final_defect_eq_sub_nine_of_nonredundant`, `N5.lastQuadraticPrefix_defect_lt_final` | サイズ11/12/13への帰着、台帳。必要なサイズと台帳はローカルの Lean で別証明。 |
 | ソースのみ | `N5.flagDefectRank_eq_quadratic_add_high`, `N5.elevenGate_final_oneHigh_of_lastQuadratic_defect_one`, `N5.twelveGate_final_oneHigh_of_lastQuadratic_defect_two` | 二種類の余剰と接尾部。11の最終分解に必要な含意はローカルで証明。12の接尾部は利用範囲外。 |
-| ソースのみ | `N5.capacity_obstruction`, `N5.no_twelve_decomposable_span`, `N5.no_circuit_of_final_defect_le_one`, `N5.no_all_quadratic_circuit_le_twelve`, `N5.retainedQuadraticProduct_decomposable`, `N5.not_firstOrderSaturation` | 公開資料の範囲と反例を照合。全二次12の排除は上流の主張。 |
+| 手元でビルド | `N5.capacity_obstruction`, `N5.no_twelve_decomposable_span`, `N5.no_all_quadratic_circuit_le_twelve` | 固定ソースの `lake build +UnrestrictedBooleanMul.N5.PrefixState` が成功。全二次12 AND 以下を排除する。 [公理監査](UpstreamCapacity.lean) |
+| ソースのみ | `N5.no_circuit_of_final_defect_le_one`, `N5.retainedQuadraticProduct_decomposable`, `N5.not_firstOrderSaturation` | 公開資料の範囲と反例を照合。 |
 | 論文のみ | Mirwald–Schnorr (1992) §3 定理3.5–3.6、§4の最終定理 | 二次形式1本と2本について一般回路から1段二次回路へ転送。6入力・4 ANDの記述で、目標次元2以下に限って引用。 |
 | 論文のみ | Boyar–Find (2018) §4 | 中間値を次数2以下に制限しても最適値を保つかという問い。 |
 
@@ -48,3 +49,8 @@ Morse の Mul₄ 論文では、有理点の初期化、四次シードを落と
 量的なランク1転送定理は Lean の標準ライブラリと同梱した意味論的回路モデルだけを使う。独立セッションが空ディレクトリから3モジュールをビルドし、8個の新しい定理の公理を照合した。実ゲートの因子を Möbius 変換と全二階差分で別々に分類し、6対7の例が b=3 となることを確認した。 [コードと公理](rank-one-budget/CLAIMS.md)
 
 8入力の固定切片の7積上界は独立。一般の7積下界に使う7入力の定理だけが先行する当リポジトリの C/P 結果に依存する。GF(16) の議論はこの7入力分類にも Morse にも依存しない。物理的なゲートの順序から有限チャートへの網羅的な帰着は文章による。Mul₅ の66最終列の排除は GF(16) のこの下界に依存する。GF(32) の符号による全二次下界は独立。 [8入力の主張一覧](eight-input-lifts/CLAIMS.md) · [GF(32)](FIELD32.md)
+
+
+11月29日07:35 JSTに固定された `N5.PrefixState` までの1,777ビルド項目が完了した。`capacity_obstruction`、`no_twelve_decomposable_span`、`no_all_quadratic_circuit_le_twelve` の出力は3宣言とも `[propext, Classical.choice, Quot.sound]`。これらを使わない独立な二元符号の下界も Lean で完結した。物理的回路から符号を取り出す `FieldCode.output_code` と、任意の12列に対する `FieldCode.no_code` により正規化の網羅性まで検査する。 [符号の全宣言](field-code/CLAIMS.md)
+
+独立した査読セッションが GF(32) のコード下界を再確認し、二本の形式でランクが飽和する場合の逆交代形式の制約を追加した。表を共有しない別実装で、6本の追加列それぞれに対する8次元空間の全ての部分空間を列挙した。96列には Mirwald–Schnorr の二形式定理を文献として使い、別の66列には当リポジトリの GF(16) の文章証明を使う。 [6列の直接検査](verify_terminal_pencils.cpp) · [適用範囲](FIELD_TERMINALS.md)

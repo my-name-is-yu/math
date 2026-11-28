@@ -9,3 +9,6 @@ The affine restriction bound for the eight-output quotient gives at least \(9+(8
 ```sh
 python3 -B research/mul5/verify_field_terminal.py
 ```
+
+
+A second argument adds 96 disjoint columns under the published two-output transfer theorem. Ninety are multiples of an irreducible quintic. For each of the six field projections, dropping the last three gate columns from five independent field outputs leaves a pair of independent forms. Each of its three nonzero combinations has polar rank ten. In a flat circuit the three words therefore have total weight at least 15, and each product contributes at most two. The pair needs at least eight ANDs. Two-output transfer gives the same general lower bound. Adding the three dropped gates gives at least eleven for full GF(32). A quintic multiple is invisible to that field projection, so a corresponding terminal gate of an eleven-gate Mul₅ circuit would leave at most ten gates for the field map. The other six columns use the inverse alternating forms of saturated pairs. Together the two arguments exclude 162 of 511 nonzero columns and leave 349. [Six-column certificate and recurrence](TERMINAL_PENCILS.md) · [Independent field lists](audit/verify_terminal_sets.py)

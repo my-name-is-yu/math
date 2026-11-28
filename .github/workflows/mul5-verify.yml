@@ -15,7 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install Lean
@@ -29,5 +29,5 @@ jobs:
       - name: Verify
         env:
           MUL5_JOBS: 2
-          MUL5_PROFILE: ${{ inputs.full && '--full' || '--core' }}
+          MUL5_PROFILE: ${{ (inputs.full || (github.event_name == 'push' && github.ref_name == 'research/mul5-and12')) && '--full' || '--core' }}
         run: ./research/mul5/verify.sh "$MUL5_PROFILE"

@@ -27,6 +27,9 @@ timed python3 -B verify_certificates.py
 timed python3 -B verify_field_multiplication.py
 timed python3 -B verify_field32_code.py
 timed python3 -B verify_field_terminal.py
+timed python3 -B audit/verify_terminal_sets.py
+timed "${CXX:-c++}" -O3 -std=c++20 verify_terminal_pencils.cpp -o "$scratch/terminal-pencils"
+timed "$scratch/terminal-pencils"
 timed python3 -B verify_matrix_slices.py
 timed python3 -B projections/verify.py
 timed python3 -B audit/audit_effective.py
@@ -57,6 +60,7 @@ timed ./triple-transfer/verify.sh
 timed ./four-output-gap/verify.sh
 timed ./transfer-gap/verify.sh
 if [[ "$profile" == --full ]]; then
+  timed ./field-code/verify.sh
   timed "$scratch/small-four-and" 6 --five-early
   timed python3 -B verify_morse.py
   timed python3 -B verify_pstar_suffix.py
@@ -143,7 +147,8 @@ for name in Slack AffineRestriction TwoHighEscape Mul5Ledger Mul5RestrictionRedu
 done
 compile "$source_dir/UpstreamAxioms.lean"
 if [[ "$profile" == --full ]]; then
-  timed lake build +UnrestrictedBooleanMul.N4.Main
+  timed lake build +UnrestrictedBooleanMul.N4.Main +UnrestrictedBooleanMul.N5.PrefixState
+  compile "$source_dir/UpstreamCapacity.lean"
   compile "$source_dir/Mul5Range.lean"
 fi
 python3 -B "$source_dir/check_axioms.py" "$scratch/axioms.log" "$profile"

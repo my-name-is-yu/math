@@ -55,6 +55,9 @@ CORE = {
     )),
 }
 FULL = {
+    N5 + "capacity_obstruction",
+    N5 + "no_twelve_decomposable_span",
+    N5 + "no_all_quadratic_circuit_le_twelve",
     ROOT + "N4.mul_four_lower",
     ROOT + "N4.mc_mul_four",
     LOCAL + "mul_five_ge_eleven",

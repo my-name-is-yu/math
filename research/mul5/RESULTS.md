@@ -229,3 +229,18 @@ for n in 4 5 6; do /tmp/mul5-small-four-and "$n"; done
 - 任意次元の fresh-pair 転送を `EightInputLifts.FreshPairs.transfer` で検査した。全ての二次出力を一つの同コストのアフィン積回路へ移す。公理は `[propext, Classical.choice, Quot.sound]`。先頭3ゲートの依存が作る余次元2以下の制限は `FirstThree.dependent_first_three_of_relation`。上流Morseの依存はない。
 - GF(16) 乗算の下位3ビットの一般値8と、完全4ビットの一般値9が計算支援証明の帰結。上界は全256入力のLean宣言。最後の列を消す4→3の帰着 `EightInputLifts.Projection.field_drop_last` はL。一般8下界のスケジュール帰着はPのまま。単独 draft PR #9 を作成し、クリーンCIで一括コマンドを実行中。
 - Mul₅ の仮想11 AND回路の最終出力列に新たな必要条件を得た。511非零列のうち66列では、1出力方向を落とした目標を2変数減らすと二次次元が8から6になり、なお完全 GF(16) 乗算が回収できる。GF(16) の上記下界と制限補題に依存する排除。次は他の終端列まで拡張できるかを、既知の小入力下界と集団として照合する。
+
+### 2026-11-29 07:25 JST
+
+- ランク1の量的転送を Lean で完了。実際の2因子が両方とも二次以下で積が高次になるゲートの個数を b とする。`EightInputLifts.RankOneBudget.low_birth_bound` は非零ランク1の k AND から全二次出力に対する共通の k+b−2 アフィン積を与える。`transfer_of_two_low_births` は b≤2 の同コスト転送。`high_count_bound` と `two_high_gates_transfer` は高次出力の個数だけから使える系。重みの3宣言を含む8定理は全て `[propext, Classical.choice, Quot.sound]`。独立セッションが空ディレクトリから3ファイルを3.5秒で再ビルドした。
+- `./research/mul5/rank-one-budget/verify.sh`。全64入力の二階差分と Möbius 変換の両方で b=3、ρ=1。全1,024候補ワイヤ空間の独立な下界再生は18秒。したがって k=6, b=3 で上界7が鋭い。自己完結の [draft PR #10](https://github.com/my-name-is-yu/math/pull/10) は push と PR の CI とも成功。8入力の [draft PR #9](https://github.com/my-name-is-yu/math/pull/9) は初版で両 CI が成功し、検査コマンドの終了値の伝播を明示した更新を送った。
+- `python3 -B research/mul5/verify_field32_code.py` 約0.7秒。GF(32) へ射影すると非零な31成分がすべて極化ランク10。全1,024入力の13積と、距離5以上の二元 [12,5] 符号候補0件を別々に確認。全二次コスト13の独立な符号証明により、ランク1の11 ANDで b≥4、12 ANDで b≥3。符号の正規化を Lean へ移す作業を開始。上流の一般12排除を仮定しない。
+- 11 ANDの最終列66本の障害を別セッションが査読。商の線形性と、制限後の6次元目標から GF(16) の4出力を回収する手順を確認。一般回路の排除は GF(16) の P 下界に条件付き。別の方針として、8次元切片全体で同じ方法が届く上限を直接数え、GF(32) の射影から追加列を検討する。
+
+
+### 2026-11-29 07:41 JST
+
+- Morse の固定コミットで `lake build +UnrestrictedBooleanMul.N5.Capacity` および `lake build +UnrestrictedBooleanMul.N5.PrefixState` が実際に成功。後者まで1,777ビルド項目。`lake env lean UpstreamCapacity.lean` で容量障害、12可分積の非存在、全二次12 AND 以下の排除の3宣言を確認。全て通常の3公理。TightCircuit/TightSuffix のビルド成功とは区別する。
+- 独立な GF(32) 符号証明を物理的な回路まで L に引き上げた。`FieldCode.no_code` は任意の12列から5つのピボットを選ぶ操作と、ソートした残り7列の全拡張を核で検査。深さ0～5の候補数 1,4,13,40,104,0。別の Python 表現での行末尾の候補数は 1,64,1400,10920,21840,0。`FieldCode.Field.pencil_bound` は31非零成分が各5アフィン積以上を要する任意入力数の5出力写像に適用可能。
+- `FieldCode.Field.polynomial_quadratic_lower`、`field_quadratic_lower`、`polynomial_rank_one_budget` は各々 `[propext, Classical.choice, Quot.sound]`。全1,024入力への結び付け、全31方向の極化、最終の不等式 k+b≥15 まで検査。完全な再現手順は `./research/mul5/field-code/verify.sh`。[draft PR #11](https://github.com/my-name-is-yu/math/pull/11) は #10 をベースにする。
+- 11 AND の最終列について、2出力定理から90本、飽和する二つの極化像の逆交代形式からさらに6本を排除。GF(16) の66本と互いに素で合計162/511、残り349本。 `python3 -B audit/verify_terminal_sets.py` と `c++ -O3 -std=c++20 verify_terminal_pencils.cpp` の独立再生に成功。計算は C、一般下界への適用は文献または GF(16) の文章帰着に条件付き。12 ANDの履歴列挙と全域SATは行っていない。
