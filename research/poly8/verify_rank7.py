@@ -229,6 +229,7 @@ def replay(path, mutation_test=False):
         coords = linear_span(basis)
         require(1 <= k <= 7 and all(0 < x < 128 for x in basis)
                 and len(set(coords)) == 1 << k, f"invalid domain at line {number}")
+        require(1 <= bound <= 7*k, f"bound outside the ambient dimension at line {number}")
         fixed = forced_forms(basis, points)
         caps = []
         for small, dual in restrictions(k):
@@ -261,6 +262,7 @@ def replay(path, mutation_test=False):
     print("descending search nodes:", dict(sorted(nodes.items())))
     print("point capacities at the final excluded budget:", dict(Counter(root_caps.values())))
     print("P7 general bilinear rank >=", levels[(1 << 128)-2])
+    return levels
 
 
 if __name__ == "__main__":

@@ -143,6 +143,8 @@ for proof in "${pair_proofs[@]}"; do
   check_drat "${proof%.drat}.cnf" "$proof"
 done
 "$py" -B verify_rank7.py proofs/rank7-restrictions.txt --self-test
+g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o "$work/quotient"
+"$py" -B verify_rect67.py "$work/quotient" "$work/profiles"
 "$py" -B transfer_rank_bounds.py
 printf 'Rank-6 certificate: %s seconds\n' "$((SECONDS-start))"
 

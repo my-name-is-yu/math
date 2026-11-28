@@ -7,7 +7,9 @@ scheme supplies the upper bound. [Rank proof](RANK.md#exact-rank-17)
 
 **The seven-term general rank lies between 20 and 22.** A standalone checker
 proves all 19-term profiles impossible, and the saved 22-product construction
-satisfies all 637 coefficient identities. [Seven-term certificate](RANK.md#seven-term-lower-bound-by-restriction-profiles)
+satisfies all 637 coefficient identities. The six-by-seven rectangular
+product needs at least 19 products, so a seven-term rank-20 construction would
+have to use distinct forms on each input. [Seven-term certificate](RANK.md#seven-term-lower-bound-by-restriction-profiles)
 
 For every positive block length $m$, the saved XOR circuits give these upper
 bounds on the total number of two-input XOR and AND gates.

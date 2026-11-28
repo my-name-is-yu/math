@@ -360,8 +360,7 @@ weaken a bound.
 | 6 | 31 | 206 |
 | 7 | 1 | 1 |
 
-All 124 hyperplanes complementary to the three rational evaluation
-cases have restricted rank at least 19. The three evaluation kernels
+All 124 hyperplanes defined by non-evaluation forms have restricted rank at least 19. The three evaluation kernels
 have rank at least 18. At budget 19 the point capacities on either
 input are therefore zero at 124 forms and one at three forms. Their
 sum is three. This rules out every 19-term profile, before any pairing
@@ -373,4 +372,64 @@ and uses no external rank table.
 cd research/poly8
 python3 -B verify_rank7.py proofs/rank7-restrictions.txt --self-test
 python3 -B verify.py --self-test nist7.txt
+```
+
+Applying the same two-place restriction to $P_8$ and the verified seven-term lower bound gives $R(P_8)\ge22$. The left restriction at zero and the right restriction at infinity discard two independent evaluation products and leave an isomorphic copy of $P_7$. The elementary identities for both restrictions are checked by `transfer_rank_bounds.py`.
+
+## Six by seven and the form of a twenty-term algorithm
+
+For the ordinary rectangular product on six left and seven right coefficients
+the general rank is at least 19. The proof uses the following checks.
+
+1. Embed the six-dimensional left input into $P_7$ by $a\\mapsto xa$.
+   Multiplication by $x$ on the output is injective, so the seven-term
+   certificate supplies lower bounds for restrictions of this rectangle.
+2. For 67 additional representatives compute the actual output span $H$
+   after restriction and partition all rank-one matrices by their coset
+   modulo $H$. To test budget $r$, set $s=r-\\dim H$. An independent family
+   of at most $r$ rank-one matrices can be extended up to $r$ within the
+   ambient matrix space. A successful space of dimension $r$ projects onto
+   an $s$-dimensional quotient. All rank-one points in the zero coset span
+   a known space $Z$. A nonzero coset contributes at most the rank of its
+   points modulo $Z$. Among the at most $2^s-1$ nonzero cosets, at least
+   one must meet the resulting average weight. After choosing one, group
+   the remaining cosets in pairs modulo that direction and add their
+   weights as upper bounds. For two remaining dimensions the cosets are
+   $a,b,a+b$ and the checker tries their two heaviest occupied members.
+   Each possible terminal span is tested by Gaussian elimination on its
+   actual matrices. This strengthens the lower bound on 360 domains.
+3. At budget 18 the left forms at the three evaluation points have
+   capacity two and the other 60 forms have capacity one. Basis exchange
+   fixes the three evaluation products. Reversal and translation permute
+   all subsets of evaluation points of the same size, as checked in the
+   replay. Independent ascending and descending enumerations give 2,108
+   profiles with no repeated evaluation and 265 with one. There are zero
+   with two or three. The descending verifier checks 215,410,896 nodes.
+4. Suppose a left subspace $D$ activates exactly $h=\\dim(D\\cdot V)$ terms.
+   Their restricted product matrices must form a basis for its $h$-dimensional
+   coefficient matrix space. Their output vectors must also span $D\\cdot V$
+   and form a basis there. Thus for each active left form $u$ the right form
+   $v$ satisfies $(u|_D)\\otimes v\\in H_D$, and its output belongs to
+   $D\\cdot V$. Intersect these necessary spaces for every tight $D$. If
+   $u$ occurs $j$ times, each intersection must have dimension at least
+   $j$. The independent checker tests all 127 possible right forms directly
+   against the restricted coefficient matrices. It eliminates 1,436
+   profiles on the right and 937 on the output side. The order of these
+   tests determines the counts for the two reasons.
+
+If a $P_7$ algorithm of rank 20 contains two products with the same left
+form $u$, restricting to $\\ker u$ gives at most 18 products. At an
+evaluation point this restricted tensor is the rectangular product just
+checked. Every other hyperplane also has rank at least 19. Thus the left
+forms are pairwise distinct. The same argument applies independently to
+the right. More generally, in the span of a rank-20 product basis any two
+independent rank-one matrices can be included by basis exchange. Therefore
+the *entire set* of its rank-one points projects injectively to each input
+factor.
+
+```sh
+cd research/poly8
+g++ -std=c++20 -O3 -march=native rank7_quotient.cpp -o /tmp/poly7-quotient
+g++ -std=c++20 -O3 -march=native verify_profiles.cpp -o /tmp/poly7-profiles
+python3 -B verify_rect67.py /tmp/poly7-quotient /tmp/poly7-profiles
 ```

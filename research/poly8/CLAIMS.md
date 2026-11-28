@@ -17,6 +17,7 @@ Run the complete verification suite from the repository root:
 | --- | --- | --- |
 | **C** | The general bilinear rank of six-term full multiplication over F₂ is **17**. | A replay of 547 restriction-orbit proofs, independent verification of all 3,149 profiles, a missing coefficient in each of the two final orientations, and all 396 identities for the 17-product upper bound. [Exact proof](RANK.md#exact-rank-17) |
 | **C** | The general bilinear rank of seven-term full multiplication over F₂ is at least **20** and at most **22**. | Independent replay of 4,698 restriction records and 637 upper-bound identities. Run `python3 -B verify_rank7.py proofs/rank7-restrictions.txt --self-test` and `python3 -B verify.py --self-test nist7.txt` from this directory (about 6 s). [Proof and coverage](RANK.md#seven-term-lower-bound-by-restriction-profiles) |
+| **C** | The general rank of the six-by-seven full product is at least **19**. Any seven-term rank-20 algorithm has distinct left forms and distinct right forms. | The rectangular certificate checks 67 quotient exclusions, the coverage of 2,373 profiles and a tight-space obstruction for each. `verify_rect67.py` took 118 s. [Proof and commands](RANK.md#six-by-seven-and-the-form-of-a-twenty-term-algorithm) |
 | **L** | For every $m>0$, $M(6m)\le17M(m)+82m-26$, $M(7m)\le22M(m)+103m-30$, and $M(8m)\le26M(m)+137m-37$. | The saved two-input XOR gate schedules and their arbitrary-length transfer. $M$ counts two-input XOR and AND with free wiring and signal reuse. [Model and comparison](LINEAR.md) |
 | **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
 | **C** | Explicit full-product circuits give $M(96)\le6,989$ and $M(128)\le11,229$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
@@ -80,7 +81,7 @@ prints its own elapsed times.
 
 The SAT proofs certify their exact CNFs. Coverage for the whole six-term
 rank calculation comes from the separate finite subspace and coefficient
-checkers. The current general rank intervals at seven and eight terms are 19–22 and 21–26, respectively.
+checkers. The current general rank intervals at seven and eight terms are 20–22 and 22–26, respectively. The eight-term lower bound follows by the two-place restriction applied to the verified seven-term lower bound.
 
 ## Prose lemmas
 
