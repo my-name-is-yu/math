@@ -67,3 +67,26 @@ python3 -B research/w-tensor/verify_moments.py
 ### 次に独立に検証できる点
 
 本題への補題15の転送と、一般の $I_k,W_d$ での上界との一致を確認した。Lean の範囲は縮約の座標計算・項消去・比較の算術。一般公式を機械検証する次の単位は、有理関数体上で対角ブロックを特殊化して非退化を示す補題。
+
+## 2026-11-29 00:07 JST · A の再査読と B の試算
+
+- **A は通過。** 下界の四箇所を再導出し、独立実装で別の厳密8・16・20項分解とランダムな有理分割を照合した。任意のランダムテンソルの対照実験では非対角が消えず、階数予算は保たれた。既知のランク7 Kronecker 平方でも、多重線形モーメントを誤って個別座標の積で代用すると非対角が非零となった。重大な誤りは見つからず、文献の適用範囲に軽微な補足が一件ある。[監査報告](AUDIT.md)
+- **B は Dicke とモード統合を優先。** 二値 Dicke 積の複素通常ランクと部分対称ランクの一致を一般に証明した。試験は4モード $D_{4,2}$ が3、7モード $D_{4,2}\otimes W_3$ が9、8モード $D_{5,2}\otimes W_3$ が11。二つの $W$ の203分割を分類し、6モードの $W\otimes(W\boxtimes W)$ に17–20の範囲を得た。旧来の4・5モード値8には先行記載がある。[Dicke](DICKE.md) · [統合](GROUPED.md)
+- **別の試算。** 係数体 $\mathbb Q,\mathbb R$ で一般の分離 $W_d$ 積の公式を達成する補間を得た。$\mathbb F_2$ の6モード二乗は9、8モードの補助問題は18。九モード三乗は23–27。複素6モードの $\mathrm{MM}_2\otimes W_3$ は19–21。最小分解には連続する非同値な8項構成がある。Lean では行列式の特殊化に着手した。[係数体](FIELDS.md) · [方法](METHOD.md) · [全候補の判定と順位](PROBES.md)
+
+追加の再実行コマンド。Python の記号検算には SymPy 1.14.0、有限体の全探索には C++20 を使った。Lean は 4.19.0 の標準配布を使う。
+
+```sh
+python3 -B research/w-tensor/audit_equations.py
+python3 -B research/w-tensor/check_grouped.py
+python3 -B research/w-tensor/dicke_audit.py
+python3 -B research/w-tensor/rational_w_upper.py
+python3 -B research/w-tensor/field_and_koszul_audit.py
+python3 -B research/w-tensor/check_mm_w_koszul.py
+python3 -B research/w-tensor/followup_examples.py
+c++ -O3 -std=c++20 -Wall -Wextra -Werror research/w-tensor/f2_w_pair_exhaustive.cc -o /tmp/w-tensor-f2-exhaustive
+/tmp/w-tensor-f2-exhaustive
+lean research/w-tensor/Specialization.lean
+```
+
+次は、混合三乗の共有ヒンジに対して消せる項数を増やせるかを調べ、別に19項以下の構成を試す。Dicke では最高重みを固定した低次数摂動の積で、一般下界と同じ項数の上界がどこまで成り立つかが残る。
