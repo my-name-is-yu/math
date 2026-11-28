@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the archived version of this artifact."
+title: "A six-input quadratic Boolean map with a one-AND transfer gap"
+type: software
+authors:
+  - name: math repository contributors
+repository-code: "https://github.com/my-name-is-yu/math"
+license: MIT
+keywords:
+  - multiplicative complexity
+  - quadratic Boolean maps
+  - XOR-AND circuits
+  - Lean
