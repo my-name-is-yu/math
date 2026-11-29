@@ -6,7 +6,7 @@ Write $W=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otim
 |---|---:|---:|---|
 | $W\otimes W$ | 6 | **8** | Chen–Friedland, Theorem 10 |
 | $I_2\otimes W\otimes W$ | 8 | **16** | Chen–Friedland posed this rank as Open Problem 16(3) |
-| $W\otimes W\otimes W$ | 9 | **20** | Chen–Friedland proved 16–20 and supplied the 20-term construction |
+| $W\otimes W\otimes W$ | 9 | **20** | Chen–Friedland proved 16–20 and supplied the 20-term construction. Zhu–Nie determined the partially symmetric rank 20 |
 
 The lower bounds 8, 16 and 20 hold over every field. The exact upper constructions have rational coefficients. Over ℂ both the eight-mode tensor and the nine-mode cube have border rank eight. Approximate decompositions with small residuals therefore cannot establish their ordinary ranks. Merging indices also changes rank. For example the fully grouped three-mode square has rank seven. [Statement audit](STATEMENTS.md) · [Literature and version history](PRIOR_WORK.md)
 
@@ -19,6 +19,8 @@ R_{\mathrm{ord}}\!\left(\bigotimes_i F_i\right)
 =R_{\mathrm{ps}}\!\left(\bigotimes_i F_i\right)
 =\prod_i c_i+\sum_i(r_i-c_i)\prod_{j\ne i}c_j .
 $$
+
+The partially symmetric value was already known for products of binary monomials (Zhu–Nie, Theorem 8.1 of the companion manuscript), and Behr's Theorem 5.2 gives the partially symmetric lower bound for two complex binary forms. What is new here is the lower bound for ordinary decompositions, and hence the equality of the two ranks, for any finite family of forms. [Comparison](PRIOR_WORK.md)
 
 A partially symmetric summand repeats a vector within each form’s block of modes. The theorem constructs a decomposition of this type with the displayed length and proves that every ordinary decomposition needs at least this many terms. For $W$, the pair $(c,r)$ is $(2,3)$, giving $2+(3-2)=3$ for one copy and $4+2+2=8$ for two. The balanced Dicke tensor of degree four and weight two has $(c,r)=(3,3)$ and rank three. [Definitions and component checks](STATEMENTS.md) · [Lean theorem](lean/BinaryAssembly.lean)
 

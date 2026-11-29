@@ -19,7 +19,7 @@ h = pq              h_R = (p+a)(q+d)    h_T = (p+b)(q+c)
 R = h+h_R           T = h+h_T
 ```
 
-The outputs are **(P, Q₀, R, T+u)**. These six products compute them, so M ≤ 6. The gates h, h_R and h_T have degree four, but their parts of degree three and four coincide and cancel in R and T. All four outputs are quadratic:
+The outputs are **(P, Q₀, R, T+u)**. These six products compute them, so M ≤ 6. The gates h, h_R and h_T have degree four, but their parts of degree three and four coincide and cancel in R and T. The same mechanism, several high-degree gates sharing one high part, drives Obuchi's earlier example, where three cubic gates share their cubic part ([Obuchi 2026a](https://doi.org/10.5281/zenodo.24525440)). All four outputs are quadratic:
 
 ```text
 P    = ac + bd + cd
@@ -40,7 +40,7 @@ Our first example, a five-output map on six inputs, has the same values, M = 6 a
 |---|---|---|
 | Four-output map: M = 6, Q = 7 | C. Both circuits and the high-degree cancellation are also L. | [four-output-gap](four-output-gap/CLAIMS.md) |
 | Five-output map: M = 6, Q = 7 | L in the circuit model, and C independently | [transfer-gap](transfer-gap/CLAIMS.md) |
-| A quadratic circuit can be flattened to the same number of affine products, for any number of inputs | L | `Semantic.flatten`, [seven-input-lifts](seven-input-lifts/CLAIMS.md) |
+| A quadratic circuit can be flattened to the same number of affine products, for any number of inputs. Not new: Boyar–Find note that the two conventions give the same minimum, and Obuchi 2026a, §6 proves it for any number of inputs. Formalized here. | L | `Semantic.flatten`, [seven-input-lifts](seven-input-lifts/CLAIMS.md) |
 | k disjoint copies of the five-output map: M ≤ 6k and Q = 7k, so the difference is at least k | L (`FiveBlock.quantitative_gap`) | [direct/kernel](transfer-followup/direct/kernel/README.md) |
 | Circuits of high-degree rank one: all quadratic outputs can be computed with k+b−2 affine products, where b counts the gates that create high degree from two quadratic factors | L | [rank-one-budget](rank-one-budget/CLAIMS.md) |
 | Every quadratic map with three independent outputs on six inputs has M = Q | C | [triple-transfer](triple-transfer/CLAIMS.md) |

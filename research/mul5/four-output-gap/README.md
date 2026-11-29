@@ -14,7 +14,7 @@ p = P+e             q = Q+f
 
 The three remaining products are $h=pq$, $h_R=(p+a)(q+d)$ and $h_T=(p+b)(q+c)$. Put $R=h+h_R$ and $T=h+h_T$. The four-output counterexample is **$(P,Q,R,T+u)$**.
 
-To see the cancellation, expand $P=ac+bd+cd$ and $Q=ab+cd$. In $R=pd+aq+ad$, the two copies of $acd$ cancel. In $T=pc+bq+bc$, the two copies of $bcd$ cancel. Thus the three high gates have the same part of degree at least three, including $abcd$. A quadratic circuit can compute the same outputs using the three initial products and four more, because
+To see the cancellation, expand $P=ac+bd+cd$ and $Q=ab+cd$. In $R=pd+aq+ad$, the two copies of $acd$ cancel. In $T=pc+bq+bc$, the two copies of $bcd$ cancel. Thus the three high gates have the same part of degree at least three, including $abcd$. Cancelling a shared high part in this way is also how Obuchi's earlier five-output example saves its AND gate ([doi:10.5281/zenodo.24525440](https://doi.org/10.5281/zenodo.24525440)). A quadratic circuit can compute the same outputs using the three initial products and four more, because
 
 $$R=w+a(c+f)+de,\qquad T+u=v+bf+c(a+b+e).$$
 

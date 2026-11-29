@@ -22,7 +22,7 @@ The counterexample can be checked in about ten seconds with Python alone:
 
 ### 2. Ordinary tensor rank of products of W tensors and of binary forms
 
-With every tensor mode kept separate, **R(W⊗W) = 8, R(I₂⊗W⊗W) = 16 and R(W⊗W⊗W) = 20** in characteristic zero, and the three lower bounds hold over every field (Lean). The second value was posed by Chen and Friedland as an open problem, and they bounded the third between 16 and 20. More generally, for products of nonzero binary forms over an algebraically closed field of characteristic zero, the ordinary rank equals the partially symmetric rank and is given by an explicit formula (Lean). The lower-bound argument adapts the moment method of Zhu and Nie.
+With every tensor mode kept separate, **R(W⊗W) = 8, R(I₂⊗W⊗W) = 16 and R(W⊗W⊗W) = 20** in characteristic zero, and the three lower bounds hold over every field (Lean). The first value is known (Christandl–Jensen–Zuiddam and Chen–Friedland) and is reproduced in Lean. The second was posed by Chen and Friedland as an open problem, and they bounded the third between 16 and 20. Zhu and Nie had determined the partially symmetric value 20 of the third, where each block reuses one vector. More generally, for products of nonzero binary forms over an algebraically closed field of characteristic zero, the ordinary rank equals the partially symmetric rank and is given by an explicit formula (Lean). The partially symmetric formula was previously known for monomials. The lower-bound argument adapts the moment method of Zhu and Nie.
 
 [Unit README](research/w-tensor/README.md) · [What the Lean statements say](research/w-tensor/STATEMENTS.md)
 
