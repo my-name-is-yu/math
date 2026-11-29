@@ -20,9 +20,14 @@ Jeon, Baek and Kim (2024) also publish concrete circuits for cryptographic S-box
 
 None of the inspected primary works gives a strict separation for a quadratic Boolean map. The search cannot certify priority or exclude relevant uninspected work.
 
+## Found after publication
+
+- Y. Obuchi, *Six AND Gates Beat Seven: A Counterexample to Quadratic-Circuit Optimality over F2*, research note, Zenodo, registered 2026-11-25 ([doi:10.5281/zenodo.24525440](https://doi.org/10.5281/zenodo.24525440)). A five-output map on six inputs with MC = 6 and qMC = 7, with a written proof and an exhaustive verifier on 2026-11-25 and a Lean formalization added on 2026-11-26. This is the first explicit separation we know of. It precedes our examples, which were found independently. The two five-output maps are not equivalent under invertible linear substitution of the inputs.
+- Y. Obuchi, *Bilinear Maps in Fewer AND Gates than Rank*, research note, Zenodo, registered 2026-11-26 ([doi:10.5281/zenodo.24560511](https://doi.org/10.5281/zenodo.24560511)). Every bilinear map in dimension 4^N has a two-layer circuit with 2·12^N AND gates, and by counting, almost every such map with N ≥ 9 has qMC/MC ≥ n^0.2075/12. The gap is not attained by an explicit map.
+
 ## A general bound with an output-dependent factor (P)
 
-Let M be the unrestricted AND count and d the dimension of the output span modulo affine functions. Choose d basis outputs and partition these into pairs and a possible singleton. Each projection can be computed by the original circuit using at most M ANDs. By Mirwald–Schnorr's one- and two-output theorems, each projection has an affine-product implementation costing at most M. Concatenate these implementations and reconstruct every original output with free affine corrections. Thus Q ≤ ceil(d/2) M. Here d=0 gives Q=M=0. This is a direct corollary. Our primary-source search did not identify a bound Q ≤ c M with c independent of the input and output dimensions. [Mirwald and Schnorr, Theorems 3.5 and 4.6](https://doi.org/10.1016/0304-3975(92)90235-8)
+Let M be the unrestricted AND count and d the dimension of the output span modulo affine functions. Choose d basis outputs and partition these into pairs and a possible singleton. Each projection can be computed by the original circuit using at most M ANDs. By Mirwald–Schnorr's one- and two-output theorems, each projection has an affine-product implementation costing at most M. Concatenate these implementations and reconstruct every original output with free affine corrections. Thus Q ≤ ceil(d/2) M. Here d=0 gives Q=M=0. This is a direct corollary. Our primary-source search did not identify a bound Q ≤ c M with c independent of the input and output dimensions. Obuchi's bilinear note, found later, shows that no such constant exists. [Mirwald and Schnorr, Theorems 3.5 and 4.6](https://doi.org/10.1016/0304-3975(92)90235-8)
 
 ## Direct sums
 

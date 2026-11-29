@@ -5,7 +5,7 @@ In an XOR–AND circuit over F₂, XOR gates and constants are free and only AND
 - **M** for the least number of AND gates in an unrestricted circuit, and
 - **Q** for the least number when every gate must compute a function of degree at most two (a *quadratic circuit*).
 
-Mirwald and Schnorr proved M = Q for one and for two outputs. Boyar and Find record the general case as open: "It is still not known whether this is true for (n, m)-functions in general." This unit gives a negative answer and studies how large the difference can be. [Mirwald–Schnorr](https://doi.org/10.1016/0304-3975(92)90235-8) · [Boyar–Find, §4](https://arxiv.org/abs/1407.6169)
+Mirwald and Schnorr proved M = Q for one and for two outputs. Boyar and Find record the general case as open: "It is still not known whether this is true for (n, m)-functions in general." Y. Obuchi gave the first negative answer, a five-output map on six inputs with M = 6 and Q = 7 ([Obuchi 2026a](https://doi.org/10.5281/zenodo.24525440), 2026-11-25). This unit found a different example independently and studies where and by how much the two values differ. [Mirwald–Schnorr](https://doi.org/10.1016/0304-3975(92)90235-8) · [Boyar–Find, §4](https://arxiv.org/abs/1407.6169)
 
 ## The counterexample
 
@@ -30,7 +30,7 @@ T+u  = ac + ad + bc + bf + cd + ce
 
 **M = 6 and Q = 7.** No six products of affine functions span these four forms, and a quadratic circuit can always be rewritten as the same number of affine products. [Construction, proof and checkers](four-output-gap/README.md)
 
-An earlier five-output map on six inputs has the same values, M = 6 and Q = 7. For that map both exact values are proved in Lean in a circuit model. [Five-output example](transfer-gap/README.md)
+Our first example, a five-output map on six inputs, has the same values, M = 6 and Q = 7. For that map both exact values are proved in Lean in a circuit model. It is not equivalent to Obuchi's five-output map under invertible linear substitution of the inputs: its nonzero quadratic forms have alternating ranks 2 and 4 only, while Obuchi's include rank 6. [Five-output example](transfer-gap/README.md)
 
 ## Results and how each is verified
 
@@ -56,7 +56,7 @@ The complete register, including the finite checks behind each row, is [CLAIMS.m
 
 ## Open questions
 
-- **How large can Q/M be?** The examples here give 7/6. The direct sums keep the ratio at 7/6 while the difference grows. No upper bound independent of the high-degree rank is known to us.
+- **How large can Q/M be?** The explicit examples here give 7/6, and the direct sums keep the ratio at 7/6 while the difference grows. Obuchi shows by counting that for almost every bilinear map in dimension n = 4^N with N ≥ 9 the ratio is at least n^0.2075/12 ([Obuchi 2026b](https://doi.org/10.5281/zenodo.24560511), 2026-11-26), so Q/M is unbounded. No explicit family with a ratio above 7/6 is known to us.
 - **Three outputs.** Transfer holds for one and two outputs and fails for four. For three outputs no gap exists on up to seven inputs, and the general case is open.
 - **Five-term binary polynomial multiplication (Mul₅).** See below.
 
@@ -108,6 +108,6 @@ Two further commands cover results that the main suite does not run:
 
 The definitions of quadratic circuits and the open question follow Boyar and Find. The transfer theorems for one and two quadratic forms are due to Mirwald and Schnorr. The 13-gate circuit for Mul₅, the Boolean ANF library, the basic circuit and restriction types and the lower bound for Mul₄ are taken from Morse's code at a pinned commit. [Morse, pinned source](https://github.com/GregoryMorse/unrestricted-boolean-mul/tree/68dede67a4fdc23325bb0a6ecafb084777d4cefe) · [Literature notes](transfer-followup/LITERATURE.md)
 
-An independently found five-output example on six inputs, also with six versus seven AND gates and a Lean proof, was published on 2026-11-25 (Y. Obuchi, "Six AND Gates Beat Seven", [doi:10.5281/zenodo.24525440](https://doi.org/10.5281/zenodo.24525440)). The four-output map, the check of all three-output projections and the k-copy amplification in this unit go beyond that note. Magnus Find's doctoral thesis could not be consulted.
+The first explicit separation between M and Q is Y. Obuchi's five-output example on six inputs, also with six versus seven AND gates, published on 2026-11-25 ("Six AND Gates Beat Seven", [doi:10.5281/zenodo.24525440](https://doi.org/10.5281/zenodo.24525440); its Lean formalization was added on 2026-11-26). We learned of it after publishing; our examples were found without knowledge of it. A follow-up note proves a polynomial gap for almost every bilinear map, without an explicit map ("Bilinear Maps in Fewer AND Gates than Rank", [doi:10.5281/zenodo.24560511](https://doi.org/10.5281/zenodo.24560511)). The four-output map, the three-output transfer results, the minimal budget of six and the high-degree rank bounds in this unit are not in those notes. Magnus Find's doctoral thesis could not be consulted.
 
 AI was used to derive these results, write the proofs and implement the checkers. The work has not undergone human peer review. [MIT License](LICENSE) · [Upstream license](LICENSE-MORSE) · [Citation metadata](../../CITATION.cff)
