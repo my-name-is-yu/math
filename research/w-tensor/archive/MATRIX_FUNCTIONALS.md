@@ -1,5 +1,7 @@
 # Matrix hyperplanes and a small test case
 
+**Historical research record.** This note preserves an earlier stage of the work. See the [current claim register](../CLAIMS.md) for theorem statements and verification levels.
+
 For a decomposition of $I_2\otimes T$ with pure tails $X_\nu$, every linear functional $\phi$ on the $2\times2$ matrix space gives
 $$
 \sum_\nu\phi(M_\nu)X_\nu=\phi(I_2)T.

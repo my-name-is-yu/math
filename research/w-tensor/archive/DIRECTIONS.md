@@ -1,6 +1,8 @@
 # Direction counts and shared structure in eight-term contractions
 
-Write $T=W\otimes W$, which has six modes and $R(T)=8$. This follows from the eight-term certificate and the $k=1$ case of [the lower bound](LOWER_BOUND.md). Assume $U$ has a decomposition with $r\le15$ nonzero terms
+**Historical research record.** This note preserves an earlier stage of the work. See the [current claim register](../CLAIMS.md) for theorem statements and verification levels.
+
+Write $T=W\otimes W$, which has six modes and $R(T)=8$. This follows from the eight-term certificate and the $k=1$ case of [the lower bound](../LOWER_BOUND.md). Assume $U$ has a decomposition with $r\le15$ nonzero terms
 
 $$
 U=\sum_{\nu=1}^r a_\nu\otimes b_\nu\otimes x_\nu,
@@ -26,7 +28,7 @@ The lower bound limits the count search to $r=15$. By relabeling rows and column
 
 - **$3\times3$.** The sum of the six off-diagonal $s_{ij}$ equals $3r-\sum_i n_{ii}\le45$. It must be at least 48. This also rules out any partial exceptional matching.
 - **$3\times4$.** On the unmatched column, $2(15-c_4)=\sum_i s_{i4}\ge24$, so $c_4\le3$. For each paired column $j\le3$, $\sum_{i\ne j}s_{ij}=15+r_j-c_j-n_{jj}\ge16$. Summing gives $c_4-\sum_i n_{ii}\ge3$. Consequently $c_4=3$, all diagonal cells vanish, $c_i=r_i-1$, and all nine nonexceptional counts are exactly 8. The equations now give $n_{i4}=r_i-4$ and $n_{ij}=r_i+r_j-8$ for $i\ne j\le3$. The sum in row $i$ is $2r_i-5$, so all $r_i=5$. The paired-column entries are 2 off the diagonal, and $n_{i4}=1$. Each diagonal pair has $s_{ii}=6$, so all three exceptional pairs must be genuine.
-- **$4\times4$.** The integer enumeration gives 971 tables up to simultaneous row-and-column permutations after aligning the exceptional matching. Each one has at least three off-diagonal contractions of size 8. The same table can encode different choices of artificial alignment when the actual matching is partial. The [enumerator](count_directions.py) uses integer multiplicities only.
+- **$4\times4$.** The integer enumeration gives 971 tables up to simultaneous row-and-column permutations after aligning the exceptional matching. Each one has at least three off-diagonal contractions of size 8. The same table can encode different choices of artificial alignment when the actual matching is partial. The [enumerator](../count_directions.py) uses integer multiplicities only.
 
 ## What a common eight-term support implies
 
@@ -55,8 +57,8 @@ $$
 
 For $\mu\ne0$ the surviving directions in the pair lie on the graph of a projectivity fixing $[e_0]$. For $\mu=0$ they lie on the union where one of the two directions is $[e_0]$. If two normalized eight-term contractions share such a pivot and their common tails surviving its $F$-contraction span three dimensions in $C,D$, both supports must satisfy the *same* equation. A non-special direction in a $W$ mode has multiplicity at most two in each eight-term support, since the invertible contraction killing that direction leaves a five-mode tensor of rank 6 by the matrix pencil.
 
-The $r=15,k=2$ comparison also gives tangent planes with an identity mode retained. In the notation of [the lower bound](LOWER_BOUND.md), let $V\subset A\otimes C\otimes D$ be the six-dimensional span after the $F$-contraction. Under the quotient by $A\otimes L$, its image $K\subset A\otimes((C\otimes D)/L)$ has dimension 2. The projections of the surviving pure terms span $K$. The $A$-factors of those with nonzero projection must span $A$. Otherwise project $A$ by their proper span. All remaining projective $C,D$ pairs in $L$ are proportional to $e_0\otimes e_0$, so the projected pure terms could not span the image of $A\otimes L$.
+The $r=15,k=2$ comparison also gives tangent planes with an identity mode retained. In the notation of [the lower bound](../LOWER_BOUND.md), let $V\subset A\otimes C\otimes D$ be the six-dimensional span after the $F$-contraction. Under the quotient by $A\otimes L$, its image $K\subset A\otimes((C\otimes D)/L)$ has dimension 2. The projections of the surviving pure terms span $K$. The $A$-factors of those with nonzero projection must span $A$. Otherwise project $A$ by their proper span. All remaining projective $C,D$ pairs in $L$ are proportional to $e_0\otimes e_0$, so the projected pure terms could not span the image of $A\otimes L$.
 
 Choose two projected products $a_1\otimes d_1,a_2\otimes d_2$ with independent $a_1,a_2$; they form a basis of $K$. If $d_1,d_2$ are proportional, $V=A\otimes L'$ for a three-dimensional $L'$ containing $L$. Otherwise the only nonzero pure directions in $K$ are the two basis directions. Each corresponds to a plane $L_i'$ containing $L$, and any surviving term on a different $A$-direction must have $C,D$ both proportional to $e_0$. The same argument works with $A,B$ exchanged. It relates surviving tails to the occupied identity directions using their coordinates over $\mathbb C$.
 
-The zero-support comparison in [ZERO_SUPPORTS.md](ZERO_SUPPORTS.md) excludes the $3\times4$ table and 79 of the 971 $4\times4$ tables. The separate [moment proof](EXACT_RANK.md) settles the rank for all direction counts.
+The zero-support comparison in [ZERO_SUPPORTS.md](ZERO_SUPPORTS.md) excludes the $3\times4$ table and 79 of the 971 $4\times4$ tables. The separate [moment proof](../EXACT_RANK.md) settles the rank for all direction counts.

@@ -13,7 +13,7 @@ The cubic cases have Lean-checked lower bounds over every field and exact ranks 
 
 ## Multilinear moments of an arbitrary decomposition
 
-Suppose there is a decomposition of length $r$. Write the vectors in the identity modes as $u_\nu,v_\nu\in\mathbb C^k$. In each individual binary mode, use a shear sending $e_0\mapsto e_0$, $e_1\mapsto e_1+\gamma e_0$. Choose $\gamma$ in that mode so that every transformed factor has nonzero $e_0$ coefficient. There are finitely many forbidden values. Absorb these coefficients into a scalar $w_\nu$ for each term. Its remaining normalized factors then have the form $e_0+\xi_{\nu,a}e_1$, one coordinate $\xi_{\nu,a}$ for each binary mode $a$. The transformed $W_{d_i}$ is $W_{d_i}+g_i e_0^{\otimes d_i}$, where $g_i$ is the sum of the shears in that block.
+Take any finite decomposition, discard its zero summands, and let $r$ be the number of remaining terms. A lower bound for $r$ also bounds the original length. Every remaining local factor is nonzero. Write the vectors in the identity modes as $u_\nu,v_\nu\in\mathbb C^k$. In each individual binary mode, use a shear sending $e_0\mapsto e_0$, $e_1\mapsto e_1+\gamma e_0$. Choose $\gamma$ in that mode so that every transformed factor has nonzero $e_0$ coefficient. There are finitely many forbidden values. Absorb these coefficients into a scalar $w_\nu$ for each term. Its remaining normalized factors then have the form $e_0+\xi_{\nu,a}e_1$, one coordinate $\xi_{\nu,a}$ for each binary mode $a$. The transformed $W_{d_i}$ is $W_{d_i}+g_i e_0^{\otimes d_i}$, where $g_i$ is the sum of the shears in that block.
 
 Use different variables for the modes of block $i$: $x_i,y_i$ and $z_{i,a}$ for $1\le a\le d_i-2$. Write $\xi_\nu$ for the full coordinate tuple of term $\nu$. For any function defined at those tuples put
 
@@ -71,7 +71,7 @@ Every diagonal block is thus invertible in the same field. Hence $G$ has rank $k
 
 ## Matching upper bound
 
-For $d_i\ge3$ the upper bound for the $W$ blocks is the construction of Canino–Casarotti–Santarsiero, and $I_k$ contributes $k$ terms. Here is a finite-character certificate that also covers all $d_i=2$ cases. It is the $b_i=1$ specialization of the character construction in Zhu–Nie, Proposition 8.2. [Canino–Casarotti–Santarsiero, Theorem 1.1](https://arxiv.org/abs/2512.05828) · [Zhu–Nie, Proposition 8.2](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/main.pdf)
+For $m\ge2$ and all $d_i\ge3$, the upper bound for the $W$ blocks is the construction of Canino–Casarotti–Santarsiero, and $I_k$ contributes $k$ terms. Here is a finite-character certificate that also covers all $d_i=2$ cases. It is the $b_i=1$ specialization of the character construction in Zhu–Nie, Proposition 8.2. [Canino–Casarotti–Santarsiero, Theorem 1.1](https://arxiv.org/abs/2512.05828) · [Zhu–Nie, Proposition 8.2](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/main.pdf)
 
 Write $\delta_i=d_i-2$, $D=2+\sum_i\delta_i$, and $\zeta$ for a primitive $2D$-th root of unity. For signs $\varepsilon\in\{\pm1\}^m$ with $\varepsilon_1=1$, choose $p\in\{0,1\}$ by $(-1)^p=\prod_i\varepsilon_i^{\delta_i}$. For $0\le j<D$ set $\theta_i=\varepsilon_i\zeta^{p+2j}$. Use the $N=2^{m-1}D$ pure tensors
 

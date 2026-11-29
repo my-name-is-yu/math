@@ -1,28 +1,48 @@
-# Ordinary ranks of separate-mode W tensors
+# Ordinary tensor rank of products of binary forms
 
-The ordinary tensor ranks over the complex numbers are
+Write $W=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1$ and $I_2=e_0\otimes e_0+e_1\otimes e_1$. Ordinary rank counts the fewest pure tensors in an exact sum. Each summand may use a different vector in **every original mode**.
 
-| Tensor | Separate modes | Rank |
-|---|---:|---:|
-| $W_3\otimes W_3$ | 6 | 8 |
-| $I_2\otimes W_3\otimes W_3$ | 8 | 16 |
-| $W_3\otimes W_3\otimes W_3$ | 9 | 20 |
+| Tensor | Independent binary modes | Ordinary rank in characteristic zero | What was known over ℂ |
+|---|---:|---:|---|
+| $W\otimes W$ | 6 | **8** | Chen–Friedland, Theorem 10 |
+| $I_2\otimes W\otimes W$ | 8 | **16** | Chen–Friedland posed this rank as Open Problem 16(3) |
+| $W\otimes W\otimes W$ | 9 | **20** | Chen–Friedland proved 16–20 and supplied the 20-term construction |
 
-The Lean kernel checks the lower bounds over **every field** and the exact ranks over **every field of characteristic zero**. Separate rational coefficient tables are checked by an independent Python verifier. The rank is the minimum length of a sum of elementary tensors with one vector for each original mode. The [Lean definition](research/w-tensor/lean/OrdinaryRank.lean) proves that this minimum exists for finite-dimensional tensors with at least one mode.
+The lower bounds 8, 16 and 20 hold over every field. The exact upper constructions have rational coefficients. Over ℂ both the eight-mode tensor and the nine-mode cube have border rank eight. Approximate decompositions with small residuals therefore cannot establish their ordinary ranks. Merging indices also changes rank. For example the fully grouped three-mode square has rank seven. [Statement audit](research/w-tensor/STATEMENTS.md) · [Literature and version history](research/w-tensor/PRIOR_WORK.md)
 
-The middle value answers Chen–Friedland's Open Problem 16(3). Their Lemma 15 then gives a nine-mode lower bound of 17. Here the formal proof gives the nine-mode lower bound of 20 directly. [Chen–Friedland, arXiv:1708.08578v2](https://arxiv.org/abs/1708.08578v2)
+## General theorem
 
-For every finite nonempty family of nonzero binary forms of positive degrees over an algebraically closed field of characteristic zero, the Lean kernel proves
-\[
-R_{\rm ord}\!\left(\bigotimes_i F_i\right)
-=R_{\rm ps}\!\left(\bigotimes_i F_i\right)
+Let $F_i$ be a finite, nonempty family of nonzero binary forms of positive degree over an algebraically closed field of characteristic zero. Write $c_i$ for the least degree of a nonzero homogeneous apolar relation and $r_i$ for the symmetric rank of $F_i$. Then
+
+$$
+R_{\mathrm{ord}}\!\left(\bigotimes_i F_i\right)
+=R_{\mathrm{ps}}\!\left(\bigotimes_i F_i\right)
 =\prod_i c_i+\sum_i(r_i-c_i)\prod_{j\ne i}c_j .
-\]
-Here $c_i$ is the least homogeneous apolar degree and $r_i$ is the symmetric rank of $F_i$. A partially symmetric summand repeats one vector in every slot of a form. An ordinary summand permits independent vectors in those slots. [Formal statement](research/w-tensor/lean/BinaryAssembly.lean) · [Proof and scope](research/w-tensor/BINARY_FIBER_POINTS.md) · [Verification levels](research/w-tensor/CLAIMS.md)
+$$
+
+A partially symmetric summand repeats a vector within each form’s block of modes. The theorem constructs a decomposition of this type with the displayed length and proves that every ordinary decomposition needs at least this many terms. For $W$, the pair $(c,r)$ is $(2,3)$, giving $2+(3-2)=3$ for one copy and $4+2+2=8$ for two. The balanced Dicke tensor of degree four and weight two has $(c,r)=(3,3)$ and rank three. [Definitions and component checks](research/w-tensor/STATEMENTS.md) · [Lean theorem](research/w-tensor/lean/BinaryAssembly.lean)
+
+Zhu–Nie use moments of one vector per symmetric block to prove a partially symmetric lower bound. We take their weighted evaluation and diagonal specialization argument and put the left and right tests on different original modes. This makes the polynomial moment identities valid for unrelated vectors within a block. Each summand still contributes a matrix of rank at most one. The nine-page author version and the sixteen-page companion manuscript have different theorem numbers. [Version-specific comparison](research/w-tensor/PRIOR_WORK.md) · [Derivation](research/w-tensor/LOWER_RECHECK.md)
+
+## What to verify
+
+| Evidence | Claims and scope |
+|---|---|
+| **L · Lean kernel** | The three exact ranks in the table, their field-independent lower bounds, and the general equality under its stated hypotheses. |
+| **C · Exact finite check** | The rational decompositions of lengths 8, 16 and 20 match all 64, 256 and 512 entries. This independently verifies their upper bounds. |
+| **P · Written proof** | The general identity-factor argument, the grouped-mode deductions, the deductions giving ranks 9 and 18 over $\mathbb F_2$, and the interval 19–21 for $\mathrm{MM}_2\otimes W$ have written steps. These full deductions await formal verification. Their individual coefficient checks, enumerations and formal lemmas carry the C or L labels specified in the register. |
+
+The [claim register](research/w-tensor/CLAIMS.md) lists the exact scope of each check. For the lower bound, read the [independent derivation](research/w-tensor/LOWER_RECHECK.md) alongside the [original proof](research/w-tensor/EXACT_RANK.md). It explains which moments are supplied by ordinary tensor coordinates and why each diagonal block is invertible. The [dated notebook](research/w-tensor/archive/RESULTS.md) preserves the earlier direction counts and support cases.
 
 ## Reproduce
 
-Install Elan, Git, Bash, Python 3.12, and a C++20 compiler. Run these commands from a checkout.
+Use a checkout of the `research/w-tensor-rank` branch (PR #2) or the revision you intend to cite. From its repository root, this quick check uses Python’s standard library to compare every entry of the three explicit rational decompositions.
+
+```sh
+python3 -B research/w-tensor/check_upper_certificates.py
+```
+
+For the full suite install Elan, Git, Bash, Python 3.12 and a C++20 compiler, then run
 
 ```sh
 python3 -m venv .venv
@@ -31,28 +51,8 @@ python -m pip install -r requirements.txt
 ./verify
 ```
 
-The first run fetches and builds the locked Lean dependencies. The [toolchain file](lean-toolchain) selects Lean 4.19.0 and the [manifest](lake-manifest.json) pins Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b` and all transitive dependencies. Mathlib uses Apache 2.0. The new symbolic discriminant check uses python-flint 0.8.0, whose distribution includes its MIT license and the notices for its bundled numerical libraries. [Pinned python-flint source](https://github.com/flintlib/python-flint/tree/4920921499af6a70c70b8465f65f5015257b472d)
+**Observed time.** A clean arm64 macOS build with Mathlib compiled from its locked source took **48 min 53 s** for `./verify`, including **45 min 22 s** for `lake build`. The pinned toolchain installation and source downloads preceded this timing. The [axiom transcript](research/w-tensor/AXIOMS.txt) records all 142 reports.
 
-The source build requires no Mathlib binary cache. The [CI workflow](.github/workflows/verify.yml) uses the same verification command.
+Lean 4.19.0 and the Mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b` are pinned. The full command builds the modules, records their axiom dependencies and runs the exact arithmetic checkers. See the [build record](research/w-tensor/BUILD.md), [toolchain](lean-toolchain), [dependency manifest](lake-manifest.json) and [CI workflow](.github/workflows/verify.yml).
 
-See the [claims and verification levels](research/w-tensor/CLAIMS.md), [research log](research/w-tensor/RESULTS.md), and [independent review notes](research/w-tensor/FRESH_REVIEW.md). See [LICENSE](LICENSE) for the code and documentation licenses and [CITATION.cff](CITATION.cff) for citation metadata.
-
-## Relation to prior work
-
-Zhu–Nie use test functions on the points in a symmetric-block decomposition and reciprocal specialization of their moment matrices. We place the left and right tests on different original modes. The known coefficient comparison is multilinear in the original mode indices, even for a decomposition with unrelated vectors in the modes of a block. Lean uses homogeneous hinge coordinates, clears all denominators, and evaluates the polynomial blocks at specified points. It proves the resulting matrix factors through one column for each summand. [Zhu–Nie, 16-page revision at b60a62d](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/main.pdf)
-
-The nine-page author-hosted manuscript addresses the partially symmetric lower bound. The copy checked on November 28, 2026 has SHA-256 `80dc9692a85cabe629255ef48c7e73948f6702f0252d72dbf006dde0edd3f3c4`. The pinned 16-page PDF has SHA-256 `668d6d3cfa6790d3b2900ded04097b6400b58323811ee3071b361abad4eda482`. [Zhu–Nie, author-hosted manuscript](https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-paper.pdf)
-
-Chen–Friedland already prove the square rank and give the 20-term cube construction via equation (17). An upper-bound framework for products of W tensors also appears in Canino–Casarotti–Santarsiero, Theorem 1.1 and Corollary 1.2. [Chen–Friedland v2](https://arxiv.org/pdf/1708.08578v2) · [Canino–Casarotti–Santarsiero v1](https://arxiv.org/html/2512.05828v1)
-
-Behr’s two-factor result bounds the partially symmetric rank, and Zhu–Nie’s Theorem 8.1 gives partially symmetric equality for binary monomial products. The theorem above uses arbitrary binary forms and measures ordinary rank in every original binary slot. [Pinned manuscripts and theorem numbers](research/w-tensor/BINARY_EQUALITY.md)
-
-## Scope
-
-Grouped modes change the problem. The three-mode Kronecker square has rank 7, and the three-mode Kronecker cube has rank 16. The [Dicke formula](research/w-tensor/DICKE.md), [nine-slot grouping table](research/w-tensor/CUBE_GROUPING.md), and [binary-form product bounds](research/w-tensor/BINARY_FORMS.md) are accompanied by written proofs and separately checked examples. The core finite-field lower bounds can be strict, since a matching upper-bound decomposition may require field elements unavailable in the original field.
-
-For arbitrary nonzero complex binary forms, a [written residue proof](research/w-tensor/BINARY_EQUALITY.md) attains the ordinary-rank lower bound with partially symmetric terms. A symbolic certificate covers the whole two-double-root octic stratum times a cubic W, with 16 terms for every value of both octic parameters. Lean certifies the lower bound 16 over every field for all $a,b$, giving exact complex rank 16 across the entire normalized parameter plane with machine checks on both sides. Further root-indexed decompositions use 17, 34 and 40 terms. [Coefficient tables](research/w-tensor/certificates/binary_residue.py)
-
-The general binary proof constructs a split finite algebra from the input coefficients. At infinity the observed adjugate divided by its determinant vanishes for every monomial in the closed degree box. The node weights therefore reproduce every input entry simultaneously. Taking the product with minimum power decompositions for factors of symmetric rank $c_i$ gives the sharp count. An independent bordered-determinant checker covers repeated, mixed-root and squarefree pencils. The alternative residue proof and the corollary on minimum cactus schemes remain written arguments. [Degree proof](research/w-tensor/BINARY_FIBER_POINTS.md) · [Computational control](research/w-tensor/check_source_degree.py) · [Corollary](research/w-tensor/BINARY_SUPPORTS.md)
-
-This research used AI to develop the mathematics, write the verification code, and review the arguments. It has not undergone human peer review. The claim register specifies the evidence attached to each result.
+AI was used to derive these results, implement the proofs and carry out the independent checks. The work has not undergone human peer review. [Code and text licenses](LICENSE) · [Citation metadata](CITATION.cff)

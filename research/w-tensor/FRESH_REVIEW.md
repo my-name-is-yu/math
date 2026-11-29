@@ -1,6 +1,6 @@
 # Independent review at fbe7b32
 
-Three reviewers began without chat history and used separate working directories. They reviewed the pinned versions of DICKE.md, GROUPED.md and FIELDS.md. Their notes and exact computational controls are independent of the previous review at a562a01.
+Three AI review sessions began without chat history and used separate working directories. They reviewed the pinned versions of DICKE.md, GROUPED.md and FIELDS.md. Their notes and exact computational controls are independent of the previous review at a562a01.
 
 | Scope | Severity | Finding and action |
 |---|---|---|

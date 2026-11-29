@@ -11,7 +11,7 @@ Audit target is the immutable contents of [PR #2 at a562a01](https://github.com/
 | Citation clarification | The current nine-page author-hosted Zhu–Nie paper and the 16-page GitHub manuscript are distinct versions | The PR's Proposition 8.2 is correct at its pinned GitHub SHA. The nine-page paper has no Proposition 8.2. |
 | Scope | Mode grouping invalidates the per-atom identification of products of local coordinates with tensor coordinates | A rank-seven decomposition gives a nonzero off-diagonal matrix entry under the invalid identification. The separate-mode proof does not make that identification on grouped input. |
 
-The audit covers the written algebra, exact independent reproductions, and specified literature searches. The full theorem has not been checked in a proof assistant. The searches establish what the examined sources state and do not establish priority across unpublished work.
+The audit covers the written algebra, exact independent reproductions, and specified literature searches. At the revision examined in this note, the full written theorem had not been checked in a proof assistant. The later [statement audit](STATEMENTS.md) gives the precise scope of the current formal results. The searches establish what the examined sources state and do not establish priority across unpublished work.
 
 ## Re-derivation
 
@@ -31,6 +31,6 @@ The Python implementation in [audit_equations.py](audit_equations.py) was writte
 
 ## Primary sources
 
-- Chen–Friedland v2 Theorem 5 is $R(I_k\otimes W_3)=3k$. Theorem 10 proves $R(W_3\otimes W_3)=8$. Theorem 11 and (17) supply the nine-mode 20-term bound. Lemma 15 and Open Problems 16(3) have the stated implication and target. Open Problems 16(2) asks the two intermediate grouping questions addressed in [GROUPED.md](GROUPED.md). [arXiv:1708.08578v2](https://arxiv.org/pdf/1708.08578)
+- Chen–Friedland v2 Theorem 5 is $R(I_k\otimes W_3)=3k$. Theorem 10 proves $R(W_3\otimes W_3)=8$. Theorem 11 and (17) supply the nine-mode 20-term bound. Lemma 15 and Open Problems 16(3) have the stated implication and target. Open Problems 16(2) explicitly asks whether the four-mode grouping has rank eight. Its positive answer also fixes the five-mode value at eight by the inequalities in the question. [Grouping](GROUPED.md) · [Primary sources](PRIOR_WORK.md) [arXiv:1708.08578v2](https://arxiv.org/pdf/1708.08578)
 - Canino–Casarotti–Santarsiero v1 Theorem 1.1 gives a partially symmetric upper bound for at least two blocks, with all $d_i\ge3$. Corollary 1.2 is the ordinary upper bound. Theorem 4.5 concerns partially symmetric border rank. [arXiv:2512.05828v1](https://arxiv.org/html/2512.05828v1)
 - Both Zhu–Nie versions state the lower bound in the partially symmetric setting. The 16-page GitHub revision contains the general binary-monomial Theorem 8.1 and finite-character Proposition 8.2. In the current author-hosted nine-page paper the main lower bound is Theorem 1.1 and its scope remains partially symmetric. The fully separate ordinary-rank lower formula was not located in the examined primary sources. [Current author manuscript](https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-paper.pdf) · [Pinned GitHub revision](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/main.pdf)

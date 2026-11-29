@@ -1,6 +1,8 @@
 # Zero contractions and the three-by-four case
 
-These arguments concern the fifteen-term hypothesis for $I_2\otimes W\otimes W$ over $\mathbb C$, with all eight modes separate. They precede the direct [rank proof](EXACT_RANK.md).
+**Historical research record.** This note preserves an earlier stage of the work. See the [current claim register](../CLAIMS.md) for theorem statements and verification levels.
+
+These arguments concern the fifteen-term hypothesis for $I_2\otimes W\otimes W$ over $\mathbb C$, with all eight modes separate. They precede the direct [rank proof](../EXACT_RANK.md).
 
 ## General support constraints
 
@@ -35,6 +37,6 @@ Finally choose any cross pair in the first case and the unique one in the second
 
 ## Applying the test to the 971 four-by-four tables
 
-The script [check_zero_supports.py](check_zero_supports.py) uses the existing 971 tables and iterates over actual diagonal matching subsets consistent with each table. It computes all tight and zero supports. It rules out small circuits by containment in a tight support, and rules out three-element circuits whenever one of their pairs is covered. For each certified nonsplitting zero support it requires enough common $[e_0]$ modes, then assigns these modes among the six available. It tests each assignment against the rank of the target after one $W$ singular contraction, with or without an identity contraction, and after one singular contraction in each $W$.
+The script [check_zero_supports.py](../check_zero_supports.py) uses the existing 971 tables and iterates over actual diagonal matching subsets consistent with each table. It computes all tight and zero supports. It rules out small circuits by containment in a tight support, and rules out three-element circuits whenever one of their pairs is covered. For each certified nonsplitting zero support it requires enough common $[e_0]$ modes, then assigns these modes among the six available. It tests each assignment against the rank of the target after one $W$ singular contraction, with or without an identity contraction, and after one singular contraction in each $W$.
 
 The support constraints exclude **79 tables** and leave 892 tables on their own. Among the 5,474 table/matching pairs, 442 fail the short-relation test, six further pairs fail the common-mode constraints, and 5,026 pass these tests. These counts are over integer supports and matching patterns. The exact moment proof excludes all 15-term decompositions, including the remaining tables and larger direction counts.
