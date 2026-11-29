@@ -1,0 +1,212 @@
+name = "w_tensor_verification"
+version = "0.1.0"
+defaultTargets = ["Contraction", "Specialization", "OrdinaryRank", "PolynomialPole", "LocalMoments", "MomentContractions", "MomentGram", "ExtraBlocks", "MomentCertificate", "ConcreteRanks", "FieldExtension", "RationalUpper", "OcticRestriction", "BinaryQuadrature", "BinaryHankel", "BinaryGram", "BinaryProduct", "BinaryApolarity", "BinarySylvester", "BinaryChart", "BinaryRank", "BinaryNorm", "BinaryCover", "BinaryFiber", "BinaryFiberAlgebra", "BinaryPencilChart", "BinarySheets", "BinaryCharacters", "BinaryCyclicRank", "BinaryReduced", "BinaryJetWeights", "BinaryJetRank", "BinarySpecialize", "BinaryGenericJacobian", "BinaryCritical", "BinaryPointCount", "BinaryAvoid", "BinaryMotion", "BinaryCut", "BinaryPresentation", "BinaryWeightKernel", "BinaryStableMoments", "BinaryProper", "BinaryAdjugate", "BinaryRecenter", "BinaryBox", "BinaryGenericBasis", "BinaryInputPencil", "BinaryInputProduct", "BinaryDegree", "BinaryAssembly"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "Contraction"
+srcDir = "research/w-tensor"
+
+[[lean_lib]]
+name = "Specialization"
+srcDir = "research/w-tensor"
+
+[[lean_lib]]
+name = "OrdinaryRank"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "PolynomialPole"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "LocalMoments"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "MomentContractions"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "MomentGram"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "ExtraBlocks"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "MomentCertificate"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "ConcreteRanks"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "FieldExtension"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "RationalUpper"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "OcticRestriction"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryQuadrature"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryHankel"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryGram"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryProduct"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryApolarity"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinarySylvester"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryChart"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryRank"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryNorm"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCover"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryFiber"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryFiberAlgebra"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryPencilChart"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinarySheets"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCharacters"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCyclicRank"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryReduced"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryJetWeights"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryJetRank"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinarySpecialize"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryGenericJacobian"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCritical"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryPointCount"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryAvoid"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryMotion"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryCut"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryPresentation"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryWeightKernel"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryStableMoments"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryProper"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryAdjugate"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryRecenter"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryBox"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryGenericBasis"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryInputPencil"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryInputProduct"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryDegree"
+srcDir = "research/w-tensor/lean"
+
+[[lean_lib]]
+name = "BinaryAssembly"
+srcDir = "research/w-tensor/lean"

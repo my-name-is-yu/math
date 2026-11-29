@@ -1,0 +1,513 @@
+n,published_at_n,baseline,improved,baseline_rule,improved_rule
+1,,1,1,one AND,one AND
+2,5,5,5,schoolbook,schoolbook
+3,13,13,13,schoolbook,schoolbook
+4,25,25,25,schoolbook,schoolbook
+5,41,41,41,schoolbook,schoolbook
+6,57,57,57,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+7,81,81,81,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+8,100,100,100,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+9,126,126,126,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+10,154,154,154,Find–Peralta Table 5,Find–Peralta Table 5
+11,186,186,186,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+12,207,207,207,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+13,255,255,255,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+14,289,289,283,Cenk–Hasan (Find–Peralta Table 5),7-way m=2
+15,312,312,312,Find–Peralta Table 5,Find–Peralta Table 5
+16,349,349,349,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+17,406,406,406,Find–Peralta Table 5,Find–Peralta Table 5
+18,438,438,436,Cenk–Hasan (Find–Peralta Table 5),6-way m=3
+19,495,495,495,Find–Peralta Table 5,Find–Peralta Table 5
+20,522,522,522,Find–Peralta Table 5,Find–Peralta Table 5
+21,573,573,560,Find–Peralta Table 5,7-way m=3
+22,632,632,632,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+23,675,675,675,Find–Peralta Table 5,Find–Peralta Table 5
+24,702,702,701,Cenk–Hasan (Find–Peralta Table 5),8-way m=3
+25,784,784,784,Find–Peralta Table 5,Find–Peralta Table 5
+26,853,853,853,Cenk–Hasan (Find–Peralta Table 5),Cenk–Hasan (Find–Peralta Table 5)
+27,912,912,911,Cenk–Hasan (Find–Peralta Table 5),2-way uneven m=14
+28,943,943,925,Çalık et al. 2019 Table 2,7-way m=4
+29,1009,1009,1004,Find–Peralta Table 5,2-way uneven m=15
+30,1038,1038,1038,Find–Peralta Table 5,Find–Peralta Table 5
+31,1113,1113,1113,Find–Peralta Table 5,Find–Peralta Table 5
+32,1156,1156,1146,Cenk–Hasan (Find–Peralta Table 5),8-way m=4
+33,1271,1271,1271,Find–Peralta Table 5,Find–Peralta Table 5
+34,1333,1333,1331,Find–Peralta Table 5,2-way uneven-2 m=18
+35,1392,1392,1378,Find–Peralta Table 5,7-way m=5
+36,1428,1428,1424,Find–Peralta Table 5,6-way m=6
+37,1552,1552,1551,Find–Peralta Table 5,2-way uneven m=19
+38,1604,1604,1604,Find–Peralta Table 5,Find–Peralta Table 5
+39,1669,1669,1669,Find–Peralta Table 5,Find–Peralta Table 5
+40,1703,1703,1695,Find–Peralta Table 5,8-way m=5
+41,1806,1806,1781,Find–Peralta Table 5,2-way uneven m=21
+42,1859,1859,1824,Çalık et al. 2019 Table 2,2-way m=21
+43,1982,1982,1970,Find–Peralta Table 5,2-way uneven m=22
+44,2036,2036,2036,Find–Peralta Table 5,Find–Peralta Table 5
+45,2105,2105,2105,Find–Peralta Table 5,Find–Peralta Table 5
+46,2179,2179,2179,Find–Peralta Table 5,Find–Peralta Table 5
+47,2214,2214,2214,De Piccoli–Visconti–Rizzo Table 2,De Piccoli–Visconti–Rizzo Table 2
+48,2238,2238,2238,De Piccoli–Visconti–Rizzo Table 2,De Piccoli–Visconti–Rizzo Table 2
+49,2436,2430,2430,schoolbook step,schoolbook step
+50,2523,2523,2523,Find–Peralta Table 5,Find–Peralta Table 5
+51,2663,2663,2663,Find–Peralta Table 5,Find–Peralta Table 5
+52,2725,2725,2725,Find–Peralta Table 5,Find–Peralta Table 5
+53,2825,2825,2825,Çalık et al. 2019 Table 2,Çalık et al. 2019 Table 2
+54,2863,2863,2837,Çalık et al. 2019 Table 2,6-way m=9
+55,2984,2984,2949,Çalık et al. 2019 Table 2,2-way uneven m=28
+56,3017,3017,2968,Çalık et al. 2019 Table 2,2-way m=28
+57,3145,3145,3128,Find–Peralta Table 5,2-way uneven m=29
+58,3211,3211,3195,Çalık et al. 2019 Table 2,2-way uneven-2 m=30
+59,3273,3273,3268,Find–Peralta Table 5,4-way mixed uneven m=15
+60,3306,3306,3306,Find–Peralta Table 5,Find–Peralta Table 5
+61,3472,3472,3472,Find–Peralta Table 5,Find–Peralta Table 5
+62,3553,3553,3538,Find–Peralta Table 5,2-way uneven-2 m=32
+63,3612,3612,3612,De Piccoli–Visconti–Rizzo Table 2,De Piccoli–Visconti–Rizzo Table 2
+64,3636,3636,3628,De Piccoli–Visconti–Rizzo Table 2,8-way m=8
+65,3920,3892,3884,schoolbook step,schoolbook step
+66,4041,4041,4017,Find–Peralta Table 5,6-way m=11
+67,4152,4096,4081,3-way interpolation uneven-2 m=23,3-way interpolation uneven-2 m=23
+68,4220,4165,4163,3-way interpolation uneven m=23,3-way interpolation uneven m=23
+69,4353,4353,4324,Find–Peralta Table 5,2-way uneven m=35
+70,4417,4408,4369,3-way interpolation uneven-2 m=24,7-way m=10
+71,4456,4456,4437,Çalık et al. 2019 Table 2,pad to 72
+72,4489,4489,4437,Çalık et al. 2019 Table 2,8-way m=9
+73,4782,4777,4725,schoolbook step,schoolbook step
+74,4815,4815,4815,Find–Peralta Table 5,Find–Peralta Table 5
+75,4847,4847,4847,Find–Peralta Table 5,Find–Peralta Table 5
+76,5075,5075,5075,Find–Peralta Table 5,Find–Peralta Table 5
+77,5198,5198,5174,Find–Peralta Table 5,7-way m=11
+78,5255,5255,5247,Find–Peralta Table 5,4-way mixed uneven-2 m=20
+79,5328,5328,5298,De Piccoli–Visconti–Rizzo Table 2,pad to 80
+80,5360,5360,5298,De Piccoli–Visconti–Rizzo Table 2,8-way m=10
+81,5593,5593,5536,Find–Peralta Table 5,2-way uneven m=41
+82,5697,5697,5621,Çalık et al. 2019 Table 2,2-way uneven-2 m=42
+83,5760,5760,5695,Çalık et al. 2019 Table 2,4-way mixed uneven m=21
+84,5795,5795,5737,Çalık et al. 2019 Table 2,7-way m=12
+85,6115,5985,5974,3-way interpolation uneven-2 m=29,3-way interpolation uneven-2 m=29
+86,6221,6026,5998,3-way interpolation uneven m=29,3-way interpolation uneven m=29
+87,6344,6247,6232,3-way interpolation m=29,3-way interpolation m=29
+88,6413,6259,6241,3-way interpolation uneven-2 m=30,3-way interpolation uneven-2 m=30
+89,6488,6335,6330,3-way interpolation uneven m=30,3-way interpolation uneven m=30
+90,6523,6455,6435,3-way interpolation m=30,3-way interpolation m=30
+91,6776,6596,6571,3-way interpolation uneven-2 m=31,3-way interpolation uneven-2 m=31
+92,6842,6635,6615,3-way interpolation uneven m=31,3-way interpolation uneven m=31
+93,6929,6928,6928,2-way uneven m=47,2-way uneven m=47
+94,7010,6965,6942,pad to 95,pad to 95
+95,6965,6965,6942,De Piccoli–Visconti–Rizzo Table 2,pad to 96
+96,6993,6993,6942,De Piccoli–Visconti–Rizzo Table 2,8-way m=12
+97,7465,7377,7326,schoolbook step,schoolbook step
+98,7636,7493,7479,3-way interpolation uneven m=33,3-way interpolation uneven m=33
+99,7801,7731,7703,3-way interpolation m=33,3-way interpolation m=33
+100,7847,7760,7718,3-way interpolation uneven-2 m=34,3-way interpolation uneven-2 m=34
+101,,7885,7853,3-way interpolation uneven m=34,3-way interpolation uneven m=34
+102,,8024,8010,3-way interpolation m=34,3-way interpolation m=34
+103,,8100,8064,3-way interpolation uneven-2 m=35,3-way interpolation uneven-2 m=35
+104,,8172,8134,3-way interpolation uneven m=35,3-way interpolation uneven m=35
+105,,8423,8350,7-way m=15,7-way m=15
+106,,8517,8505,3-way interpolation uneven-2 m=36,3-way interpolation uneven-2 m=36
+107,,8586,8562,3-way interpolation uneven m=36,3-way interpolation uneven m=36
+108,,8731,8719,3-way interpolation m=36,3-way interpolation m=36
+109,,8963,8947,3-way interpolation uneven-2 m=37,3-way interpolation uneven-2 m=37
+110,,9009,9003,3-way interpolation uneven m=37,3-way interpolation uneven m=37
+111,,9268,9184,3-way interpolation m=37,pad to 112
+112,,9268,9184,3-way interpolation uneven-2 m=38,8-way m=14
+113,,9402,9401,3-way interpolation uneven m=38,3-way interpolation uneven m=38
+114,,9527,9511,3-way interpolation m=38,3-way interpolation m=38
+115,,9625,9608,3-way interpolation uneven-2 m=39,3-way interpolation uneven-2 m=39
+116,,9687,9671,3-way interpolation uneven m=39,3-way interpolation uneven m=39
+117,,9963,9913,3-way interpolation m=39,3-way interpolation m=39
+118,,9986,9920,3-way interpolation uneven-2 m=40,3-way interpolation uneven-2 m=40
+119,,10061,9995,3-way interpolation uneven m=40,3-way interpolation uneven m=40
+120,10352,10206,10071,3-way interpolation m=40,8-way m=15
+121,,10398,10278,3-way interpolation uneven-2 m=41,3-way interpolation uneven-2 m=41
+122,,10442,10314,3-way interpolation uneven m=41,3-way interpolation uneven m=41
+123,,10796,10697,3-way interpolation m=41,3-way interpolation m=41
+124,,10819,10717,3-way interpolation uneven-2 m=42,3-way interpolation uneven-2 m=42
+125,,10932,10813,3-way interpolation uneven m=42,3-way interpolation uneven m=42
+126,11220,11098,10993,3-way interpolation m=42,3-way interpolation m=42
+127,11248,11248,11166,De Piccoli–Visconti–Rizzo Table 2,pad to 128
+128,11280,11280,11166,De Piccoli–Visconti–Rizzo Table 2,8-way m=16
+129,,11640,11604,3-way interpolation m=43,3-way interpolation m=43
+130,,11645,11610,3-way interpolation uneven-2 m=44,3-way interpolation uneven-2 m=44
+131,,11778,11766,3-way interpolation uneven m=44,3-way interpolation uneven m=44
+132,,11985,11985,3-way interpolation m=44,3-way interpolation m=44
+133,,12089,12077,3-way interpolation uneven-2 m=45,3-way interpolation uneven-2 m=45
+134,,12153,12153,3-way interpolation uneven m=45,3-way interpolation uneven m=45
+135,,12297,12297,3-way interpolation m=45,3-way interpolation m=45
+136,,12396,12396,3-way interpolation uneven-2 m=46,3-way interpolation uneven-2 m=46
+137,,12475,12475,3-way interpolation uneven m=46,3-way interpolation uneven m=46
+138,,12602,12602,3-way interpolation m=46,3-way interpolation m=46
+139,,12618,12618,3-way interpolation uneven-2 m=47,3-way interpolation uneven-2 m=47
+140,,12702,12702,3-way interpolation uneven m=47,3-way interpolation uneven m=47
+141,,13126,13126,3-way interpolation m=47,3-way interpolation m=47
+142,,13159,13159,3-way interpolation uneven-2 m=48,3-way interpolation uneven-2 m=48
+143,,13204,13204,3-way interpolation uneven m=48,3-way interpolation uneven m=48
+144,,13419,13419,3-way interpolation m=48,3-way interpolation m=48
+145,,13799,13799,3-way interpolation uneven-2 m=49,3-way interpolation uneven-2 m=49
+146,,13833,13833,3-way interpolation uneven m=49,3-way interpolation uneven m=49
+147,,14310,14310,3-way interpolation m=49,3-way interpolation m=49
+148,,14324,14324,3-way interpolation uneven-2 m=50,3-way interpolation uneven-2 m=50
+149,,14526,14526,3-way interpolation uneven m=50,3-way interpolation uneven m=50
+150,,14748,14748,3-way interpolation m=50,3-way interpolation m=50
+151,,14955,14955,3-way interpolation uneven-2 m=51,3-way interpolation uneven-2 m=51
+152,,15058,15058,3-way interpolation uneven m=51,3-way interpolation uneven m=51
+153,,15403,15403,3-way interpolation m=51,3-way interpolation m=51
+154,,15407,15407,3-way interpolation uneven-2 m=52,3-way interpolation uneven-2 m=52
+155,,15557,15557,3-way interpolation uneven m=52,3-way interpolation uneven m=52
+156,,15700,15648,3-way interpolation m=52,3-way interpolation m=52
+157,,15858,15806,3-way interpolation uneven-2 m=53,3-way interpolation uneven-2 m=53
+158,,15930,15878,3-way interpolation uneven m=53,3-way interpolation uneven m=53
+159,,16273,16151,pad to 160,pad to 160
+160,,16273,16151,3-way interpolation uneven-2 m=54,3-way interpolation uneven-2 m=54
+161,,16383,16261,3-way interpolation uneven m=54,3-way interpolation uneven m=54
+162,,16492,16316,3-way interpolation m=54,3-way interpolation m=54
+163,,16716,16548,3-way interpolation uneven-2 m=55,3-way interpolation uneven-2 m=55
+164,,16764,16570,3-way interpolation uneven m=55,3-way interpolation uneven m=55
+165,,17111,16953,pad to 166,pad to 166
+166,,17111,16953,3-way interpolation uneven-2 m=56,3-way interpolation uneven-2 m=56
+167,,17242,17075,3-way interpolation uneven m=56,3-way interpolation uneven m=56
+168,,17412,17233,3-way interpolation m=56,3-way interpolation m=56
+169,,17655,17554,3-way interpolation uneven-2 m=57,3-way interpolation uneven-2 m=57
+170,,17698,17583,3-way interpolation uneven m=57,3-way interpolation uneven m=57
+171,,17955,17888,3-way interpolation m=57,pad to 172
+172,,17979,17888,3-way interpolation uneven-2 m=58,3-way interpolation uneven-2 m=58
+173,,18117,18058,3-way interpolation uneven m=58,3-way interpolation uneven m=58
+174,,18254,18206,3-way interpolation m=58,3-way interpolation m=58
+175,,18332,18305,3-way interpolation uneven-2 m=59,3-way interpolation uneven-2 m=59
+176,,18408,18382,3-way interpolation uneven m=59,3-way interpolation uneven m=59
+177,,18807,18792,3-way interpolation m=59,3-way interpolation m=59
+178,,18831,18815,3-way interpolation uneven-2 m=60,3-way interpolation uneven-2 m=60
+179,,18903,18898,3-way interpolation uneven m=60,3-way interpolation uneven m=60
+180,,19103,19073,3-way interpolation m=60,3-way interpolation m=60
+181,,19422,19387,3-way interpolation uneven-2 m=61,3-way interpolation uneven-2 m=61
+182,,19465,19435,3-way interpolation uneven m=61,3-way interpolation uneven m=61
+183,,19754,19740,3-way interpolation m=61,pad to 184
+184,,19770,19740,3-way interpolation uneven-2 m=62,3-way interpolation uneven-2 m=62
+185,,19946,19916,3-way interpolation uneven m=62,3-way interpolation uneven m=62
+186,,20080,20019,3-way interpolation m=62,3-way interpolation m=62
+187,,20137,20121,3-way interpolation uneven-2 m=63,3-way interpolation uneven-2 m=63
+188,,20228,20197,3-way interpolation uneven m=63,3-way interpolation uneven m=63
+189,,20804,20766,3-way interpolation m=63,pad to 190
+190,,20813,20766,3-way interpolation uneven-2 m=64,3-way interpolation uneven-2 m=64
+191,,20882,20850,3-way interpolation uneven m=64,3-way interpolation uneven m=64
+192,,21209,21137,3-way interpolation m=64,3-way interpolation m=64
+193,,21717,21653,3-way interpolation uneven-2 m=65,3-way interpolation uneven-2 m=65
+194,,21751,21679,3-way interpolation uneven m=65,3-way interpolation uneven m=65
+195,,22122,22068,3-way interpolation m=65,3-way interpolation m=65
+196,,22184,22098,3-way interpolation uneven-2 m=66,3-way interpolation uneven-2 m=66
+197,,22450,22364,3-way interpolation uneven m=66,3-way interpolation uneven m=66
+198,,22723,22666,pad to 199,3-way interpolation m=66
+199,,22723,22681,3-way interpolation uneven-2 m=67,3-way interpolation uneven-2 m=67
+200,,22882,22824,3-way interpolation uneven m=67,3-way interpolation uneven m=67
+201,,23318,23215,3-way interpolation m=67,3-way interpolation m=67
+202,,23421,23335,3-way interpolation uneven-2 m=68,3-way interpolation uneven-2 m=68
+203,,23486,23409,3-way interpolation uneven m=68,3-way interpolation uneven m=68
+204,,23670,23586,3-way interpolation m=68,3-way interpolation m=68
+205,,23997,23846,3-way interpolation uneven-2 m=69,3-way interpolation uneven-2 m=69
+206,,24076,23938,3-way interpolation uneven m=69,3-way interpolation uneven m=69
+207,,24307,24189,pad to 208,pad to 208
+208,,24307,24189,3-way interpolation uneven-2 m=70,3-way interpolation uneven-2 m=70
+209,,24505,24360,3-way interpolation uneven m=70,3-way interpolation uneven m=70
+210,,24631,24410,3-way interpolation m=70,3-way interpolation m=70
+211,,24692,24521,3-way interpolation uneven-2 m=71,3-way interpolation uneven-2 m=71
+212,,24757,24576,3-way interpolation uneven m=71,3-way interpolation uneven m=71
+213,,25386,25177,3-way interpolation m=71,pad to 214
+214,,25424,25177,3-way interpolation uneven-2 m=72,3-way interpolation uneven-2 m=72
+215,,25482,25255,3-way interpolation uneven m=72,3-way interpolation uneven m=72
+216,,25596,25440,3-way interpolation m=72,3-way interpolation m=72
+217,,26159,26036,3-way interpolation uneven-2 m=73,3-way interpolation uneven-2 m=73
+218,,26202,26046,3-way interpolation uneven m=73,3-way interpolation uneven m=73
+219,,26367,26315,pad to 220,pad to 220
+220,,26367,26315,3-way interpolation uneven-2 m=74,3-way interpolation uneven-2 m=74
+221,,26665,26613,3-way interpolation uneven m=74,3-way interpolation uneven m=74
+222,,27164,27158,3-way interpolation m=74,pad to 223
+223,,27210,27158,3-way interpolation uneven-2 m=75,3-way interpolation uneven-2 m=75
+224,,27258,27258,3-way interpolation uneven m=75,3-way interpolation uneven m=75
+225,,27541,27493,3-way interpolation m=75,3-way interpolation m=75
+226,,27985,27937,3-way interpolation uneven-2 m=76,3-way interpolation uneven-2 m=76
+227,,28027,27979,3-way interpolation uneven m=76,3-way interpolation uneven m=76
+228,,28374,28348,3-way interpolation m=76,pad to 229
+229,,28412,28348,3-way interpolation uneven-2 m=77,3-way interpolation uneven-2 m=77
+230,,28650,28586,3-way interpolation uneven m=77,3-way interpolation uneven m=77
+231,,28924,28792,3-way interpolation m=77,3-way interpolation m=77
+232,,28935,28859,3-way interpolation uneven-2 m=78,3-way interpolation uneven-2 m=78
+233,,29005,28968,pad to 234,3-way interpolation uneven m=78
+234,,29005,29005,pad to 235,pad to 235
+235,,29005,29005,pad to 236,pad to 236
+236,,29005,29005,pad to 237,pad to 237
+237,,29005,29005,pad to 238,pad to 238
+238,,29005,29005,pad to 239,pad to 239
+239,,29005,29005,pad to 240,pad to 240
+240,,29005,29005,pad to 241,pad to 241
+241,,29005,29005,pad to 242,pad to 242
+242,,29005,29005,pad to 243,pad to 243
+243,,29005,29005,pad to 244,pad to 244
+244,,29005,29005,pad to 245,pad to 245
+245,,29005,29005,pad to 246,pad to 246
+246,,29005,29005,pad to 247,pad to 247
+247,,29005,29005,pad to 248,pad to 248
+248,,29005,29005,pad to 249,pad to 249
+249,,29005,29005,pad to 250,pad to 250
+250,,29005,29005,pad to 251,pad to 251
+251,33096,29005,29005,pad to 252,pad to 252
+252,,29005,29005,pad to 253,pad to 253
+253,,29005,29005,pad to 254,pad to 254
+254,,29005,29005,pad to 255,pad to 255
+255,,29005,29005,pad to 256,pad to 256
+256,29005,29005,29005,Li et al. 2018 Fig. 2,Li et al. 2018 Fig. 2
+257,,30029,30029,schoolbook step,schoolbook step
+258,,31057,31057,schoolbook step,schoolbook step
+259,,32089,32089,schoolbook step,schoolbook step
+260,,33125,33125,schoolbook step,schoolbook step
+261,,34165,34165,schoolbook step,schoolbook step
+262,,34258,34184,3-way interpolation uneven-2 m=88,3-way interpolation uneven-2 m=88
+263,,34489,34428,3-way interpolation uneven m=88,3-way interpolation uneven m=88
+264,,34746,34652,3-way interpolation m=88,3-way interpolation m=88
+265,,34906,34841,3-way interpolation uneven-2 m=89,3-way interpolation uneven-2 m=89
+266,,34928,34860,3-way interpolation uneven m=89,3-way interpolation uneven m=89
+267,,35291,35226,3-way interpolation m=89,3-way interpolation m=89
+268,,35475,35367,3-way interpolation uneven-2 m=90,3-way interpolation uneven-2 m=90
+269,,35561,35466,3-way interpolation uneven m=90,3-way interpolation uneven m=90
+270,,35764,35664,3-way interpolation m=90,3-way interpolation m=90
+271,,35946,35851,3-way interpolation uneven-2 m=91,3-way interpolation uneven-2 m=91
+272,,36076,35966,3-way interpolation uneven m=91,3-way interpolation uneven m=91
+273,,36765,36705,pad to 274,pad to 274
+274,,36765,36705,3-way interpolation uneven-2 m=92,3-way interpolation uneven-2 m=92
+275,,36916,36851,3-way interpolation uneven m=92,3-way interpolation uneven m=92
+276,,37034,36928,3-way interpolation m=92,3-way interpolation m=92
+277,,37601,37530,3-way interpolation uneven-2 m=93,3-way interpolation uneven-2 m=93
+278,,37650,37584,3-way interpolation uneven m=93,3-way interpolation uneven m=93
+279,,37749,37637,pad to 280,pad to 280
+280,,37749,37637,3-way interpolation uneven-2 m=94,3-way interpolation uneven-2 m=94
+281,,38052,37960,3-way interpolation uneven m=94,3-way interpolation uneven m=94
+282,,38133,37979,pad to 283,3-way interpolation m=94
+283,38735,38133,37985,3-way interpolation uneven-2 m=95,3-way interpolation uneven-2 m=95
+284,,38180,38009,3-way interpolation uneven m=95,3-way interpolation uneven m=95
+285,,38953,38782,3-way interpolation m=95,3-way interpolation m=95
+286,,39029,38802,3-way interpolation uneven-2 m=96,3-way interpolation uneven-2 m=96
+287,,39039,38812,3-way interpolation uneven m=96,3-way interpolation uneven m=96
+288,,39304,39123,3-way interpolation m=96,3-way interpolation m=96
+289,,40064,39911,3-way interpolation uneven-2 m=97,3-way interpolation uneven-2 m=97
+290,,40102,39921,3-way interpolation uneven m=97,3-way interpolation uneven m=97
+291,,40835,40700,pad to 292,pad to 292
+292,,40835,40700,3-way interpolation uneven-2 m=98,3-way interpolation uneven-2 m=98
+293,,41229,41094,3-way interpolation uneven m=98,3-way interpolation uneven m=98
+294,,41408,41282,3-way interpolation m=98,3-way interpolation m=98
+295,,41788,41597,3-way interpolation uneven-2 m=99,3-way interpolation uneven-2 m=99
+296,,41914,41760,3-way interpolation uneven m=99,3-way interpolation uneven m=99
+297,,42247,42085,pad to 298,pad to 298
+298,,42247,42085,3-way interpolation uneven-2 m=100,3-way interpolation uneven-2 m=100
+299,,42495,42319,3-way interpolation uneven m=100,3-way interpolation uneven m=100
+300,,42807,42653,3-way interpolation m=100,3-way interpolation m=100
+301,,43048,42928,3-way interpolation uneven-2 m=101,3-way interpolation uneven-2 m=101
+302,,43087,42953,3-way interpolation uneven m=101,3-way interpolation uneven m=101
+303,,43369,43201,3-way interpolation m=101,3-way interpolation m=101
+304,,43542,43400,3-way interpolation uneven-2 m=102,3-way interpolation uneven-2 m=102
+305,,43677,43545,3-way interpolation uneven m=102,3-way interpolation uneven m=102
+306,,43965,43818,3-way interpolation m=102,pad to 307
+307,,43998,43818,3-way interpolation uneven-2 m=103,3-way interpolation uneven-2 m=103
+308,,44147,43985,3-way interpolation uneven m=103,3-way interpolation uneven m=103
+309,,44730,44476,3-way interpolation m=103,3-way interpolation m=103
+310,,44818,44582,3-way interpolation uneven-2 m=104,3-way interpolation uneven-2 m=104
+311,,44904,44646,3-way interpolation uneven m=104,3-way interpolation uneven m=104
+312,,45169,45031,3-way interpolation m=104,3-way interpolation m=104
+313,,45619,45413,3-way interpolation uneven-2 m=105,3-way interpolation uneven-2 m=105
+314,,45701,45493,3-way interpolation uneven m=105,3-way interpolation uneven m=105
+315,,46052,45828,pad to 316,3-way interpolation m=105
+316,,46052,45942,3-way interpolation uneven-2 m=106,3-way interpolation uneven-2 m=106
+317,,46313,46168,3-way interpolation uneven m=106,3-way interpolation uneven m=106
+318,,46702,46621,3-way interpolation m=106,pad to 319
+319,,46766,46621,3-way interpolation uneven-2 m=107,3-way interpolation uneven-2 m=107
+320,,46870,46786,3-way interpolation uneven m=107,3-way interpolation uneven m=107
+321,,47408,47304,3-way interpolation m=107,3-way interpolation m=107
+322,,47649,47581,3-way interpolation uneven-2 m=108,3-way interpolation uneven-2 m=108
+323,,47728,47648,3-way interpolation uneven m=108,3-way interpolation uneven m=108
+324,,47970,47922,3-way interpolation m=108,3-way interpolation m=108
+325,,48309,48241,3-way interpolation uneven-2 m=109,3-way interpolation uneven-2 m=109
+326,,48464,48408,3-way interpolation uneven m=109,3-way interpolation uneven m=109
+327,,49099,48907,pad to 328,pad to 328
+328,,49099,48907,3-way interpolation uneven-2 m=110,3-way interpolation uneven-2 m=110
+329,,49341,49145,3-way interpolation uneven m=110,3-way interpolation uneven m=110
+330,,49392,49206,3-way interpolation m=110,3-way interpolation m=110
+331,,49884,49532,3-way interpolation uneven-2 m=111,3-way interpolation uneven-2 m=111
+332,,49940,49598,3-way interpolation uneven m=111,3-way interpolation uneven m=111
+333,,50233,50057,pad to 334,pad to 334
+334,,50233,50057,3-way interpolation uneven-2 m=112,3-way interpolation uneven-2 m=112
+335,,50502,50248,3-way interpolation uneven m=112,3-way interpolation uneven m=112
+336,,50757,50473,3-way interpolation m=112,3-way interpolation m=112
+337,,51045,50927,3-way interpolation uneven-2 m=113,3-way interpolation uneven-2 m=113
+338,,51055,50937,3-way interpolation uneven m=113,3-way interpolation uneven m=113
+339,,51390,51353,3-way interpolation m=113,3-way interpolation m=113
+340,,51526,51376,3-way interpolation uneven-2 m=114,3-way interpolation uneven-2 m=114
+341,,51670,51603,3-way interpolation uneven m=114,3-way interpolation uneven m=114
+342,,51924,51844,3-way interpolation m=114,3-way interpolation m=114
+343,,52015,51948,3-way interpolation uneven-2 m=115,3-way interpolation uneven-2 m=115
+344,,52150,52068,3-way interpolation uneven m=115,3-way interpolation uneven m=115
+345,,52805,52654,3-way interpolation m=115,3-way interpolation m=115
+346,,52851,52703,3-way interpolation uneven-2 m=116,3-way interpolation uneven-2 m=116
+347,,52959,52810,3-way interpolation uneven m=116,3-way interpolation uneven m=116
+348,,53072,52892,3-way interpolation m=116,3-way interpolation m=116
+349,,53582,53333,3-way interpolation uneven-2 m=117,3-way interpolation uneven-2 m=117
+350,,53654,53406,3-way interpolation uneven m=117,3-way interpolation uneven m=117
+351,,53875,53595,pad to 352,pad to 352
+352,,53875,53595,3-way interpolation uneven-2 m=118,3-way interpolation uneven-2 m=118
+353,,54161,53847,3-way interpolation uneven m=118,3-way interpolation uneven m=118
+354,,54479,54011,3-way interpolation m=118,3-way interpolation m=118
+355,,54626,54174,3-way interpolation uneven-2 m=119,3-way interpolation uneven-2 m=119
+356,,54659,54191,3-way interpolation uneven m=119,3-way interpolation uneven m=119
+357,,55123,54685,3-way interpolation m=119,3-way interpolation m=119
+358,,55358,54782,3-way interpolation uneven-2 m=120,3-way interpolation uneven-2 m=120
+359,,55443,54867,3-way interpolation uneven m=120,3-way interpolation uneven m=120
+360,,55681,55020,3-way interpolation m=120,3-way interpolation m=120
+361,,55940,55378,3-way interpolation uneven-2 m=121,3-way interpolation uneven-2 m=121
+362,,56095,55464,3-way interpolation uneven m=121,3-way interpolation uneven m=121
+363,,56916,56327,pad to 364,pad to 364
+364,,56916,56327,3-way interpolation uneven-2 m=122,3-way interpolation uneven-2 m=122
+365,,57118,56544,3-way interpolation uneven m=122,3-way interpolation uneven m=122
+366,,57213,56625,3-way interpolation m=122,3-way interpolation m=122
+367,,57897,57375,3-way interpolation uneven-2 m=123,3-way interpolation uneven-2 m=123
+368,,57951,57421,3-way interpolation uneven m=123,3-way interpolation uneven m=123
+369,,58248,57678,pad to 370,pad to 370
+370,,58248,57678,3-way interpolation uneven-2 m=124,3-way interpolation uneven-2 m=124
+371,,58612,58071,3-way interpolation uneven m=124,3-way interpolation uneven m=124
+372,,58972,58456,3-way interpolation m=124,3-way interpolation m=124
+373,,59195,58648,3-way interpolation uneven-2 m=125,3-way interpolation uneven-2 m=125
+374,,59228,58678,3-way interpolation uneven m=125,3-way interpolation uneven m=125
+375,,59646,59125,3-way interpolation m=125,3-way interpolation m=125
+376,,59885,59409,3-way interpolation uneven-2 m=126,3-way interpolation uneven-2 m=126
+377,,60008,59515,3-way interpolation uneven m=126,3-way interpolation uneven m=126
+378,,60243,59700,3-way interpolation m=126,3-way interpolation m=126
+379,,60397,59886,3-way interpolation uneven-2 m=127,3-way interpolation uneven-2 m=127
+380,,60573,60076,3-way interpolation uneven m=127,3-way interpolation uneven m=127
+381,,61382,60977,pad to 382,pad to 382
+382,,61382,60977,3-way interpolation uneven-2 m=128,3-way interpolation uneven-2 m=128
+383,,61542,61160,3-way interpolation uneven m=128,3-way interpolation uneven m=128
+384,,61589,61177,3-way interpolation m=128,3-way interpolation m=128
+385,,62297,62073,3-way interpolation uneven-2 m=129,3-way interpolation uneven-2 m=129
+386,,62339,62083,3-way interpolation uneven m=129,3-way interpolation uneven m=129
+387,,62640,62432,pad to 388,pad to 388
+388,,62640,62432,3-way interpolation uneven-2 m=130,3-way interpolation uneven-2 m=130
+389,,63010,62880,3-way interpolation uneven m=130,3-way interpolation uneven m=130
+390,,63434,63329,3-way interpolation m=130,3-way interpolation m=130
+391,,63715,63655,3-way interpolation uneven-2 m=131,3-way interpolation uneven-2 m=131
+392,,63730,63671,3-way interpolation uneven m=131,3-way interpolation uneven m=131
+393,,64076,64016,3-way interpolation m=131,3-way interpolation m=131
+394,,64377,64318,3-way interpolation uneven-2 m=132,3-way interpolation uneven-2 m=132
+395,,64520,64484,3-way interpolation uneven m=132,3-way interpolation uneven m=132
+396,,64860,64845,3-way interpolation m=132,pad to 397
+397,,64881,64845,3-way interpolation uneven-2 m=133,3-way interpolation uneven-2 m=133
+398,,65098,65074,3-way interpolation uneven m=133,3-way interpolation uneven m=133
+399,,65495,65459,3-way interpolation m=133,3-way interpolation m=133
+400,,65539,65539,3-way interpolation uneven-2 m=134,3-way interpolation uneven-2 m=134
+401,,65653,65641,3-way interpolation uneven m=134,3-way interpolation uneven m=134
+402,,65920,65920,3-way interpolation m=134,3-way interpolation m=134
+403,,66164,66152,3-way interpolation uneven-2 m=135,3-way interpolation uneven-2 m=135
+404,,66238,66238,3-way interpolation uneven m=135,3-way interpolation uneven m=135
+405,,66545,66545,3-way interpolation m=135,3-way interpolation m=135
+406,,66619,66619,3-way interpolation uneven-2 m=136,3-way interpolation uneven-2 m=136
+407,,66773,66773,3-way interpolation uneven m=136,3-way interpolation uneven m=136
+408,,67131,67131,3-way interpolation m=136,3-way interpolation m=136
+409,,67210,67210,3-way interpolation uneven-2 m=137,3-way interpolation uneven-2 m=137
+410,,67319,67319,3-way interpolation uneven m=137,3-way interpolation uneven m=137
+411,,67435,67435,3-way interpolation m=137,3-way interpolation m=137
+412,,67630,67630,3-way interpolation uneven-2 m=138,3-way interpolation uneven-2 m=138
+413,,67719,67719,3-way interpolation uneven m=138,3-way interpolation uneven m=138
+414,,67944,67944,pad to 415,pad to 415
+415,,67944,67944,3-way interpolation uneven-2 m=139,3-way interpolation uneven-2 m=139
+416,,68081,68081,3-way interpolation uneven m=139,3-way interpolation uneven m=139
+417,,68446,68446,pad to 418,pad to 418
+418,,68446,68446,pad to 419,pad to 419
+419,,68446,68446,pad to 420,pad to 420
+420,,68446,68446,pad to 421,pad to 421
+421,,68446,68446,pad to 422,pad to 422
+422,,68446,68446,pad to 423,pad to 423
+423,,68446,68446,pad to 424,pad to 424
+424,,68446,68446,pad to 425,pad to 425
+425,,68446,68446,pad to 426,pad to 426
+426,,68446,68446,pad to 427,pad to 427
+427,,68446,68446,pad to 428,pad to 428
+428,,68446,68446,pad to 429,pad to 429
+429,,68446,68446,pad to 430,pad to 430
+430,,68446,68446,pad to 431,pad to 431
+431,,68446,68446,pad to 432,pad to 432
+432,,68446,68446,pad to 433,pad to 433
+433,,68446,68446,pad to 434,pad to 434
+434,,68446,68446,pad to 435,pad to 435
+435,,68446,68446,pad to 436,pad to 436
+436,,68446,68446,pad to 437,pad to 437
+437,,68446,68446,pad to 438,pad to 438
+438,,68446,68446,pad to 439,pad to 439
+439,,68446,68446,pad to 440,pad to 440
+440,,68446,68446,pad to 441,pad to 441
+441,,68446,68446,pad to 442,pad to 442
+442,,68446,68446,pad to 443,pad to 443
+443,,68446,68446,pad to 444,pad to 444
+444,,68446,68446,pad to 445,pad to 445
+445,,68446,68446,pad to 446,pad to 446
+446,,68446,68446,pad to 447,pad to 447
+447,,68446,68446,pad to 448,pad to 448
+448,,68446,68446,pad to 449,pad to 449
+449,,68446,68446,pad to 450,pad to 450
+450,,68446,68446,pad to 451,pad to 451
+451,,68446,68446,pad to 452,pad to 452
+452,,68446,68446,pad to 453,pad to 453
+453,,68446,68446,pad to 454,pad to 454
+454,,68446,68446,pad to 455,pad to 455
+455,,68446,68446,pad to 456,pad to 456
+456,,68446,68446,pad to 457,pad to 457
+457,,68446,68446,pad to 458,pad to 458
+458,,68446,68446,pad to 459,pad to 459
+459,,68446,68446,pad to 460,pad to 460
+460,,68446,68446,pad to 461,pad to 461
+461,,68446,68446,pad to 462,pad to 462
+462,,68446,68446,pad to 463,pad to 463
+463,,68446,68446,pad to 464,pad to 464
+464,,68446,68446,pad to 465,pad to 465
+465,,68446,68446,pad to 466,pad to 466
+466,,68446,68446,pad to 467,pad to 467
+467,,68446,68446,pad to 468,pad to 468
+468,,68446,68446,pad to 469,pad to 469
+469,,68446,68446,pad to 470,pad to 470
+470,,68446,68446,pad to 471,pad to 471
+471,,68446,68446,pad to 472,pad to 472
+472,,68446,68446,pad to 473,pad to 473
+473,,68446,68446,pad to 474,pad to 474
+474,,68446,68446,pad to 475,pad to 475
+475,,68446,68446,pad to 476,pad to 476
+476,,68446,68446,pad to 477,pad to 477
+477,,68446,68446,pad to 478,pad to 478
+478,,68446,68446,pad to 479,pad to 479
+479,,68446,68446,pad to 480,pad to 480
+480,,68446,68446,pad to 481,pad to 481
+481,,68446,68446,pad to 482,pad to 482
+482,,68446,68446,pad to 483,pad to 483
+483,,68446,68446,pad to 484,pad to 484
+484,,68446,68446,pad to 485,pad to 485
+485,,68446,68446,pad to 486,pad to 486
+486,,68446,68446,pad to 487,pad to 487
+487,,68446,68446,pad to 488,pad to 488
+488,,68446,68446,pad to 489,pad to 489
+489,,68446,68446,pad to 490,pad to 490
+490,,68446,68446,pad to 491,pad to 491
+491,,68446,68446,pad to 492,pad to 492
+492,,68446,68446,pad to 493,pad to 493
+493,,68446,68446,pad to 494,pad to 494
+494,,68446,68446,pad to 495,pad to 495
+495,,68446,68446,pad to 496,pad to 496
+496,,68446,68446,pad to 497,pad to 497
+497,,68446,68446,pad to 498,pad to 498
+498,,68446,68446,pad to 499,pad to 499
+499,,68446,68446,pad to 500,pad to 500
+500,,68446,68446,pad to 501,pad to 501
+501,,68446,68446,pad to 502,pad to 502
+502,,68446,68446,pad to 503,pad to 503
+503,,68446,68446,pad to 504,pad to 504
+504,,68446,68446,pad to 505,pad to 505
+505,,68446,68446,pad to 506,pad to 506
+506,,68446,68446,pad to 507,pad to 507
+507,,68446,68446,pad to 508,pad to 508
+508,,68446,68446,pad to 509,pad to 509
+509,,68446,68446,pad to 510,pad to 510
+510,,68446,68446,pad to 511,pad to 511
+511,,68446,68446,pad to 512,pad to 512
+512,68446,68446,68446,Li et al. 2018 Fig. 2,Li et al. 2018 Fig. 2

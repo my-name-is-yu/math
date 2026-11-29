@@ -1,0 +1,29 @@
+{
+  "unrestricted_gates": [[1, 10], [5, 8], [7, 9], [337, 224], [336, 232], [339, 228]],
+  "variants": [
+    {
+      "twist": [0, 0],
+      "quadratic_words": [578, 513, 4693, 1827],
+      "unrestricted_outputs": [321, 192, 1536, 2560],
+      "affine_products": {"gates": [[1, 4], [2, 9], [6, 8], [16, 32], [19, 44], [18, 36]], "outputs": [320, 384, 3520, 3008]}
+    },
+    {
+      "twist": [0, 1],
+      "quadratic_words": [578, 513, 4693, 1830],
+      "unrestricted_outputs": [321, 192, 1536, 2624],
+      "affine_products": {"gates": [[1, 10], [5, 8], [7, 9], [1, 36], [8, 16], [2, 32], [4, 19]], "outputs": [321, 192, 1793, 6272]}
+    },
+    {
+      "twist": [1, 0],
+      "quadratic_words": [578, 513, 4688, 1827],
+      "unrestricted_outputs": [321, 192, 1600, 2560],
+      "affine_products": {"gates": [[1, 4], [2, 9], [6, 8], [16, 40], [17, 32], [19, 36]], "outputs": [320, 384, 1792, 3456]}
+    },
+    {
+      "twist": [1, 1],
+      "quadratic_words": [578, 513, 4688, 1830],
+      "unrestricted_outputs": [321, 192, 1600, 2624],
+      "affine_products": {"gates": [[1, 12], [3, 9], [7, 8], [16, 32], [19, 44], [17, 40]], "outputs": [320, 385, 2816, 3328]}
+    }
+  ]
+}

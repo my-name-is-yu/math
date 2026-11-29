@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Runs the repository's checked Lean modules and the exact arithmetic checks.
+# The scope of each numerical check is given in research/w-tensor/CLAIMS.md.
+set -euo pipefail
+unset PYTHONOPTIMIZE
+cd "$(dirname "$0")"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+step() {
+    printf '\nRunning'
+    printf ' %q' "$@"
+    printf '\n'
+    local TIMEFORMAT='Elapsed: %3R s'
+    time "$@"
+}
+
+step lean --version
+step lake build
+for file in research/w-tensor/Contraction.lean research/w-tensor/Specialization.lean research/w-tensor/lean/*.lean; do
+    step lake env lean "$file" | tee -a "$tmp/lean.log"
+done
+# The claim theorems must appear and only Lean's standard axioms may be used.
+for theorem in ordinaryRank_W_ge_3 ordinaryRank_I2W_ge_6 ordinaryRank_WW_ge_8 \
+    ordinaryRank_I2WW_ge_16 ordinaryRank_WWW_ge_20 ordinaryRank_WW_eq_8 \
+    ordinaryRank_I2WW_eq_16 ordinaryRank_WWW_eq_20 \
+    ordinaryRank_octic_W_ge_16 ordinaryRank_octic_opposite_W_ge_16 \
+    fiberCoefficient_map fiberCoefficient_nodes fiberCoefficient_detects common_simple_fibers \
+    ordinaryDecomposition_groupMap kernel_of_full_contraction proper_fraction_at_zero distinct_hinge_minors \
+    simple_product_fiber decomposition_of_fiber_residues minimal_recurrence_hankel \
+    hankel_slices_from_recurrence first_jet_remainder repeated_root_hinge_pairing \
+    HingeTests.common_parameters HingeTests.block_gram_certificate \
+    HingeTests.atom_budget BinaryBlock.separated_moment \
+    BinaryBlock.binary_product_budget BinaryBlock.ApolarChart.hankel_det \
+    BinaryBlock.ordinaryRank_binary_product_chart BinaryBlock.ApolarChart.complementary_nodes \
+    BinaryBlock.nodes_of_separable_apolar BinaryForm.symmetricRank_attained \
+    BinaryForm.exists_normal BinaryForm.ordinaryRank_product_ge \
+    BinaryCover.NormData.eliminant_degree BinaryCover.shift_clear BinaryCover.projected_norm_degree \
+    BinaryCover.polynomial_cokernel_dimension BinaryCover.pencil_cokernel_dimension \
+    BinaryCover.algebra_fiber_length BinaryCover.fiber_length \
+    BinaryCover.pencilOf_equation BinaryCover.point_chart BinaryBlock.cofinite_separable_pencil \
+    BinaryCover.simultaneous_sheet_roots BinaryCover.repeated_cyclic_points \
+    BinaryCover.character_congruences BinaryCover.no_alias BinaryCover.repeated_monomial_weights \
+    BinaryBlock.repeated_dicke_rank BinaryCover.grid_detects BinaryCover.pencilOf_goodTimes \
+    BinaryCover.coordinateRing_reduced BinaryCover.graphEquivAway BinaryCover.graph_localization_reduced \
+    BinaryCover.jet_pair_weights BinaryCover.jet_sheet_rule BinaryCover.diagonal_average \
+    BinaryCover.sheet_quotient_coeff BinaryBlock.jet_pair_rank \
+    BinaryCover.finite_extension_eliminant BinaryCover.no_points_off_eliminant BinaryCover.parameter_derivation \
+    BinaryCover.generic_transverse BinaryCover.cofinite_transverse BinaryCover.split_reduced_algebra \
+    BinaryCover.reduced_of_point_matrices BinaryCover.good_base_times BinaryCover.avoid_base_times \
+    BinaryCover.reduced_transverse_cut BinaryCover.cofinite_split_cut BinaryCover.choose_poles \
+    BinaryCover.presentation_image BinaryCover.normalized_cut_points BinaryCover.normalized_distinct_tuples \
+    BinaryCover.split_separates BinaryCover.common_weights_iff BinaryCover.weights_of_adjugate \
+    BinaryCover.constant_pencil_moments BinaryCover.stable_apolar_row BinaryCover.proper_response \
+    BinaryCover.zero_polynomial_response BinaryCover.regular_fraction BinaryCover.degree_box_response \
+    BinaryCover.pencil_family_points BinaryCover.adjugate_idempotent_weights BinaryCover.input_pencil \
+    BinaryCover.InputPencil.stable BinaryCover.InputPencil.at_zero BinaryCover.InputPencil.original_test \
+    BinaryCover.numerator_one_cut BinaryCover.generic_left_matrix BinaryCover.generic_inverse \
+    BinaryCover.pencil_inverse_regular BinaryCover.original_product_at_zero BinaryCover.constant_product_middle \
+    BinaryCover.source_inverse_regular BinaryCover.source_det_at_zero BinaryCover.source_product_rule \
+    BinaryCover.source_numerator_at_zero BinaryCover.source_weights_of_degree \
+    BinaryCover.adjugate_response BinaryCover.source_numerator_degree BinaryCover.source_weights \
+    BinaryCover.source_affine_nodes BinaryCover.corner_coefficient BinaryForm.gap_alternative BinaryCover.polynomial_box_rule \
+    BinaryCover.source_product_powers BinaryCover.binary_product_equality \
+    StatementExamples.single_w StatementExamples.square_w StatementExamples.dicke_four_two; do
+    grep -Fq "'WTensor.$theorem' depends on axioms:" "$tmp/lean.log"
+done
+
+if awk '/depends on axioms:/ {
+    line = $0
+    sub(/^.*depends on axioms: \[/, "", line)
+    sub(/\]$/, "", line)
+    n = split(line, axiom, /, */)
+    for (i = 1; i <= n; i++)
+        if (axiom[i] != "propext" && axiom[i] != "Classical.choice" && axiom[i] != "Quot.sound") {
+            print $0
+            failed = 1
+        }
+} END { exit failed }' "$tmp/lean.log"; then
+    :
+else
+    printf 'A claim used an axiom outside the standard Lean axioms.\n' >&2
+    exit 1
+fi
+
+for check in check_upper_certificates verify_decompositions verify_cuts count_directions \
+    check_zero_supports verify_moments audit_equations check_grouped dicke_audit rational_w_upper \
+    field_and_koszul_audit check_mm_w_koszul followup_examples check_binary_quintic check_binary_forms \
+    check_cube_grouping check_cube_grouping_upper check_finite_upper check_binary_residue check_cyclic_sextics check_repeated_fibers check_quadrature check_binary_gram check_binary_cover check_binary_response check_source_degree check_statement_examples; do
+    step python3 -B "research/w-tensor/$check.py"
+done
+
+step c++ -O3 -std=c++20 -Wall -Wextra -Werror research/w-tensor/check_f2_pair_certificate.cc \
+    -o "$tmp/check-f2-pair"
+step "$tmp/check-f2-pair" research/w-tensor/certificates/f2_pair_spans.txt

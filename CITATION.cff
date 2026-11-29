@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the archived version you verified."
+title: "Machine-checked results on quadratic XOR-AND circuits, tensor rank of binary form products, and binary polynomial multiplication"
+type: software
+authors:
+  - family-names: Yoshimuta
+    given-names: Yu
+repository-code: "https://github.com/my-name-is-yu/math"
+abstract: >-
+  Three independent research units with Lean proofs and exact finite
+  certificates. (1) A quadratic Boolean map on six inputs that needs six AND
+  gates in a general XOR-AND circuit and seven when every gate has degree at
+  most two, with a verified family whose gap grows without bound. (2) The
+  ordinary tensor rank of separate-mode products of W tensors and, more
+  generally, of binary forms. (3) The general bilinear rank of six-term binary
+  polynomial multiplication, improved bounds at seven and eight terms, and
+  verified XOR-count recurrences. The results were obtained with AI assistance
+  and have not undergone human peer review; every claim is labelled by its
+  verification level.
+keywords:
+  - multiplicative complexity
+  - Boolean circuits
+  - tensor rank
+  - W state
+  - binary forms
+  - bilinear rank
+  - binary polynomial multiplication
+  - Lean
+license:
+  - MIT
+  - CC-BY-4.0

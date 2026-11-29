@@ -1,0 +1,5 @@
+import UnrestrictedBooleanMul.N5.PrefixState
+
+#print axioms UnrestrictedBooleanMul.N5.capacity_obstruction
+#print axioms UnrestrictedBooleanMul.N5.no_twelve_decomposable_span
+#print axioms UnrestrictedBooleanMul.N5.no_all_quadratic_circuit_le_twelve

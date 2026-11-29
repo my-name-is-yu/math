@@ -1,0 +1,21 @@
+Copyright (c) 2026 Yu Yoshimuta
+
+Software source and verification scripts throughout this repository are
+licensed under the MIT License (LICENSES/MIT.txt).
+
+Mathematical write-ups, other documentation, and checked coefficient,
+certificate and enumeration tables are licensed per research unit:
+
+  research/w-tensor   Creative Commons Attribution 4.0 International
+                      (LICENSES/CC-BY-4.0.txt)
+  research/poly8      MIT License (LICENSES/MIT.txt)
+  research/mul5       MIT License (research/mul5/LICENSE)
+
+Third-party material keeps its own license and notice:
+
+  research/mul5/LICENSE-MORSE        excerpts adapted from Gregory Morse's
+                                     unrestricted-boolean-mul (MIT)
+  research/poly8/proofs/wang/LICENSE certificate data by Chengu Wang (MIT)
+
+Version-pinned external dependencies remain under their own licenses. This
+repository does not redistribute the referenced papers.
