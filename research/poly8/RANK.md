@@ -1,4 +1,6 @@
-# General rank of six-term multiplication
+# General rank of small binary polynomial products
+
+For the complete six-term proof, start at [Exact rank 17](#exact-rank-17). The seven-term proof ends with the [pair-sum exclusion](#excluding-twenty-products-by-pair-sums). The [independent replay](independent/README.md) rebuilds both exclusions from the public numerical data.
 
 For full multiplication `Pₙ`, let `H` be spanned by the `2n−1` matrices
 `Hₖ[i,j] = [i+j=k]`. A rank-one product family works precisely when its span
@@ -192,7 +194,7 @@ python3 -B rank6_batch.py .rank-runs/min-500k --conflicts 500000 --seconds 240 -
 
 The batch records the exact CNF, solver log, and either a checked proof, a
 checked witness, or a limit status per case. The current run outcomes are in
-[RESULTS.md](RESULTS.md).
+[RESULTS.md](archive/RESULTS.md).
 
 ## Exact rank 17
 

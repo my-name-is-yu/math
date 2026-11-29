@@ -3,7 +3,7 @@
 **L** means the Lean kernel checked the formal statement. **C** means a
 standalone checker or proof replay verifies the claim. **P** means a
 mathematical argument is supplied in prose. A timed or incomplete experiment
-is recorded in [RESULTS.md](RESULTS.md).
+is recorded in the [historical notebook](archive/RESULTS.md). The [publication overview](README.md) and [independent proof replay](independent/README.md) summarize the main claims.
 
 Run the complete verification suite from the repository root:
 
@@ -22,7 +22,7 @@ Run the complete verification suite from the repository root:
 | **L** | Every eight-term scheme with at most $r+2$ products induces a seven-term scheme with at most $r$ products. In particular the checked exclusion of seven-term budget 20 implies exclusion of eight-term budget 22. | `RankExchange.eight_to_seven` and `eight_excludes_22`. The transfer is L, its seven-term premise is C, and the resulting interval 23–26 is C. |
 | **L** | A linear projection of a product span covers the projected outputs and any marked term within its number of active slots, counted with multiplicity. A linear functional vanishing on all chosen terms vanishes on their span. | `RankExchange.MarkedRestriction.{active_length,marked_local_cover,separator}`. The numerical applications have level C. |
 | **L** | For every $m>0$, $M(6m)\le17M(m)+82m-26$, $M(7m)\le22M(m)+103m-30$, and $M(8m)\le26M(m)+137m-37$. | The saved two-input XOR gate schedules and their arbitrary-length transfer. $M$ counts two-input XOR and AND with free wiring and signal reuse. [Model and comparison](LINEAR.md) |
-| **L** | For every $m>0$, the refined circuits give $M(6m)\le17M(m)+80m-25$, $M(7m)\le22M(m)+101m-29$, and $M(8m)\le26M(m)+133m-36$. The fixed NIST eight-term matrices yield $26M(m)+133m-34$. | `PolyCircuit.P6.reduced_bound`, `P7.reduced_bound`, `P8.reduced_bound`, and `PolyCircuit.Jet8.bound` build on actual gate schedules; corresponding transfer theorems construct a circuit from any correct child. [Circuits and depths](LINEAR.md) |
+| **L** | For every $m>0$, the refined circuits give $M(6m)\le17M(m)+80m-25$, $M(7m)\le22M(m)+101m-29$, and $M(8m)\le26M(m)+133m-36$. The $-36$ bound is `PolyCircuit.Jet8.bound`. The fixed NIST eight-term matrices yield $26M(m)+133m-34$ (`PolyCircuit.P8.reduced_bound`). | `PolyCircuit.P6.reduced_bound`, `P7.reduced_bound`, `P8.reduced_bound`, and `PolyCircuit.Jet8.bound` build on actual gate schedules; corresponding transfer theorems construct a circuit from any correct child. [Circuits and depths](LINEAR.md) |
 | **C** | The fixed eight-term input matrix $T$ has XOR complexity **24**. | An exact-synthesis CNF at budget23 and checked DRAT, plus two verified 24-gate schedules. This refers to the $T$ of the saved NIST scheme. [XOR synthesis](LINEAR.md#sat-による固定行列のゲート下界) |
 | **C** | Explicit full-product circuits give $M(96)\le6,942$ and $M(128)\le11,166$. | Independent symbolic composition with the pinned Yale base circuits checks 1,760,256 and 4,177,920 coefficients and both gate counts. [Gate table](gates_to_512.csv) |
 | **L** | In each of the two remaining six-term profile orientations, a term with nonzero left $x$-coefficient and right constant coefficient cannot supply the missing $x$-coefficient. | `Rank6Last.lean` independently computes the tight output spaces and checks both finite cases. The complete rank proof is C. |
@@ -150,7 +150,7 @@ checks. Exact optimality of the other XOR schedules remains open.
 - The proof suite pins PySAT **1.8.dev24** and six **1.17.0**. PySAT and
   six are MIT-licensed. Bundled solvers retain their respective
   upstream notices. The CI interpreter is Python **3.12.14**.
-  [PySAT license](https://github.com/pysathq/pysat/blob/1.8.dev24/LICENSE.txt)
+  [PySAT license](https://pypi.org/project/python-sat/1.8.dev24/)
 - The independent DRAT verifier is drat-trim at
   `2e3b2dc0ecf938addbd779d42877b6ed69d9a985` under its MIT license.
   The command pins its source hash and builds it.

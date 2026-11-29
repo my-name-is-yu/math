@@ -1,88 +1,49 @@
 # Binary polynomial multiplication over F₂
 
-**The general bilinear rank at six terms is 17.** Two independent
-enumerations cover every admissible input profile, and a single coefficient
-excludes the two remaining left/right orientations. The saved 17-product
-scheme supplies the upper bound. [Rank proof](RANK.md#exact-rank-17)
+For two polynomials $A,B$ of degree less than $n$, we compute the full list of $2n-1$ coefficients of $AB$. A bilinear algorithm of length $r$ writes $AB=\sum_{s=1}^r u_s(A)v_s(B)C_s$, with independent binary linear forms $u_s,v_s$ and fixed output polynomials $C_s$. General bilinear rank is the minimum possible length. The gate bounds below also count additions.
 
-**The seven-term general rank is 21 or 22.** The 22-product construction
-satisfies all 637 coefficient identities. For the lower bound, every
-hypothetical 20-product basis would need 17 distinct non-evaluation forms
-on each side. Their allowed pair sums rule out all such sets. The
-six-by-seven rectangular product has general rank at least 19.
-Restricting the eight-term product at two distinct evaluation points gives
-**23–26** for its general rank. Lean checks the simultaneous inclusion of
-the three evaluation products and the eight-to-seven restriction.
-[Seven-term proof](RANK.md#excluding-twenty-products-by-pair-sums) ·
-[Rectangular proof](RANK.md#six-by-seven-and-the-form-of-a-twenty-term-algorithm)
+## Rank and verification level
 
-At the remaining budget of 21, two left-domain restrictions alone exclude
-20,979,505,520,122,030,063 normalized multisets. Two explicit profiles pass
-every single-slot test on all left domains through dimension three. Requiring
-one common choice of right partners excludes both. The repeated profile
-passes every nonzero input-pair test with the same assignment. Twenty
-comparisons of input products suffice to exclude it once the local right
-restrictions are used. [Rules, witnesses and DRAT](PROFILE_CUTS.md)
+| Input lengths | Earlier bounds in Wang v11 | This artifact | Evidence |
+|---|---:|---:|---|
+| 5 × 5 | 13 | **13** | C. Calibration against a known optimum and an explicit 13-term witness. |
+| 6 × 6 | 16–17 | **17** | C. Exhaustive exclusion through 16 and a 17-term witness. |
+| 7 × 7 | 19–22 | **21–22** | C. Exhaustive exclusion through 20 and a 22-term witness. The proof uses the rectangle $R(6\times7)\ge19$. |
+| 8 × 8 | 21–26 | **23–26** | C. The seven-term exclusion and an L restriction theorem yield the lower bound. A known 26-term witness gives the upper bound. |
 
-Any 21-product scheme must have at least five outputs spanning multiple
-CRT places in each of nine coordinate frames. This condition allows arbitrary
-left and right input factors. In the NIST scheme, replacing up to eight
-complete triples cannot save a product. The unique critical eight-slot
-residual has a Lean-checked obstruction. At eight terms, any symmetric
-25-product scheme needs at least six outputs supported at multiple places
-in each of seven CRT frames. For eight-term 25-product schemes with independent
-inputs, at least four input products must lie outside the full local matrix
-span in each of the six rank-26 CRT frames. With exactly two outside, the
-minimum is 26 and a coefficient table attains it in each representative.
-[CRT completions](OUTSIDE_PAIRS.md) · [Other restrictions](RESIDUALS.md)
+**L** means Lean checked the stated implication or construction. **C** means the finite parts have executable certificates or exhaustive checks. **P** identifies the written steps connecting the computations to bilinear rank. For example, the coefficient matrices must lie in the span of the chosen rank-one matrices. Restricting the left input to the common kernel of some forms kills every term bearing those forms, counting occurrences. A verified lower bound $L$ on that restricted product therefore permits at most $r-L$ such occurrences. [Claim register](CLAIMS.md) · [Proof](RANK.md#exact-rank-17) · [Primary sources](LITERATURE.md)
 
-For every positive block length $m$, the saved XOR circuits give these upper
-bounds on the total number of two-input XOR and AND gates.
+The independent implementation starts from the mathematical description in RANK.md. At six terms it reconstructs all 2,825 restricted lower bounds, enumerates every possible left profile and tests the tight output spaces on both sides. In the surviving relative orientations the coefficient of $x$ in $x\cdot 1$ would have to vanish. At seven terms the rectangular bound forces distinct left forms. Capacity bounds and collisions of pair sums then exclude every feasible set of the remaining 17 forms. [Independent replay and coverage](independent/README.md)
 
-| Split | Bound |
-| ---: | --- |
-| 6 | $M(6m) \le 17M(m)+80m-25$ |
-| 7 | $M(7m) \le 22M(m)+101m-29$ |
-| 8 | $M(8m) \le 26M(m)+133m-36$ |
+## Circuit size
 
-Lean checks the gate schedules, their coefficient identities, and the arbitrary
-block-length circuit construction. Independent Python checks verify every
-coefficient of the 6-, 7-, and 8-term decompositions. Two concrete composed
-circuits use 6,942 gates at 96 terms and 11,166 gates at 128 terms.
-Among 107 sizes with published numeric comparisons, the new catalogue beats
-both the cited value and the matched baseline at 61.
-[Claims and verification levels](CLAIMS.md) ·
-[Gate counts through 512 terms](gates_to_512.csv)
+$M(n)$ is the minimum gate count of a correct Boolean circuit for the full product. Two-input XOR and AND each cost one gate. Wires, fanout and reuse of a signal are free. For every positive block length $m$ the following schedules are verified.
+
+| Split and circuit | Upper bound | Lean theorem in `PolyCircuit` |
+|---|---|---|
+| 6, fixed NIST matrices | $M(6m)\le17M(m)+80m-25$ | `P6.reduced_bound` |
+| 7, fixed NIST matrices | $M(7m)\le22M(m)+101m-29$ | `P7.reduced_bound` |
+| 8, fixed NIST matrices | $M(8m)\le26M(m)+133m-34$ | `P8.reduced_bound` |
+| 8, jet construction | $M(8m)\le26M(m)+133m-36$ | `Jet8.bound` |
+
+NIST published $26M(m)+147m-40$ for eight blocks. The XOR sharing and boundary accounting agree. NIST also allows a constant-one input, which the formal circuit type omits. The same outer schedules can wrap a child circuit in either model. Explicit composed circuits give **6,942 gates at 96 terms** and **11,166 at 128** (C). The earlier comparison values are 6,993 and 11,280. These are upper bounds. [Formal model and transfer](STATEMENTS.md) · [Gate schedules](LINEAR.md) · [Scope of the numerical comparison](LITERATURE.md)
 
 ## Reproduce
 
-On Linux x86-64 with Bash, Python 3.12 with `venv`, a C/C++20 compiler, curl,
-tar, zstd, and sha256sum, run from the repository root:
+Use a checkout of the `research/poly8-rank25` branch (PR #1) or the revision you intend to cite. Run from its repository root. The first command checks the upper witnesses in seconds. The second runs just the new independent rank proof with Python 3.12 and a C++20 compiler. The third runs the full suite, including both rank implementations, Lean and SAT proof replay.
 
 ```sh
+python3 -B research/poly8/verify.py --self-test research/poly8/nist{6,7,8}.txt
+./research/poly8/independent/run.sh
 ./research/poly8/verify_all.sh
 ```
 
-The command fetches the pinned Lean release, Python packages, and
-drat-trim source file. Lean builds with its bundled standard library. The 96- and 128-term
-tests fetch the Find–Peralta circuit archive and verify its SHA-256. The workflow
-uses the same command.
-[Dependency and evidence details](CLAIMS.md) ·
-[CI](../../.github/workflows/poly8-verify.yml)
+**Observed time.** On a fresh Debian 12 arm64 container the full command passed in **43 min 27 s**, including **6 min 33 s** for the independent rank replay. This includes downloading the pinned proof tools and external circuits. The short witness check takes less than a second on the audit host.
 
-## Sources and scope
+The full run requires Linux, Bash, Python 3.12 with venv, a C/C++20 toolchain, curl, tar, zstd and sha256sum, with network access to the pinned dependencies and the published circuit archive. [Build and dependency record](DEPENDENCIES.md) · [CI](../../.github/workflows/poly8-verify.yml)
 
-The scalar coefficient matrices for six, seven, and eight terms come from
-Çalık, Dworkin, Dykas, and Peralta (2019), §4. This artifact provides new XOR
-schedules for the same linear maps and an alternative eight-way CRT coefficient table. It uses Find–Peralta's block recombination
-and gate-count convention. Its gate table compares explicit source anchors
-and a matched recurrence catalogue. The rank proof uses Wang’s restriction
-bounds, which the included standard-library checker verifies from the
-archived certificates. At eight terms the saved scheme uses 26 products.
-[Source comparison](LITERATURE.md) ·
-[Rank search scope](RANK.md) ·
-[Experiment log](RESULTS.md)
+## Limits and research record
 
-AI was used to obtain and document these results. They have not undergone human
-peer review. The proof artifacts and checks define the scope of the reported
-results. [License](../../LICENSE) · [Citation metadata](../../CITATION.cff)
+The exact rank at seven terms and at eight terms remains open in this artifact. The finite exclusions at 21 or 25 products in particular CRT layouts apply only within those layouts. Timed-out SAT runs and unsuccessful searches supply no general exclusion. [Bounded experiments and notebook](RESULTS.md) · [Complete list of scoped claims](CLAIMS.md)
+
+AI was used to derive the results, implement the verifiers and audit the arguments. The work has not undergone human peer review. [License](../../LICENSE) · [Citation metadata](../../CITATION.cff)

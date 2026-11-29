@@ -5,6 +5,7 @@ type: software
 authors:
   - name: "my-name-is-yu/math research contributors"
 repository-code: "https://github.com/my-name-is-yu/math"
+url: "https://github.com/my-name-is-yu/math/tree/research/poly8-rank25/research/poly8"
 license: MIT
 keywords:
   - binary polynomial multiplication

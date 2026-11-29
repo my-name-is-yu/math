@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Reproduce the claim checks, including kernel checks and independent DRAT checks.
-# Bounded research searches and the external Wang lower-bound proof are outside this run.
+# The rank checks include replay of the pinned Wang certificate.
 set -euo pipefail
+unset PYTHONOPTIMIZE
 cd "$(dirname "$0")"
 
 work=$(mktemp -d)
@@ -19,6 +20,8 @@ else
 fi
 "$py" -B - <<'PY'
 from importlib.metadata import version
+if not __debug__:
+    raise SystemExit("Run the Python verifier with assertions enabled.")
 assert version("python-sat") == "1.8.dev24"
 assert version("six") == "1.17.0"
 PY
@@ -26,12 +29,22 @@ PY
 if [[ -n ${LEAN_BIN:-} ]]; then
   lean=$LEAN_BIN
 else
-  lean="$work/lean-4.19.0-linux/bin/lean"
+  case "$(uname -sm)" in
+    "Linux x86_64")
+      package=lean-4.19.0-linux
+      lean_sha=6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe ;;
+    "Linux aarch64")
+      package=lean-4.19.0-linux_aarch64
+      lean_sha=f19136d56bc3a5dc9af21edc88e64256c192d3f42c3e872dbeb30e392d7ad206 ;;
+    *)
+      echo 'Set LEAN_BIN to the pinned Lean executable for this platform.' >&2
+      exit 1 ;;
+  esac
+  lean="$work/$package/bin/lean"
   curl --fail --location --silent --show-error --retry 2 \
-    https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+    "https://github.com/leanprover/lean4/releases/download/v4.19.0/$package.tar.zst" \
     -o "$work/lean.tar.zst"
-  printf '%s  %s\n' 6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe \
-    "$work/lean.tar.zst" | sha256sum -c -
+  printf '%s  %s\n' "$lean_sha" "$work/lean.tar.zst" | sha256sum -c -
   tar --zstd -xf "$work/lean.tar.zst" -C "$work"
 fi
 [[ $("$lean" --githash) == 6caaee842e9495688c1567e78c0e68dbb96942aa ]]
@@ -52,13 +65,8 @@ export LEAN_PATH="$work/olean"
 for module in Correctness BlockAlgebra XorNet BlockCircuit Recurrences ReducedRecurrences JetRecurrence Rank6Last RankExchange RankTransfer MarkedRestriction ResidualSeven; do
   "$lean" -DwarningAsError=true -o "$LEAN_PATH/$module.olean" "./$module.lean" | tee "$work/$module.out"
 done
-if grep -E 'sorryAx|Lean.ofReduceBool' "$work/Correctness.out" "$work/Recurrences.out" "$work/ReducedRecurrences.out" "$work/JetRecurrence.out" "$work/Rank6Last.out" "$work/RankExchange.out" "$work/RankTransfer.out" "$work/MarkedRestriction.out" "$work/ResidualSeven.out"; then exit 1; fi
-grep -q 'RankExchange.ResidualSeven.no_seven' "$work/ResidualSeven.out"
-grep -q 'RankExchange.MarkedRestriction.marked_local_cover' "$work/MarkedRestriction.out"
-grep -q 'RankExchange.eight_excludes_22' "$work/RankTransfer.out"
-grep -q 'PolyCircuit.Jet8.bound' "$work/JetRecurrence.out"
-grep -q 'PolyCircuit.P8.reduced_bound' "$work/ReducedRecurrences.out"
-grep -q 'PolyCircuit.P8.bound' "$work/Recurrences.out"
+LC_ALL=C sort "$work"/*.out > "$work/axioms.txt"
+diff -u lean-axioms.txt "$work/axioms.txt"
 printf 'Lean elapsed: %s seconds\n' "$((SECONDS-begin))"
 
 printf '\n== Coefficients and gate counts ==\n'
@@ -215,4 +223,8 @@ check_span() {
 "$py" -B verify_symmetric2.py nist6.txt nist7.txt nist8.txt "$work/crt8.txt"
 "$py" -B extensions2.py nist6.txt nist7.txt nist8.txt "$work/crt8.txt" --independent --exact
 printf 'Finite span checks: %s seconds\n' "$((SECONDS-start))"
+printf '\n== Independent reconstruction of the general rank exclusions ==\n'
+start=$SECONDS
+VERIFY_PYTHON="$py" ./independent/run.sh
+printf 'Independent reconstruction: %s seconds\n' "$((SECONDS-start))"
 printf '\nAll checks passed in %s seconds.\n' "$((SECONDS-begin))"
