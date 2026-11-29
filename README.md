@@ -4,13 +4,13 @@
 
 Three independent research units, each with Lean proofs and exact finite certificates. Every claim carries a label that says how it was verified.
 
-AI was used to derive these results, write the proofs and implement the checkers. **The work has not undergone human peer review.** Priority over earlier work was checked against the primary literature we could read, and each unit lists what could not be checked.
+AI was used to derive these results, write the proofs and implement the checkers. **The work has not undergone human peer review.** Each unit cites the earlier work we know of, including work found after first publication, and lists what could not be checked.
 
 ## Results
 
-### 1. Quadratic circuits are not always optimal for quadratic Boolean maps
+### 1. Where quadratic circuits stop being optimal for quadratic Boolean maps
 
-Count only AND gates in XOR–AND circuits over F₂. A quadratic map on six inputs with four outputs needs **six AND gates in an unrestricted circuit and seven when every gate must have degree at most two**. Boyar and Find record the general question as open; Mirwald and Schnorr settled one and two outputs. Taking k disjoint copies of a five-output variant gives a difference of at least k (Lean).
+Count only AND gates in XOR–AND circuits over F₂. Mirwald and Schnorr proved that circuits whose gates all have degree at most two are optimal for one and two quadratic outputs, and Boyar and Find record the general question as open. Y. Obuchi published the first counterexample, a five-output map with six versus seven AND gates, on 2026-11-25. Independently of it, this unit finds a different five-output example and a **four-output map on six inputs that needs six AND gates in an unrestricted circuit and seven when every gate must have degree at most two**. For three outputs it finds no difference on six or seven inputs, and it shows that no difference occurs below six AND gates (written proof). Taking k disjoint copies of a five-output example gives a difference of at least k (Lean).
 
 The counterexample can be checked in about ten seconds with Python alone:
 

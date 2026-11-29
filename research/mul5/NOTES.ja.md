@@ -18,7 +18,7 @@
 
 **独立な出力が4本でも、高次の相殺で1 AND節約できる。** 新しい6入力の反例は一般6 AND、全二次7 AND。共通の6ゲート回路の出力補正を4通り変えると、この1通りだけで差が生じる。新例の3出力への全15射影では両モデルの最小値が一致する。 [4出力の構成と証明](four-output-gap/README.md) · [検証水準](four-output-gap/CLAIMS.md)
 
-**6入力・5出力の二次写像で、一般 XOR–AND 回路は6 AND、全ワイヤが二次以下の回路は7 ANDを要する。** 6 ANDの回路の高次ランクは1。ランク1の転送予想と Boyar–Find の一般の問いに対する反例である。係数表、Lean の真理値表検査、独立下界検査を単独で実行できる。回路モデルでの厳密値の Lean 証明も収録した。 [反例の公開単位](transfer-gap/README.md) · [反例の主張一覧](transfer-gap/CLAIMS.md) · [回路モデルの Lean 証明](GapCircuitExact.lean)
+**6入力・5出力の二次写像で、一般 XOR–AND 回路は6 AND、全ワイヤが二次以下の回路は7 ANDを要する。** 6 ANDの回路の高次ランクは1。ランク1の転送予想と Boyar–Find の一般の問いに対する反例である。ただし最初の反例は Obuchi が 2026-11-25 に公開した別の5出力写像であり（[Obuchi 2026a](https://doi.org/10.5281/zenodo.24525440)）、この例はそれを知らずに独立に得た。入力の線形変換では互いに移らない。係数表、Lean の真理値表検査、独立下界検査を単独で実行できる。回路モデルでの厳密値の Lean 証明も収録した。 [反例の公開単位](transfer-gap/README.md) · [反例の主張一覧](transfer-gap/CLAIMS.md) · [回路モデルの Lean 証明](GapCircuitExact.lean)
 
 この反例の出力を射影すると、非零な真部分空間372個すべてで一般回路と全二次回路の最小値が一致する。3出力では最大5 AND、4出力では最大6 ANDであり、各射影について一般の下界と全入力の係数表を照合できる。 [出力射影の厳密値](projections/README.md)
 
@@ -42,6 +42,6 @@ Bash、Git、Python 3.10以上、C++20コンパイラ、Lean 4.35.0-rc3を使用
 
 ## 先行研究と限界
 
-Morse の固定コードから13 ANDの係数、ブール ANF、回路と制限に関する基本型、Mul₄ の下界を借りた。局所ワイヤ空間の閉包と二次写像の転送反例はこのリポジトリの成果である。二次形式1本・2本の転送は Mirwald–Schnorr の結果。二次回路の意味と一般の問いは Boyar–Find の定義に従った。 [Morse 固定ソース](https://github.com/GregoryMorse/unrestricted-boolean-mul/tree/68dede67a4fdc23325bb0a6ecafb084777d4cefe) · [Mirwald–Schnorr](https://doi.org/10.1016/0304-3975(92)90235-8) · [Boyar–Find](https://doi.org/10.1016/j.tcs.2018.02.023)
+Morse の固定コードから13 ANDの係数、ブール ANF、回路と制限に関する基本型、Mul₄ の下界を借りた。局所ワイヤ空間の閉包と、4出力の反例・3出力の転送・最小予算・高次ランクによる上界はこのリポジトリの成果である。M と Q の最初の分離は Obuchi の5出力例（[Obuchi 2026a](https://doi.org/10.5281/zenodo.24525440)）で、5出力の反例はこれと独立に得た。具体例を示さない双線形写像の多項式の差は Obuchi の続報（[Obuchi 2026b](https://doi.org/10.5281/zenodo.24560511)）。二次形式1本・2本の転送は Mirwald–Schnorr の結果。二次回路の意味と一般の問いは Boyar–Find の定義に従った。 [Morse 固定ソース](https://github.com/GregoryMorse/unrestricted-boolean-mul/tree/68dede67a4fdc23325bb0a6ecafb084777d4cefe) · [Mirwald–Schnorr](https://doi.org/10.1016/0304-3975(92)90235-8) · [Boyar–Find](https://doi.org/10.1016/j.tcs.2018.02.023)
 
 成果はAIを使って得たもので、人間による査読を経ていない。Lean の定理、有限検査、手書きの帰着は確認水準を個別に記録した。 [CLAIMS.md](CLAIMS.md) · [RESULTS.md](RESULTS.md) · [MIT License](LICENSE) · [上流のライセンス](LICENSE-MORSE) · [引用情報](../../CITATION.cff)
