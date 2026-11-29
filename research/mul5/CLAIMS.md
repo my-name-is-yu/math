@@ -2,6 +2,21 @@
 
 **L** は Lean カーネル、**C** は再現可能な有限検査、**P** は文章の証明。L と C の再現は `./research/mul5/verify.sh --full`。時刻と所要時間は [RESULTS.md](RESULTS.md) にも記録する。依存定理のビルド水準と、未ビルドの上流モジュールは [DEPENDENCIES.md](DEPENDENCIES.md) に記載する。
 
+## 独立検算と直和（2026-11-29）
+
+F は [4出力写像](four-output-gap/README.md)、G は [5出力写像](transfer-gap/PROOF.md)。M は一般の最適値、Q は全ゲートが二次以下での最適値である。この節の独立検査は [再現手順](transfer-followup/README.md) から実行する。P の結論と、その根拠になる有限な C の結果を区別した。
+
+| ID | 水準 | 主張と検証範囲 |
+|---|---|---|
+| F-1 | C、帰着 L | 提示式から F の M=6、Q=7 を独立再現。64入力、651積、591占有類、生成される133,251平面を検査。6入力の二次ゲート置換は全21,669,376順序対を別方式で再現。任意入力数の帰着は既存の `Semantic.flatten`。[検査](transfer-followup/README.md) |
+| DS-F | C/P | F の2コピーの一般上界12、二次上界14を全4,096入力で再生。1コピーの最適な高次方向に関する591空間・1,564,744候補の有限検査は C。2コピーの厳密値 M=12、Q=14 の回路帰着は P。混合行列次元3以下の正規形と、次元4,5で使うグラフ制限の全数検査は C。[一般の下界](transfer-followup/direct/DOUBLE.md) · [二次下界・前半](transfer-followup/direct/CROSS_RANK.md) · [後半](transfer-followup/direct/FOUR-FLAT.md) |
+| DS-5G | L/P | G の k コピーの一般6k上界は `G5Blocks.unrestricted_blocks`（L）。独立なブロック上の因子の純粋性補題は `DirectSumGatePurity.separated_product`（L）。一般下界6kへの帰着全体は P。[回路](transfer-followup/direct/kernel/G5Blocks.lean) · [証明](transfer-followup/direct/DIRECT-SUM.md) |
+| DS-5Q | L/C | G の k コピーで一般6k上界、意味的二次7k下界、アフィン積7k上界を同じ5k出力に対して一つのカーネル検査で証明。従って Q=7k かつ差は少なくとも k（水準 L、`FiveBlock.quantitative_gap`）。独立な209,216組の有限幾何は C。[最終定理](transfer-followup/direct/kernel/QuantitativeGap.lean) · [有限検査](transfer-followup/direct/verify_direct_sum.py) · [証明](transfer-followup/direct/DIRECT-SUM.md) |
+| SHIFT | C/P | 二次接頭部の後に一組の p,q の共通非零高次部分をもつシフト積を置く構成は、全二次読み出しを追加1 AND 以内で同時転送できる。271表・33,979部分集合の有限部分は C、任意次元への帰着は P。元の対で3接頭部出力を保つ32,768部分集合の厳密な分類は C（差1が287）。[一般の族](transfer-followup/shifts/SHIFT-FAMILY.md) · [固定対](transfer-followup/shifts/original/README.md) |
+| TR-8 | L/C/P | 新しい2変数の積を非零出力列に加えると一般の最適値は厳密に+1（`PrivatePair.private_pair_lower/upper`、L）。6入力の C の定理と合わせ、固定座標の8入力独立三つ組1,465,702,348,117空間で一致。1,008表を全256入力で検査（C）。一般の固定対の高次相殺回路から取る3出力の同予算転送は P、うち9,553,950通りの有限被覆は C。[範囲](transfer-followup/eight/README.md) |
+| MUL-12 | C/P | Mul₅ の目標 U に対し、アフィン積生成空間 A の商次元0,1,2における dim(A∩U) の最大値は3,5,6（独立2方式、C）。9アフィン積と3個の追加ゲート、8アフィン積と同一対の4高次積を持つ12ゲート回路を排除。後者の330空間は C、回路からの帰着は P。高次ランク1の12ゲート回路には二次以下の二因子から高次を生む AND が4個以上必要（P）。[証明・検査](transfer-followup/mul5/MUL5.md) |
+| LIT | C/P | 公開回路222件を原係数から検算。二次出力で高次中間値がある26件は同数のアフィン積で実現できる（C）。出力の二次部分の次元 d に対する Q≤⌈d/2⌉M は Mirwald–Schnorr の2出力定理からの系（P）。[原典・調査範囲](transfer-followup/LITERATURE.md) |
+
 ## 主結果と検証水準
 
 | ID・水準 | 主張 | 検証 |
