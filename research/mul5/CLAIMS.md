@@ -2,6 +2,28 @@
 
 **L** は Lean カーネル、**C** は再現可能な有限検査、**P** は文章の証明。L と C の再現は `./research/mul5/verify.sh --full`。時刻と所要時間は [RESULTS.md](RESULTS.md) にも記録する。依存定理のビルド水準と、未ビルドの上流モジュールは [DEPENDENCIES.md](DEPENDENCIES.md) に記載する。
 
+## 最小予算と高次ランクによる加法上界
+
+この節の有限結果は `./research/mul5/small-budget/verify.sh` から再生できる。一般の定理には文章の証明が残る。[研究記録](small-budget/README.md)
+
+| ID | 水準 | 主張と検証範囲 |
+|---|---|---|
+| MIN-5 | P | 任意入力数・出力数で $M\le5$ なら $Q=M$。既知の $M=6,Q=7$ と合わせ、差の生じる最小一般 AND 数は6。二次ワイヤを与えた上でのスカラーの Walsh 展開、ランク1の軽い代表、既存の7座標以下の予算5の定理、下記の8座標の全数検査を使う。[全域の帰着](small-budget/STRUCTURE.md) |
+| MIN-8C | C | 5 AND の8座標の二つの正規化したゲート順序は22,320空間と5,020空間を与える。独立実装が網羅を再計算し、全27,340係数表の全出力を各256点で照合。[範囲と表形式](small-budget/CENSUS.md) |
+| ADD | P | 高次ランク $r$、$s$ AND の任意の履歴に対して $Q\le s-r+f(r)$。$D_r=(4r+7)(55^{2r}-1)/2$、$f(r)=\binom{D_r}{2}$ と取れる。最小履歴では $Q\le M+f(M-m)$。余裕が有界なら $M\to\infty$ で $Q/M\to1$。既知の直和を $6k$ AND 以下で計算する全ての履歴で $r=\Omega(\log k)$。ランクを固定上限で制限した最小履歴をもつ写像の比の最大値は有限探索で決定可能。[証明と系](small-budget/ADDITIVE.md) |
+| LOW-R | P | $r=1$ で $Q\le s+8$、$Q/s\le21/13$。$r\ge2$ で $Q\le r(s-r)-r+2$、さらに $r=2,\ s\ge5$ で $Q\le2s-5$。Mul₅ についてこれらの式だけでは一般下界12は従わない。[証明と適用範囲](small-budget/UPPER.md) |
+| LOC-7 | P/C | ランク1の分離履歴では二次以下の二因子から高次を生む全ゲートが共通の6または7線形座標だけに依存する。ランク1の7 AND 履歴で $Q\ge9$ の出力には本質的入力がちょうど7個必要。5座標の全65,536剰余類と、既存6座標表の36該当回路の検査はC、任意入力数への主張はP。[支持の証明と検査](small-budget/SEVEN-GATE-LOCALIZATION.md) |
+| LOW-C | C | 局所補題の有限検算。5変数の二次関数65,536個、指定した空間の11,880積、Walsh 展開の256履歴を検査。[検査器](small-budget/upper_check.py) |
+| R1-7 | P/C | 入力数を問わず、高次ランク1の7 AND 履歴では全二次読み出しが同時に8積以内。7座標に残る三つの接頭部で指定した辺の数は0、0、5,112、いずれにも三角形はない。先行する返りを使う第3の高次積には48個の可解な条件があり、全解が1積以内で返る。有限計算は独立2実装でC、回路全体への帰着はP。[証明と再現手順](small-budget/constructions/SEVEN-BIRTHS.md) |
+| PORT | P | $s$ AND の二因子に直接入る入力線形部分の張る次元が $2s-1$ 以上なら全二次読み出しは $s$ 積以内。本質的入力次元が $2M-1$ 以上の写像には差がない。[最初のゲートを除く証明](small-budget/KERNEL.md) |
+| PAIR | P | 二次接頭部の後の全積が接頭部と入力のみに依存する場合、接頭部2積以下で $Q\le s$、3積で $Q\le s+1$。$s\le8$ かつ $r\ge2$ でも $Q\le s+1$。いずれも全二次読み出しについての履歴予算との比較。[証明](small-budget/constructions/PARALLEL.md) |
+| PAIR-C | C | 複数の対を使う指定の7入力230,400選択と8入力67,200選択で、8ゲートの高次ランクは2、全二次読み出しは9積以内。全シフト・係数表・部分集合を再検査。[構成と範囲](small-budget/constructions/PARALLEL.md) |
+| PAIR-7 | C/P | 指定の7入力族の全230,400選択で $Q-M\le1$、$M/Q\ge6/7$。14,400代表の行置換・出力ランク分布はC、ランク1の7ゲート履歴を含む別回路との比較はP。[証明](small-budget/constructions/PARALLEL.md#comparing-the-optima-for-all-230400-seven-input-selections) · [検査器](small-budget/constructions/verify_seven_profiles.py) |
+| PAIR-8 | C/P | 指定の8入力族の全67,200選択で $Q-M\le1$。525代表を検査し、12,288選択は $Q=9$ で本質的入力数8、54,912選択は $Q\le8$（C）。前者全ての $M=8$、および全選択の最適値の比較は LOC-7 と次元勘定によるP。[検査器](small-budget/constructions/verify_eight_covers.py) |
+| TWO-HIGH | P/C | 8入力6出力で $M=8,Q=9$。提示した8 AND 回路の高次ランクは2。全256入力の真理値、商空間の全候補、および44,731,051因子平面の検査はC。一般7 AND の排除への帰着はP。[係数表と下界](small-budget/constructions/PARALLEL.md#an-eight-input-map-attaining-the-allowance-at-high-rank-two) |
+| NEST | P/C | 既存反例の1〜5入力を独立な二次式で置き換え、補空間に独立な新変数を残すと三次項が生じる。入出力が変数を共有する所定の7・8入力族では二次のまま残る置換は内側の接頭部だけを使う。8入力では順序付きコア13,124,160通りを対象とする。行列階数・マスクの分類はC、一般の混合項と一方向置換への帰着はP。[各族の定義と数](small-budget/constructions/NESTING.md) |
+| FEEDBACK | P/C | 既存2履歴の各6ゲートに任意の1 AND を追加して全二次読出しを残す場合、入力を増やしても損は高々1。以前の返りを含めた低次因子の全698,027平面のうち指定高次部分に戻るものは各16。全13個の剰余類の係数表と全651積による検査はC、任意入力数および一般最適値への帰着はP。[証明と厳密値](small-budget/constructions/FEEDBACK.md) |
+
 ## 独立検算と直和（2026-11-29）
 
 F は [4出力写像](four-output-gap/README.md)、G は [5出力写像](transfer-gap/PROOF.md)。M は一般の最適値、Q は全ゲートが二次以下での最適値である。この節の独立検査は [再現手順](transfer-followup/README.md) から実行する。P の結論と、その根拠になる有限な C の結果を区別した。

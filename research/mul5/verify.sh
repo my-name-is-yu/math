@@ -23,6 +23,8 @@ timed() {
   printf 'Elapsed %ds\n' "$((SECONDS - started))"
 }
 
+timed ./small-budget/verify.sh
+
 if [[ "$profile" == --python-only ]]; then
   timed ./four-births/verify.sh --finite-only
 else
