@@ -108,6 +108,6 @@ Two further commands cover results that the main suite does not run:
 
 The definitions of quadratic circuits and the open question follow Boyar and Find. The transfer theorems for one and two quadratic forms are due to Mirwald and Schnorr. The 13-gate circuit for Mul₅, the Boolean ANF library, the basic circuit and restriction types and the lower bound for Mul₄ are taken from Morse's code at a pinned commit. [Morse, pinned source](https://github.com/GregoryMorse/unrestricted-boolean-mul/tree/68dede67a4fdc23325bb0a6ecafb084777d4cefe) · [Literature notes](transfer-followup/LITERATURE.md)
 
-A search of the primary literature found no earlier explicit separation between M and Q. Magnus Find's doctoral thesis could not be consulted, so priority is not established.
+An independently found five-output example on six inputs, also with six versus seven AND gates and a Lean proof, was published on 2026-11-25 (Y. Obuchi, "Six AND Gates Beat Seven", [doi:10.5281/zenodo.24525440](https://doi.org/10.5281/zenodo.24525440)). The four-output map, the check of all three-output projections and the k-copy amplification in this unit go beyond that note. Magnus Find's doctoral thesis could not be consulted.
 
 AI was used to derive these results, write the proofs and implement the checkers. The work has not undergone human peer review. [MIT License](LICENSE) · [Upstream license](LICENSE-MORSE) · [Citation metadata](../../CITATION.cff)
