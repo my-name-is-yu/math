@@ -2,7 +2,7 @@
 
 # Math
 
-Three independent research units, each with Lean proofs and exact finite certificates. Every claim carries a label that says how it was verified.
+The repository contains research units with Lean proofs and exact finite certificates, and a collection of [problems and proofs](research/problems/README.md). The original three units label their claims by verification method. The collection links the mathematical arguments and the checks supplied for each topic.
 
 AI was used to derive these results, write the proofs and implement the checkers. **The work has not undergone human peer review.** Each unit cites the earlier work we know of, including work found after first publication, and lists what could not be checked.
 
@@ -54,7 +54,7 @@ All commands run from the repository root on Linux. Each unit pins its own toolc
 
 The Lake project at the repository root (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `requirements.txt`, `verify-w-tensor`) belongs to the tensor-rank unit. The other two units install or locate their own Lean and do not use it.
 
-Continuous integration runs one workflow per unit. [Workflows](.github/workflows)
+Pull requests and pushes to main run four finite-certificate suites in parallel. To reproduce them locally, run `./verify-certificates` with Python 3.12 and a C++20 compiler, or pass `mul5`, `w-tensor`, `poly8`, or `problems` to select a suite. These checks cover selected explicit witnesses, enumerations, and identities. General theorems and lower bounds can require the written arguments, Lean builds, and other checks linked in each unit. Start the corresponding [full verification workflow](.github/workflows) manually to replay its formal checks.
 
 ## Layout
 
@@ -65,7 +65,7 @@ research/poly8/      bilinear rank and XOR circuits for binary polynomial multip
 lakefile.toml …      Lean project of the tensor-rank unit
 ```
 
-Research logs written during the work are kept in each unit and are partly in Japanese.
+The three earlier units retain their original research logs, some of which are in Japanese.
 
 ## License and citation
 

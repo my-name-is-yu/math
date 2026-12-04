@@ -1,0 +1,39 @@
+import GraphHomGraphs
+import GraphHomExamples
+
+#print axioms GraphHomCount.Pattern
+#print axioms GraphHomCount.graph
+#print axioms GraphHomCount.degree
+#print axioms GraphHomCount.count
+#print axioms GraphHomCount.matrix
+#print axioms GraphHomCount.endpoints
+#print axioms GraphHomCount.host
+#print axioms GraphHomCount.input
+#print axioms GraphHomCount.Claim
+#print axioms GraphHomCount.tables
+#print axioms GraphHomCount.partition
+#print axioms GraphHomCount.table_value
+#print axioms GraphHomCount.preserves
+#print axioms GraphHomCount.homEquiv
+#print axioms GraphHomCount.count_eq
+#print axioms GraphHomCount.occurrence
+#print axioms GraphHomCount.expand
+#print axioms GraphHomCount.expand_poly
+#print axioms GraphHomCount.host_length
+#print axioms GraphHomCount.pairWord
+#print axioms GraphHomCount.pair_length
+#print axioms GraphHomCount.endpoint_at
+#print axioms GraphHomCount.expand_input
+#print axioms GraphHomCount.rate
+#print axioms GraphHomCount.absorb
+#print axioms GraphHomCount.absorb_polynomial
+#print axioms GraphHomCount.input_length
+#print axioms GraphHomCount.input_bound
+#print axioms GraphHomCount.count_weighted
+#print axioms GraphHomCount.count_bounded_degree
+#print axioms GraphHomCount.degree_eq
+#print axioms GraphHomCount.present
+#print axioms GraphHomCount.Examples.triangle
+#print axioms GraphHomCount.Examples.triangle_check
+#print axioms GraphHomCount.Examples.triangle_to_triangle
+#print axioms GraphHomCount.Examples.triangle_to_edge

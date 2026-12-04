@@ -1,0 +1,41 @@
+# Euler Partitions and a Multigraph Counterexample
+
+## Conclusions and Definition of the Distribution
+
+**The question for general simple graphs remains open.** As the degree grows, however, both the cost of rejection in the Euler sampling procedure and the variation in the weights of individual half-partitions are bounded by o(1) bits per vertex. Thus L1 is equivalent to asking whether at least a 2^{-O(n)} fraction of all k-factors have the property that both they and their complements admit 1-factorizations. The statement is false for multigraphs, even when restricted to connected graphs with degree a power of two and Δ≤n/4. All probabilities below are for a single unconditioned trial, with red and blue distinguished. No counterexample for simple graphs has been obtained. In the simple-graph construction obtained by blowing up each vertex of the triangular prism and replacing each edge bundle with a complete bipartite block, the success probability of a uniformly sampled half-partition instead tends to 1 (final section).
+
+Let G be a loopless d=2k-regular graph on n vertices. At each vertex, independently and uniformly pair up its 2k incident half-edges. Reject if any of the resulting closed trails has odd length. A trail may revisit vertices. If all trails have even length, color each trail alternately red and blue, choosing independently and uniformly between the two alternating colorings. Let h be the number of trails and m=nk. Write F for the red k-factor and W=(2^k/binom(2k,k))^n. For a fixed F, let E_F denote expectation under uniform local bijections between the half-edges of the two colors. Then
+$$
+  p(F)=W\,\mathbb E_F[2^{-h}],\qquad q(G)=\sum_{F\ \mathrm{good}}p(F).
+$$
+At each vertex there are k! pairings compatible with F, and once a compatible pairing has been chosen, the alternating coloring of each of the h trails must be specified. A single fixed full edge coloring directly yields binom(2k,k) distinct choices of F, and different full colorings can yield the same F. The third generation of D already includes measurements on planted instances with Δ≤n/4. The worst-case value remains undetermined.
+
+## Trail Lemma for Simple Graphs (Proof in Prose)
+
+**Lemma.** For any simple 2k-regular graph, E[h]≤C n log(k+1)/k both under the unconditional pairing distribution and under the uniform distribution on pairings compatible with any fixed k-factor. Here C is an absolute constant.
+
+Fix a starting endpoint for each edge. Traverse a given edge once, then follow its trail by revealing the previously unexposed local pairs in order. Let L be the length of the trail. It closes when the initial half-edge left at the starting vertex is selected again. Summing 1/L over all starting edges gives h. The proof below applies for sufficiently large k. For small k, the bound h≤nk suffices after increasing the absolute constant.
+
+Set T=⌊k²/256⌋ and r=⌊k/4⌋, and follow the trail until the number of arrivals at some vertex exceeds r. Until then, under either distribution, there are at least k/2 candidates for the next half-edge. Because the graph is simple, the conditional probability of next arriving at any single vertex specified by the history is at most 2/k. Fix a time of first appearance and condition on the identity of the vertex first encountered at that time. The probability of returning to that vertex about r times within the next T steps is at most binom(T,r−2)(2/k)^{r−2}, with the indicators set to zero after the exploration stops. Summing over the two endpoints of the initial edge and at most T first-appearance times gives a probability of (T+2)exp(−Ω(k)) that an arrival count exceeds the threshold. There is no factor of n in this sum.
+
+When the arrival counts stay within the threshold, closure at step j requires first moving to the starting vertex and then selecting the starting half-edge. Each of these choices has conditional probability at most 2/k, and the predetermined first step does not close the trail. Hence E[1/L]≤4(1+log T)/k²+1/T+(T+2)exp(−Ω(k)). Summing over all nk edges proves the lemma. The argument uses simplicity to bound the probability of moving to a specified vertex.
+
+**Corollary 1.** For every F, W·2^{-C n log(k+1)/k}≤p(F)≤W. This follows from Jensen’s inequality. Replacing the Euler distribution with the uniform distribution on k-factors changes conditional event probabilities by a factor of at most 2^{C n log(k+1)/k} in either direction.
+
+**Corollary 2.** If every connected component has an even number of edges, the unconditioned acceptance probability is at least 2^{-O(n log²(k+1)/k)}. By the unconditional version of the lemma and Markov’s inequality, at least half of the pairings have h≤2E[h]. When two trails meet at a vertex, switching two local pairs merges them into one trail. Continue until each connected component has a single trail. All resulting trails have even length. At most 4h half-edges have partners different from their original partners. Given the resulting pairing, one can specify the original by listing the changed half-edges and specifying the original partner of each at its vertex. With s=⌈8E[h]⌉, the number of preimages is at most Σ_{j≤s}binom(2nk,j)(2k)^j. Its logarithm has the stated order, with no additional log n factor. Every positive-degree class 1 graph satisfies this parity condition because each component has a perfect matching.
+
+Let K be the total number of k-factors and M the number of good ones. In particular,
+$$
+ 2^{-O(n\log^2(k+1)/k)} M/K\ \le q(G)\le\ 2^{O(n\log(k+1)/k)}M/K .
+$$
+Likewise, log₂ q=log₂ M−n log₂(binom(2k,k)/2^k)+error, where the error lies between −C n log(k+1)/k and 0. This supplies the reverse bound that was missing for κ in D. **The unresolved issue is a lower bound on M.** The acceptance probability of the sampling procedure can be removed from the prerequisites for resolving it.
+
+## A Counterexample with Parallel Edges and the Role of Simplicity (Level P+C)
+
+Take the three perfect matchings of the triangular prism formed by grouping each vertical edge i with the edge opposite its endpoint in each of the two triangles. In matching i, replace each edge by t_i distinguishable parallel edges. Choose the t_i as nearly equal as possible, with d=Σt_i=2k. Assigning a color to each copy of a perfect matching gives a class 1 graph. The cut between the two triangles has d edges, and in every d-edge-coloring exactly one edge of each color crosses it. Thus the exact number of good red edge sets is
+$$
+ M=\sum_{x_1+x_2+x_3=k}\prod_{i=1}^3\binom{t_i}{x_i}^3.
+$$
+The three bundles of each type must contribute the same number of edges. When the counts agree, the copies can be matched one-to-one to obtain the factorizations. Select each edge from the nine bundles independently with probability 1/2. Once the counts in the first two bundles, one representative from each of two different types, are fixed, the counts in all seven remaining bundles are determined. Each point probability is O(1/√d). Therefore M≤2^{3d}O(d^{-7/2}). On six vertices, W≤2^{-3d}O(d³), so q≤O(d^{-1/2}). The constants are absolute, and the bound holds for d=2^j as well.
+
+To join b copies into a connected graph, remove one edge from each of two components and join the endpoints across the components with two new edges. Both sides have even numbers of vertices. The trails containing the two original edges merge, and all other trails are unaffected. Since both sides have even numbers of edges, if either distinguished trail has odd length, its side contains another odd trail. On acceptance, glue the two distinguished edges with their alternating colorings in phase, and choose the phases after gluing independently. The event that both halves admit edge colorings is invariant under swapping red and blue throughout either component, so matching the phases leaves its probability unchanged. Every perfect matching crosses an even shore an even number of times, so edge colorings can be glued and the operation can also be reversed. Consequently q multiplies, n=6b, Δ≤n/4 for sufficiently large b, and −log₂ q/n≥(log₂ d)/12−O(1). Passing to simple graphs changes the degrees and the required equalities, so this family cannot be used to refute L1 on simple inputs.
