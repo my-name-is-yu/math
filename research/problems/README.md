@@ -2,6 +2,8 @@
 
 Each entry states a question, the hypotheses of the result, and its evidence. AI assisted the derivations and verification code. These manuscripts have not undergone independent human peer review. A finite check establishes only the cases it enumerates. Each formal theorem has the hypotheses in its Lean declaration.
 
+To reproduce a Lean result, start with the verification instructions in its entry. For example, the [determinantal size bound modulo four](matrix-representations/README.md#verification) gives the theorem name, hypotheses, and build command. The [Lean workflow](../../.github/workflows/problem-proofs.yml) runs the collection’s formal checks on request. The [automatic CI checks](../../verify-certificates) run selected finite computations on pushes to main and on pull requests.
+
 - [Which forbidden permutations admit efficient weighted counting?](pattern-avoidance/README.md)
 - [What is the rank of the six-site hexacode tensor?](hexacode/README.md)
 - [How fast can we detect a directed Hamiltonian cycle?](directed-cycles/README.md)
