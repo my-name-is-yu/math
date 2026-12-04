@@ -2,7 +2,7 @@
 
 # Math
 
-Three independent research units, each with Lean proofs and exact finite certificates. Every claim carries a label that says how it was verified.
+The repository contains research units with Lean proofs and exact finite certificates, and a collection of [problems and proofs](research/problems/README.md). The original three units label their claims by verification method. The collection links the mathematical arguments and the checks supplied for each topic.
 
 AI was used to derive these results, write the proofs and implement the checkers. **The work has not undergone human peer review.** Each unit cites the earlier work we know of, including work found after first publication, and lists what could not be checked.
 
