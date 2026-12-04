@@ -4,7 +4,7 @@ For affine determinantal representations over the integers modulo four, the size
 
 The coefficient ring, allowed matrix entries and quantification over masks differ between these bounds. The manuscripts specify each model.
 
-The size bound is [modFour_quadratic](../proofs/Core/DCHessianLower.lean). In size four the certified interval used here is 11 through 15.
+At `n = 4` the general bound gives `m ≥ 7`. The [mathematical note](mod-four.md) reports the sharper interval 11 through 15. The declarations it cites for those two bounds, `DCLadder.four_unconditional` and `GrenetFour.fifteen_witness`, are absent from this checkout.
 
 ## Mathematical notes
 
@@ -16,7 +16,21 @@ The size bound is [modFour_quadratic](../proofs/Core/DCHessianLower.lean). In si
 
 ## Verification
 
-Run these commands from this directory. Install python-flint in the active Python environment first.
+**Quadratic lower bound (Lean).** [`DCHessian.modFour_quadratic`](../proofs/Core/DCHessianLower.lean) applies to any affine matrix of size `m` whose determinant equals the formal permanent modulo four. For `n ≥ 2`, it proves `n + (n−1).choose 2 ≤ m`, the bound in the opening paragraph. From this directory, use the pinned Lean 4.33.1 project to build the theorem and display its axiom dependencies.
+
+```sh
+cd ../proofs
+lake exe cache get
+lake build Core.DCHessianLower
+```
+
+The local build of commit `115297e0` exited with code 0 and reported
+
+```text
+'DCHessian.modFour_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Finite separation checks (Python).** From the directory containing this README, with `python-flint` installed, run the checker below.
 
 ```sh
 python3 checks/separation_check.py
