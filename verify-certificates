@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Fast finite checks. See each topic's README for the scope of its certificates.
+set -euo pipefail
+cd "$(dirname "$0")"
+unset PYTHONOPTIMIZE
+export PYTHONDONTWRITEBYTECODE=1
+case "${1:-all}" in
+  all)
+    for suite in mul5 w-tensor poly8 problems; do ./verify-certificates "$suite"; done ;;
+  mul5)
+    ./research/mul5/four-output-gap/verify.sh --python-only ;;
+  w-tensor)
+    python3 research/w-tensor/check_upper_certificates.py ;;
+  poly8)
+    cd research/poly8
+    python3 verify.py --self-test fixtures/p5-r13.txt nist6.txt nist7.txt nist8.txt fixtures/p7-jets-r22.txt fixtures/p8-jets-r26.txt ;;
+  problems)
+    cd research/problems
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    python3 pattern-avoidance/checks/count_pairs.py
+    python3 affine-counting/checks/explore3-code.py
+    python3 hexacode/checks/b18_hex.py --deletions "$tmp/deletions.txt"
+    python3 hexacode/checks/b18_hex_rank.py "$tmp/deletions.txt"
+    python3 hexacode/checks/b18_hex_border.py
+    python3 spanning-trees/checks/a14_leaf.py
+    python3 small-constructions/checks/k1r15_shift_probe.py --audit
+    python3 modular-counting/checks/test_full.py
+    python3 csp-extension/lean/check/permanent.py
+    python3 clique-parity/checks/frobenius_window.py
+    c++ -std=c++20 -O2 directed-cycles/checks/h0_benchmark.cpp -o "$tmp/cycles"
+    "$tmp/cycles" validate ;;
+  *) echo "Usage: $0 [all|mul5|w-tensor|poly8|problems]" >&2; exit 2 ;;
+esac

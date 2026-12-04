@@ -122,3 +122,5 @@ if __name__ == '__main__':
             mm8 += compare_modes(A, 7)
         res['modes_N8_samples'] = (len(mm8), sum(1 for x in mm8 if not x[1]))
     print(json.dumps(res))
+    if any(count == 0 or mismatches for count, mismatches in res.values()):
+        sys.exit("Empty sample or failed modular counting identity")

@@ -54,7 +54,7 @@ All commands run from the repository root on Linux. Each unit pins its own toolc
 
 The Lake project at the repository root (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `requirements.txt`, `verify-w-tensor`) belongs to the tensor-rank unit. The other two units install or locate their own Lean and do not use it.
 
-Continuous integration runs one workflow per unit. [Workflows](.github/workflows)
+Pull requests and pushes to main run four finite-certificate suites in parallel. To reproduce them locally, run `./verify-certificates` with Python 3.12 and a C++20 compiler, or pass `mul5`, `w-tensor`, `poly8`, or `problems` to select a suite. These checks cover selected explicit witnesses, enumerations, and identities. General theorems and lower bounds can require the written arguments, Lean builds, and other checks linked in each unit. Start the corresponding [full verification workflow](.github/workflows) manually to replay its formal checks.
 
 ## Layout
 

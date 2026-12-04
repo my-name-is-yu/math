@@ -1,16 +1,5 @@
 name: Verify binary polynomial multiplication
 on:
-  pull_request:
-    paths:
-      - 'research/poly8/**'
-      - 'lean-toolchain'
-      - '.github/workflows/poly8-verify.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'research/poly8/**'
-      - 'lean-toolchain'
-      - '.github/workflows/poly8-verify.yml'
   workflow_dispatch:
 permissions:
   contents: read

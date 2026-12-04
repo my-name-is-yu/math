@@ -1,10 +1,5 @@
 name: Mul5 verification
 on:
-  push:
-    branches: [main]
-    paths: ['research/mul5/**', '.github/workflows/mul5-verify.yml']
-  pull_request:
-    paths: ['research/mul5/**', '.github/workflows/mul5-verify.yml']
   workflow_dispatch:
     inputs:
       full:

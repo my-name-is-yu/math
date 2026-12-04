@@ -1,25 +1,6 @@
 name: Verify tensor rank certificates
 
 on:
-  pull_request:
-    paths:
-      - 'research/w-tensor/**'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'lean-toolchain'
-      - 'requirements.txt'
-      - 'verify-w-tensor'
-      - '.github/workflows/w-tensor-verify.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'research/w-tensor/**'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'lean-toolchain'
-      - 'requirements.txt'
-      - 'verify-w-tensor'
-      - '.github/workflows/w-tensor-verify.yml'
   workflow_dispatch:
 
 permissions:

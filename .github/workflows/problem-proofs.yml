@@ -1,0 +1,56 @@
+name: Problem collection Lean proofs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: selected-and-directed
+            project: research/problems/proofs
+          - suite: avoidance
+            project: .
+          - suite: swap
+            project: research/problems/swap-and-width/lean
+          - suite: csp
+            project: upstream/eth
+    name: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - if: matrix.suite == 'csp'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: anthropics/formal-math
+          ref: 16a5ce41304fcdaea4e0be7c132e1c361dc26da5
+          path: upstream
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: ${{ matrix.project }}
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - working-directory: ${{ matrix.project }}
+        run: |
+          case "${{ matrix.suite }}" in
+            selected-and-directed)
+              lake build
+              ../directed-cycles/weighted/verify.sh
+              ../directed-cycles/resources/verify.sh ;;
+            avoidance)
+              research/problems/pattern-avoidance/lean/verify-classes42.sh
+              research/problems/pattern-avoidance/lean/verify-pairs43.sh ;;
+            swap)
+              lake build
+              lake env lean Audit.lean
+              lake env lean PowerAudit.lean ;;
+            csp)
+              lake build
+              "$GITHUB_WORKSPACE/research/problems/csp-extension/lean/verify.sh" "$PWD" ;;
+          esac
