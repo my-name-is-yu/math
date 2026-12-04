@@ -1,43 +1,43 @@
-# 消える因子を持つ積の係数抽出
+# Coefficient Extraction from Products with Vanishing Factors
 
-## 主定理と入力
+## Main Theorem and Input
 
-標数2の体 K で、n=m+r 個の変数を使う除算なし算術回路に、乗数 h と m 個の因子 F_i の出力番号が与えられる。各 F_i(0)=0。目的は通常の多項式 h∏F_i における各変数の指数が **ちょうど1** の係数である。因子を個別に評価でき、同じゲートを複数の出力や後続の積で共有できる。多重線形性・次数上限・乗数の定数項の制限は要らない。
+Let $K$ be a field of characteristic $2$. The input consists of a division-free arithmetic circuit in $n=m+r$ variables and the output indices for a multiplier $h$ and $m$ factors $F_i$. Each factor satisfies $F_i(0)=0$. The goal is to extract the coefficient of the monomial in which every variable has exponent **exactly 1** in the ordinary polynomial $h\prod_i F_i$. The factors can be evaluated individually, and the same gate can be shared across multiple outputs and subsequent products. There are no multilinearity or degree assumptions and no restriction on the constant term of the multiplier.
 
-| 主張 | 水準と根拠 |
+| Claim | Level and Evidence |
 |---|---|
-| 原点の m×m 小行列が可逆なら、残る r 変数の平方零代数で根を取り h(g) det J(g) を読む | L。H5Chart.exists_pivot は全射な一次部から可逆な列小行列を取り出す。H5Chart.regular_readout は体で計った原点の行列式が非零という仮定から根を構成。H5Factor.factor_at_root は標数2の任意の可換環で根による読出しを証明。列の選択・正則な座標・係数とヤコビアン |
-| 一次部が特異でも同じ体の上で m 変数を消去する | L。H5DetCost.computed_readout、共有回路からの存在形は H5Circuit.from_circuit。係数は商環の代表の選び方から独立。通常の一枚の多項式を消去座標と残余座標に分ける H5Meaning.split_coeff、m>n の零判定 too_many も L。摂動・回路・意味の照合 |
-| 二部射影がマッチングになる完全3DMで、例外数を指数にした重み和 | L。H5Matching.computeMatching_eq_matching_sum が元の三つ組集合と例外集合から計算した値を、各頂点をちょうど一度覆う部分集合の重み和に結ぶ。grouped_exponent_bound は N−m≤k_X+k_Y+min(k_X,k_Y) を与える。入力からの計算・指数 |
-| s 色 clique と完全3DMの解の個数が一致。各部の例外数は binom(s,2) | L。H5FiniteGraph.cliqueCoverEquiv、clique_cover_card、pair_card。s≥2 で色対、巡回順、許容辺を具体化。H5GadgetGeneral.coord_injective が行ラベルの違いを三つ組の違いとして保証する。全単射 |
-| s ゲートの回路で決定的に 2^{n−m} poly(n,s) 体演算 | 算法の費用は P。L は H5Execution.run_with_budget の二つの独立した結論（値の等式と自然数の不等式）。arithmeticBudget は run や出力番号を参照しない。回路と費用 |
+| If an $m\times m$ Jacobian submatrix at the origin is invertible, find a root $g$ in the square-zero algebra on the remaining $r$ variables and read off the coefficient from $h(g)\det J(g)$. | L. `H5Chart.exists_pivot` finds an invertible column submatrix of a surjective linear part. `H5Chart.regular_readout` constructs a root under the assumption that the determinant at the origin is nonzero in the field. `H5Factor.factor_at_root` proves the coefficient formula at a root over any commutative ring of characteristic $2$. Column selection, regular coordinates, coefficients, and the Jacobian |
+| Even when the linear part is singular, eliminate $m$ variables over the same field. | L. `H5DetCost.computed_readout`. The existence statement for a shared circuit is `H5Circuit.from_circuit`. The coefficient is independent of the choice of representatives in the quotient ring. `H5Meaning.split_coeff`, which splits the variables of a single ordinary polynomial into elimination and residual coordinates, and `too_many`, which establishes vanishing when $m>n$, are also L. Perturbation, circuits, and agreement with the original coefficient |
+| For perfect 3DM whose bipartite projection is a matching after the exceptions are removed, compute the weighted sum with the number of exceptions controlling the exponent. | L. `H5Matching.computeMatching_eq_matching_sum` identifies the value computed from the original triple set and exception sets with the sum of weights of the subsets that cover each vertex exactly once. `grouped_exponent_bound` gives $N−m\le k_X+k_Y+\min(k_X,k_Y)$. Computation from the input and the exponent bound |
+| The numbers of solutions to the $s$-color clique instance and the perfect 3DM instance agree. Each part has $\binom{s}{2}$ exceptional vertices. | L. `H5FiniteGraph.cliqueCoverEquiv`, `clique_cover_card`, and `pair_card`. For $s\ge2$, the color pairs, cyclic orders, and allowed edges are specified explicitly. `H5GadgetGeneral.coord_injective` ensures that distinct row labels give distinct triples. Bijection |
+| A circuit with $s$ gates can be handled deterministically in $2^{n−m}\operatorname{poly}(n,s)$ field operations. | The algorithmic cost is P. The two independent conclusions of `H5Execution.run_with_budget` are L, comprising an equality of values and an inequality over the natural numbers. `arithmeticBudget` refers to neither `run` nor the output indices. Circuits and cost |
 
-## なぜこの係数が読めるか
+## Why the Coefficient Can Be Extracted
 
-消去座標を全て一度ずつ形式微分する。各座標の指数が1ならその座標を消す。指数2なら係数2で消え、3以上なら根に残る二乗が零になる。根で積を読むと、m 回の微分のうち1回も受けない因子を持つ項は零。全ての因子を1回ずつ微分する項が残り、標数2で符号が消えたヤコビアンの行列式になる。微分を h に配る項もこの数え上げに含まれる。
+Formally differentiate once with respect to each elimination coordinate. An exponent of $1$ removes that coordinate from the monomial. An exponent of $2$ gives a factor of $2$, so the term vanishes. An exponent of $3$ or more leaves a power divisible by the square of that coordinate, which vanishes at the root. When the differentiated product is evaluated at the root, any term with a factor that received none of the $m$ derivatives vanishes. The surviving terms differentiate each factor exactly once. Their sum is the Jacobian determinant because the signs disappear in characteristic $2$. This counting also includes terms in which derivatives fall on $h$.
 
-正則な場合は、残余環の原点で消えるイデアル I が I^{r+1}=0 を満たす。原点のヤコビアンを使って誤差を一段ずつ持ち上げ、I 内の根を得る。特異な場合は K[T]/(T^{m+1}) で G_i=z_i+T F_i と置く。求める係数は積の T^m 項なので、体の大きさや評価点の選択に依存しない。根 g は z←TF(z) の反復で得る。T 自体の二乗は許し、g_i の二乗は零であることを別に証明した。
+In the regular case, the ideal $I$ of elements of the residual ring that vanish at the origin satisfies $I^{r+1}=0$. The Jacobian at the origin is used to correct the error one power of $I$ at a time, yielding a root in $I$. In the singular case, set $G_i=z_i+T F_i$ over $K[T]/(T^{m+1})$. The desired coefficient is obtained from the $T^m$ term of the product, so the procedure is independent of the size of the field and of any choice of evaluation points. The root $g$ is obtained by iterating $z\gets TF(z)$. The square of $T$ is allowed, and the vanishing of the squares of the $g_i$ is proved separately.
 
-## 演算模型と実装との境界
+## Arithmetic Model and Implementation Scope
 
-入力を s ゲートの共有回路とし、基礎体の加減乗を各1回と数える。定数・添字・記憶の読書きは演算数に含めない。残余座標は r=n−m。商環の元を T の次数 0,…,m と残余変数の部分集合で表す。各 T 係数の積は互いに素な部分集合の畳み込みである。二つの入力を集合サイズごとにゼータ変換し、サイズの和ごとに掛けて逆変換すればよい。この積の既知の上界は O(r²2^r) 回の環演算。Lean では実際の商環の係数に等しいところまで証明した。H5Cost.truncatedCube_ranked_mul・[Björklund–Husfeldt–Kaski–Koivisto, Theorem 1](https://arxiv.org/pdf/cs/0611101)
+The input is a shared circuit with $s$ gates. Each addition, subtraction, and multiplication over the base field costs one operation. Constants, indexing, and memory reads and writes are excluded from the operation count. There are $r=n−m$ residual coordinates. An element of the quotient ring is represented by its coefficients indexed by the $T$-degree $0,\ldots,m$ and by subsets of the residual variables. Multiplication of two $T$-coefficients is convolution over disjoint subsets. Apply the zeta transform to each input by subset size, multiply and collect terms by the sum of the subset sizes, and apply the inverse transform. The known upper bound for this product is $O(r^2 2^r)$ ring operations. The Lean proof shows that the resulting coefficients agree with those of the actual quotient ring. `H5Cost.truncatedCube_ranked_mul` · [Björklund–Husfeldt–Kaski–Koivisto, Theorem 1](https://arxiv.org/pdf/cs/0611101)
 
-根を作る m+1 回の走査ではゲートの値を保存する。最後の走査では値と m 方向の偏微分を一緒に保存する。積ゲートの費用は値1回と各方向3回。ヤコビアンは T=0 で単位行列なので、消去の全ピボットに有限等比級数による逆元がある。j 行残す段の環演算の予算は 2+2(m+1)+j+2j²。各段で使う環を拡大する必要はない。回路の走査・行列式の実計算・全体の値
+Gate values are stored during the $m+1$ passes that construct the root. The final pass stores each value together with its partial derivatives in the $m$ directions. A multiplication gate costs one operation for the value and three operations per direction. The Jacobian is the identity at $T=0$, so every elimination pivot has an inverse given by a finite geometric series. At a stage with $j$ rows remaining, the budget in ring operations is $2+2(m+1)+j+2j^2$. Every stage works over the same ring. Circuit evaluation, determinant computation, and the overall value
 
-具体的に、回路・根・行列式の環演算の合計を A、環演算1回あたりの基礎体演算予算を 2^r B とすれば、
+Specifically, let $A$ be the total number of ring operations for circuit evaluation, root construction, and determinant computation, and let $2^r B$ be the budget in base-field operations per ring operation. Then
 $$
  A\le (m+1)(s+m)+s(1+3m)+2m^2+
        m\bigl(2+2(m+1)+m+2m^2\bigr)+1,
  \quad B=(m+1)^2\bigl(3r(r+1)+2(r+1)^2+1\bigr)+(m+1).
 $$
-積・和・逆変換のバッファを使い回す逐次スケジュールについて、予約する体要素数の式も H5Cost.scheduledBaseSpace_eq にある。Lean の評価器やコンパイラの実測ピーク領域はこの式の対象外である。費用の定義と展開
+`H5Cost.scheduledBaseSpace_eq` also gives the number of field elements reserved by a sequential schedule that reuses buffers for products, sums, and inverse transforms. The measured peak memory usage of the Lean evaluator or compiler is outside the scope of this formula. Definition and expansion of the cost
 
-## 3DM と多色 clique
+## 3DM and Multicolored Clique
 
-三部の大きさを各 n とし、X,Y の指定例外集合の大きさを a,b、その両方を除いた XY 射影の辺数を e とする。重みが等しい別の三つ組も別々に数える。Z の頂点と X,Y の例外に変数を置くと N=n+a+b。通常辺1本につき、両端が一緒に覆われる選択と、別々に例外と結ばれる選択を一因子にまとめる。相手のない通常頂点は単独で一因子になる。原点で消える因子は m=(n−a)+(n−b)−e 本で、例外同士の選択を乗数 h に置く。各変数をちょうど一度使う項と完全マッチングが対応する。m>N なら重み和は零。m≤N なら e≤n−max(a,b) より N−m≤a+b+min(a,b)。この符号化は独立検証者の形を採用した。体の重みを固定した和は決定的に求まる。特に全重み1の答えは解数の偶奇であり、偶数個の解がある入力の存在判定にはもう一手要る。入力と射影条件・重み和と残余幅
+Let each of the three parts have size $n$, let the designated exception sets in $X$ and $Y$ have sizes $a$ and $b$, and let $e$ be the number of edges in the $XY$ projection after both exception sets are removed. Distinct triples with equal weights are counted separately. Assigning variables to the vertices of $Z$ and to the exceptional vertices of $X$ and $Y$ gives $N=n+a+b$. For each edge between ordinary vertices, one factor combines the choices that cover both endpoints together and the choices that match the endpoints separately to exceptional vertices. Each ordinary vertex without a partner contributes its own factor. There are $m=(n−a)+(n−b)−e$ factors that vanish at the origin. Choices involving two exceptional vertices are placed in the multiplier $h$. The terms that use each variable exactly once correspond to perfect matchings. If $m>N$, the weighted sum is zero. If $m\le N$, then $e\le n−\max(a,b)$ gives $N−m\le a+b+\min(a,b)$. This encoding adopts the formulation of the independent verifier. For fixed weights in the field, the sum is computed deterministically. In particular, with all weights equal to $1$, the result is the parity of the number of solutions, so deciding existence on instances with an even number of solutions requires an additional step. Input and projection condition, weighted sum, and residual width
 
-多色 clique の入力は、s≥2 色の頂点と異なる色の間の単純な辺関係。各色対に1本ずつ橋を選び、同じ色に接する色対を巡回する鎖の三つ組で端点の一致を要求する。各例外を一度覆う条件が橋を一意に決め、選ばれなかった辺には対角の三つ組しか残らない。逆に clique は全ての橋・鎖・対角を決める。各部は辺のポート 2|E| 個と色対 binom(s,2) 個を持つ。従って個数保存は整数の意味でも成立し、標数には依存しない。Lean は有限な色ごとの巡回列を構成する。通常頂点上の XY 射影には、各辺で対角2本と橋1本だけが残り、異なる辺どうしは接続しない。これは実際の許容三つ組の射影から得られる P₄ の合併である。射影の形
+The input to multicolored clique consists of vertices in $s\ge2$ colors and a simple edge relation between vertices of different colors. One bridge is chosen for each pair of colors, and chain triples enforce endpoint agreement as they cycle through the color pairs incident to each color. Covering each exceptional vertex exactly once uniquely determines the bridges, and only diagonal triples remain available for the unselected edges. Conversely, a clique determines all bridges, chain triples, and diagonal triples. Each part contains $2|E|$ edge ports and $\binom{s}{2}$ color-pair vertices. Thus the solution counts agree as integers, independently of the characteristic. Lean constructs a finite cyclic list for each color. In the $XY$ projection on ordinary vertices, each edge contributes exactly two diagonals and one bridge, and there are no connections between the contributions of distinct edges. This is a disjoint union of copies of $P_4$ obtained by projecting the actual allowed triples. Structure of the projection
 
-H5GadgetCovers の finite_perfect_iff_matching は、行集合の完全被覆を、実際の座標三つ組の像が許容集合 T に含まれ、主張2と同じ H5Matching.CoversXYZ を満たすことと同値にする。3DM への接続
+`finite_perfect_iff_matching` in `H5GadgetCovers` shows that a set of rows is a perfect cover if and only if its image under the map to actual coordinate triples is contained in the allowed set $T$ and satisfies the same `H5Matching.CoversXYZ` predicate as in Claim 2. Connection to 3DM
 
-Python の頂点の番号順とは異なる巡回順を許す。有限グラフと座標
+The cyclic order may differ from the vertex numbering order in Python. Finite graphs and coordinates

@@ -6,8 +6,8 @@ An arbitrary leaf-set predicate was already supported by [Casel et al.](https://
 
 ## Mathematical notes
 
-- [偶数枚の葉をもつ木の重み和](even-leaves.md)
-- [葉集合の一致と二択の共通木](proof.md)
+- [Weighted sums of spanning trees with an even number of leaves](even-leaves.md)
+- [Exact leaf sets and common trees with binary choices](proof.md)
 
 ## Verification
 

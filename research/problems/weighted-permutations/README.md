@@ -8,6 +8,6 @@ Formal statements include the [fourth-root reduction](../proofs/Core/QLineIOracl
 
 ## Mathematical notes
 
-- [巡回重みを除く構成](cycle-weight.md)
-- [重みの一次微分](derivative.md)
-- [反転重みの還元](q-line.md)
+- [Eliminating the cycle weight](cycle-weight.md)
+- [First derivatives with respect to the weights](derivative.md)
+- [Reductions for inversion weights](q-line.md)

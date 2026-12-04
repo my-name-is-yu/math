@@ -1,74 +1,74 @@
-# 巡回重みを除く構成
+# A Construction That Eliminates Cycle Weights
 
-## 巡回数を平均で消す盤
+## A Board That Averages Out the Cycle Count
 
-n 次の入力 A の後ろに n−1 個の選択用の行列を置き、最後のブロックを先頭につなぐ。行と列はともに（ブロック番号、ブロック内番号）の辞書式順序で並べる。盤の次数は n²（n≥1）。第 j 段（j=2,…,n）の幅は n。先頭 j 行・列について、行 i<j−1 は列 i または i+1 に重み1、行 j−1 は列 k<j に重み X^{j−1−k}、残る対角は1。他は0とする（添字は0始まり）。
+Place $n-1$ selection matrices after the input matrix $A$ of order $n$, and connect the last block back to the first. Order both rows and columns lexicographically by (block index, index within the block). The board has order $n^2$ ($n\ge 1$). Stage $j$ ($j=2,\ldots,n$) has width $n$. In its first $j$ rows and columns, row $i<j-1$ has weight 1 in columns $i$ and $i+1$, and row $j-1$ has weight $X^{j-1-k}$ in column $k<j$. The remaining diagonal entries are 1, and all other entries are 0. Indices start at 0.
 
-- 各段の選択 k は末尾を k に挿入する置換を一つ決める。全段を順に合成した置換 τ は各置換を一度ずつ取り、選択した指数の和は inv τ になる。
-- A のブロックの置換を σ とする。先頭ブロックへの初回帰還が τσ なので、盤全体での巡回数は cyc(τσ) に等しい。別ブロック間の反転は最後から先頭への配線との間にだけ生じ、総数は常に Δ=(n−1)n² になる。
-- W_A(σ)=∏ᵢaᵢ,σ(i) と置けば、実盤の値は次式である。
+- The choice $k$ at each stage determines the permutation that inserts the last element at position $k$. Composing the stages in order gives a permutation $\tau$ that ranges over all permutations exactly once, and the sum of the selected exponents is $\mathrm{inv}(\tau)$.
+- Let $\sigma$ be the permutation in the $A$ block. The first-return map to the first block is $\tau\sigma$, so the number of cycles on the full board is $\mathrm{cyc}(\tau\sigma)$. Inversions between distinct blocks occur only when one of the edges runs from the last block back to the first, and their total is always $\Delta=(n-1)n^2$.
+- Writing $W_A(\sigma)=\prod_i a_{i,\sigma(i)}$, the value of the constructed board is
 
-$$D_{B_A(X)}(q,α)=q^Δ\sum_σ q^{\mathrm{inv}(σ)}W_A(σ)
-\sum_τ(qX)^{\mathrm{inv}(τ)}α^{\mathrm{cyc}(τσ)}.$$
+$$D_{B_A(X)}(q,\alpha)=q^\Delta\sum_\sigma q^{\mathrm{inv}(\sigma)}W_A(\sigma)
+\sum_\tau(qX)^{\mathrm{inv}(\tau)}\alpha^{\mathrm{cyc}(\tau\sigma)}.$$
 
-qX=1 とすれば内側は σ に依らない。qX=−1 とすれば sgn(τ)=sgn(τσ)sgn(σ) により、外側に sgn(σ) が一つ残る。新しい標識を単独巡回にするか既存の巡回に挿入するかで巡回数の母関数は積になり、任意の体、q≠0、η=±1 について次式を得る。
+When $qX=1$, the inner sum is independent of $\sigma$. When $qX=-1$, the identity $\mathrm{sgn}(\tau)=\mathrm{sgn}(\tau\sigma)\mathrm{sgn}(\sigma)$ leaves a factor of $\mathrm{sgn}(\sigma)$ in the outer sum. Each new label either forms a singleton cycle or is inserted into an existing cycle, which gives a product formula for the cycle-count generating function. Thus, over any field, for $q\ne 0$ and $\eta=\pm1$, we have
 
-$$\boxed{D_{B_A(η/q)}(q,α)=q^{(n-1)n^2}
-\prod_{h=0}^{n-1}(α+η h)\;D_A(η q,1).}$$
+$$\boxed{D_{B_A(\eta/q)}(q,\alpha)=q^{(n-1)n^2}
+\prod_{h=0}^{n-1}(\alpha+\eta h)\;D_A(\eta q,1).}$$
 
-標数0では二つの積の共通零点は α=0 だけである。q∉{0,±1} なら、負の整数 α には下降積、それ以外の非零 α には上昇積が使える。q=1 で負の整数を別に扱うのは、下降積の側で得る D_A(−1,1) が行列式になるためである。全体に使える対称性は D_A(−q,−α)=(−1)ⁿD_A(q,α)。
+In characteristic zero, the two products have only one common zero, $\alpha=0$. If $q\notin\{0,\pm1\}$, the falling product can be used for negative integers $\alpha$, and the rising product can be used for all other nonzero values of $\alpha$. Negative integers require separate treatment when $q=1$ because the falling product yields $D_A(-1,1)$, which is the determinant. The symmetry $D_A(-q,-\alpha)=(-1)^nD_A(q,\alpha)$ applies throughout.
 
-数体の成分を許せば、直線の評価1回を次数 n² の盤1枚に置き換えられる。非負整数成分だけを許す場合も、左辺の X 次数は b=n(n−1)/2 以下で、X=0,…,b の b+1 枚から多項式補間できる。反転重みの還元の直線の入力は二値でよい。X の冪は O(n log(n+1)) ビット。固定した数体の基底で計算すれば、q、α の必要な冪の次数、分母のビット長、項数の対数は全て入力サイズの多項式で抑えられる。補間・非零因子による除算までを含む決定的な還元である。
+If entries in a number field are allowed, one evaluation on the line can be replaced by one board of order $n^2$. Even if entries are restricted to nonnegative integers, the left-hand side has degree at most $b=n(n-1)/2$ in $X$, so it can be recovered by polynomial interpolation from the $b+1$ boards with $X=0,\ldots,b$. The inputs on the line in the inversion-weight reduction may be binary. The powers of $X$ require $O(n\log(n+1))$ bits. With arithmetic in a fixed number-field basis, the required exponents of $q$ and $\alpha$, the bit lengths of the denominators, and the logarithm of the number of terms are all bounded by polynomials in the input size. The reduction is deterministic and includes interpolation and division by the nonzero factors.
 
-### 超越数で記号的な出力を指定する場合（文章）
+### Symbolic Output for Transcendental Parameters
 
-反転重みの還元と同様に、関数体上の正規形を返す規約なら、超越的な対も扱える。q が超越的なら超越基底の最初の元を q に取り、必要なら α も加え、有限代数拡大には固定した体基底を取る。二つの平均の一方から得る D_A(ηq,1) は q だけの多項式である。既約分数・体基底の座標で回収し q=η を代入すれば per A になる。q が代数的で α だけが超越的なら α を不定元とした有理関数の規約で上昇積が使え、代数的な q の直線に戻る（q=−1 なら同時符号反転を先に行う）。固定表示・整数入力では変数の数は高々2、次数と係数のビット長は多項式。これらは記号的な正確出力についての系である。
+As in the inversion-weight reduction, pairs involving transcendental parameters can be handled if the output convention specifies a normal form over a function field. If $q$ is transcendental, take $q$ as the first element of a transcendence basis, add $\alpha$ if necessary, and choose a fixed field basis for the finite algebraic extension. The quantity $D_A(\eta q,1)$ obtained from one of the two averages is a polynomial in $q$ alone. Recover it from its coordinates in the field basis, expressed as reduced fractions, and substitute $q=\eta$ to obtain $\mathrm{per}\,A$. If $q$ is algebraic and only $\alpha$ is transcendental, the rising product can be used under the rational-function output convention with $\alpha$ as an indeterminate, reducing to the line at algebraic $q$ (if $q=-1$, apply the simultaneous sign change first). For a fixed representation and integer inputs, there are at most two variables, and the degrees and coefficient bit lengths are polynomially bounded. These corollaries concern exact symbolic output.
 
-### 二値盤で保てる範囲
+### Scope of the Construction for Binary Boards
 
-二値入力 A について、原線の隣り合う各対の間に d 本の補助線を挿入する。h=d(n−1)、幅 m=n+h、段数 L=n+2。二つの配線段で補助線を末尾から隙間に移し最後に戻す。挿入長が ℓ なら移動する原線が補助線と作る反転は 2dℓ 個。盤の値を既知の因子 q^{(L−1)m²+dn(n−1)}α^h で割ると、内側の重みは z^{inv τ}、z=q^{1+2d} になる。
+For a binary input $A$, insert $d$ auxiliary wires between each pair of consecutive original wires. Set $h=d(n-1)$, let $m=n+h$ be the width, and let $L=n+2$ be the number of stages. Two wiring stages move the auxiliary wires from the end into the gaps and return them to the end at the final stage. For an insertion of length $\ell$, the moving original wire forms $2d\ell$ inversions with the auxiliary wires. Dividing the board value by the known factor $q^{(L-1)m^2+dn(n-1)}\alpha^h$ gives the inner weight $z^{\mathrm{inv}(\tau)}$, where $z=q^{1+2d}$.
 
-q が非零で冪根でなければ d=0,…,b は相異なる b+1 点を与えるので、二値入力だけでも両方の平均が復元できる。奇数位数 >1 では適当な d で z=1、位数が 2 mod 4 かつ >2 なら適当な d で z=−1 が実現し、それぞれ対応する積が非零の場合に使える。位数が4の倍数なら奇数冪は ±1 に届かない。この補助線による二値化について、(i,±i) の困難性は未決。非負整数入力の結論は両点を含む。二値版の一般式は文章、次数1〜3の全二値入力と d=0,…,3 の2,120盤で係数を照合した。
+If $q$ is nonzero and is not a root of unity, $d=0,\ldots,b$ gives $b+1$ distinct points, so both averages can be recovered using only binary inputs. If the order of $q$ is odd and greater than 1, a suitable $d$ gives $z=1$. If the order is congruent to 2 modulo 4 and greater than 2, a suitable $d$ gives $z=-1$. Each choice applies when its corresponding product is nonzero. If the order is divisible by 4, no odd power of $q$ equals $\pm1$. Hardness at $(i,\pm i)$ remains open for this auxiliary-wire construction with binary entries. The result for nonnegative integer inputs covers both points. The general formula for the binary version is given in prose. Its coefficients were checked on 2,120 boards covering every binary input of orders 1 through 3 and $d=0,\ldots,3$.
 
-## 小さい次数で観測できる違い
+## Differences Observable at Small Orders
 
-位数12以下の46個の冪根と ±2、±1/2 を両座標に取り、2,500点を走査した。Lie 次元は全 n² 個の入力変数への線形変換についての「定数倍を許す／値を保つ」の順。Hessian は滑らかな零点での周囲の変数に関する最大階数で、別に (3,5) も検査した。
+We scanned 2,500 points by taking each coordinate from the 46 roots of unity of order at most 12 together with $\pm2$ and $\pm1/2$. The Lie dimensions are for linear transformations of all $n^2$ input variables that preserve the polynomial up to scalar and that preserve it exactly, in that order. The Hessian statistic is the maximum rank of the Hessian in the ambient variables at a smooth zero. We also checked $(3,5)$ separately.
 
-|点|数|単一マスク|Lie 次元 n=4 / n=5|Hessian n=4 / n=5|一次偏微分の次元|
+| Point | Count | Single mask | Lie dimension $n=4$ / $n=5$ | Hessian $n=4$ / $n=5$ | Dimension of the span of first partial derivatives |
 |---|---:|---|---|---|---|
-|行列式の2点|2|det|31,30 / 49,48|8 / 10|16 / 25|
-|permanent の2点|2|per|7,6 / 9,8|16 / 25|16 / 25|
-|その他|2496|どちらも不可|7,6 / 9,8|16 / 25|16 / 25|
+| Two determinant points | 2 | det | 31,30 / 49,48 | 8 / 10 | 16 / 25 |
+| Two permanent points | 2 | per | 7,6 / 9,8 | 16 / 25 | 16 / 25 |
+| Other points | 2496 | Neither | 7,6 / 9,8 | 16 / 25 | 16 / 25 |
 
-Hessian の下界では、原始根を持つ有限体で滑らかな零点と非零小行列式を選び、変数 x₀₀ を他の変数から一次方程式で決めることで標数0の証人に持ち上げた。行列式点の上界は階数 n−1 の正規形から出る。一次偏微分は欠けた行・列で単項式の台を区別できる。Lie 条件は行・列の対角変換の重みごとに解いた。有限格子の外への Lie 次元の分類は主張しない。
+For the Hessian lower bounds, we chose a smooth zero and a nonzero minor over a finite field containing the requisite primitive roots. We then lifted these to a characteristic-zero witness by solving a linear equation for $x_{00}$ in terms of the other variables. The upper bound at the determinant points follows from the rank-$n-1$ normal form. The monomial supports of the first partial derivatives are distinguished by the missing row and column. We solved the Lie conditions separately for each weight under diagonal row and column transformations. We make no claim about the classification of Lie dimensions beyond the finite grid.
 
-ε₊=(−1)^{(inv+cyc−n)/2}、ε₋=(−1)^{(inv−cyc+n)/2} とすると、(i,i) の係数は iⁿε₊、(i,−i) の係数は i^{−n}ε₋。両者の比は sgn(σ)。下表は ε 自体を再現する成分別 ±1 マスクの**解の個数**である。
+Set $\varepsilon_+=(-1)^{(\mathrm{inv}+\mathrm{cyc}-n)/2}$ and $\varepsilon_-=(-1)^{(\mathrm{inv}-\mathrm{cyc}+n)/2}$. The coefficient at $(i,i)$ is $i^n\varepsilon_+$, and the coefficient at $(i,-i)$ is $i^{-n}\varepsilon_-$. Their ratio is $\mathrm{sgn}(\sigma)$. The table gives the **number of solutions** for entrywise $\pm1$ masks that reproduce $\varepsilon$ itself.
 
-|n|ε₊ を per / det で再現|ε₋ を per / det で再現|
+| $n$ | Reproducing $\varepsilon_+$ with per / det | Reproducing $\varepsilon_-$ with per / det |
 |---|---|---|
-|2|4 / 4|4 / 4|
-|3|0 / 16|16 / 0|
-|4, 5, 6|0 / 0|0 / 0|
+| 2 | 4 / 4 | 4 / 4 |
+| 3 | 0 / 16 | 16 / 0 |
+| 4, 5, 6 | 0 / 0 | 0 / 0 |
 
-したがって3次の (i,−i) にあるのは permanent 用のマスクである。4次以降での障害は四点で既に見える。互いに素な二つの行交換を二つのビットで選ぶと、二種類の2×2係数表の行列式はそれぞれ q⁴α⁶(1−q²)、q⁶α²(α²−1)。座標が非零で (q²,α²)≠(1,1) なら少なくとも一つは可逆である。その表を独立な ⌊n/4⌋ ブロックに置き、余りを不動点とすれば階数は 2^{⌊n/4⌋}。マスク1枚の係数表は、二つの行集合の積に分かれ階数が高々1で、置換符号も同様に分かれる。よって同じ次数の定数マスクつき det・per の一次結合は、混用してもこれ以上の枚数を要する。これはマスク表示に限った下界である。
+Thus, at order 3, the masks at $(i,-i)$ are for the permanent. The obstruction from order 4 onward is already visible on four points. When two bits select whether to apply each of two disjoint row swaps, the two types of $2\times2$ coefficient tables have determinants $q^4\alpha^6(1-q^2)$ and $q^6\alpha^2(\alpha^2-1)$, respectively. If both coordinates are nonzero and $(q^2,\alpha^2)\ne(1,1)$, at least one table is invertible. Placing that table in each of $\lfloor n/4\rfloor$ independent blocks and leaving the remaining points fixed yields rank $2^{\lfloor n/4\rfloor}$. The coefficient table for a single mask factors as a product over the two sets of rows and has rank at most 1. The permutation sign factors in the same way. Hence a linear combination of determinants and permanents of the same order with constant masks requires at least $2^{\lfloor n/4\rfloor}$ masks, even when both types of terms are used. This lower bound is specific to mask representations.
 
-## 旧盤との比較
+## Comparison with the Earlier Board
 
-元の可視表現盤で独立集合に対応する側を列挙した。下表の巡回数は重複も表示している。違反側を含む全36置換の二統計量は検査スクリプトが出力する。
+We enumerated the accepted permutations, which correspond to independent sets in the original visual representation board. The table lists the cycle counts with multiplicity. The checking script outputs both statistics for all 36 permutations, including the rejected ones.
 
-|グラフ|次数|受理／違反|受理側の反転数|受理側の巡回数|
+| Graph | Order | Accepted / Rejected | Inversion count for accepted permutations | Cycle counts for accepted permutations |
 |---|---:|---|---:|---|
-|1辺|57|3 / 1|54|7,27,29|
-|3頂点の道|117|5 / 3|112|13,33,35,55,55|
-|三角形|214|4 / 4|254|44,48,50,78|
-|4頂点の道|177|8 / 8|168|21,41,43,63,63,63,83,85|
+| One edge | 57 | 3 / 1 | 54 | 7,27,29 |
+| Path on 3 vertices | 117 | 5 / 3 | 112 | 13,33,35,55,55 |
+| Triangle | 214 | 4 / 4 | 254 | 44,48,50,78 |
+| Path on 4 vertices | 177 | 8 / 8 | 168 | 21,41,43,63,63,63,83,85 |
 
-1辺でも独立集合の大きさは2種類、巡回数は3種類ある。挿入盤は各独立集合の巡回数を揃える必要をなくし、各入力置換に対する全巡回重みの和を揃える。
+Even for a single edge, there are two distinct independent-set sizes and three distinct cycle counts. The insertion board makes the sum of all cycle weights the same for each input permutation, removing the need to make the cycle counts equal across independent sets.
 
-## 一次文献と困難性の依存先
+## Primary Sources and Results Underlying the Hardness Claims
 
-Kimoto–Wakayama の量子 α-行列式には b^{n−cyc(σ)}q^{inv(σ)} が現れる。順序を固定した単項式に可換変数を対応させ、b=1/α として全体に αⁿ を掛けると今回の係数になる。原稿の研究対象は量子行列の巡回加群である。二統計量の組合せには先例があり、調べた範囲では上の実盤による二つの平均の計算量への適用は見つからなかった。先取権は未確認。[Kimoto–Wakayama, 冒頭の定義と命題3.4](https://arxiv.org/pdf/math/0606123)
+Kimoto–Wakayama's quantum $\alpha$-determinant contains the factor $b^{n-\mathrm{cyc}(\sigma)}q^{\mathrm{inv}(\sigma)}$. Assigning commuting variables to monomials with a fixed ordering, setting $b=1/\alpha$, and multiplying the entire expression by $\alpha^n$ gives the coefficients used here. Their paper studies cyclic modules of quantum matrices. The combination of the two statistics has a precedent. In the sources we reviewed, we found no application to computational complexity of the two averages obtained using the explicit board above. Priority remains unverified. [Kimoto–Wakayama, opening definition and Proposition 3.4](https://arxiv.org/pdf/math/0606123)
 
-fermionant について Mertens–Moore の定理1.1は整数 k>2 で #P 困難、定理1.2は k=2 で ⊕P 困難を与える。上の表で k=2 も含めて **#P 困難** とする根拠は de Rugy-Altherre の定理1・系1・付録Bで、系1は二値行列まで扱う。符号規約に由来する既知の全体因子 (−1)ⁿ は計算量に影響しない。[Mertens–Moore 原文](https://theoryofcomputing.org/articles/v009a006/v009a006.pdf)・[de Rugy-Altherre 原文](https://arxiv.org/pdf/1309.2156)
+For the fermionant, Mertens–Moore's Theorem 1.1 establishes #P-hardness for integers $k>2$, and Theorem 1.2 establishes $\oplus$P-hardness for $k=2$. The **#P-hardness** claim in the table above, including $k=2$, relies on de Rugy-Altherre's Theorem 1, Corollary 1, and Appendix B. Corollary 1 also covers binary matrices. The known overall factor $(-1)^n$ arising from the sign convention does not affect computational complexity. [Mertens–Moore, original paper](https://theoryofcomputing.org/articles/v009a006/v009a006.pdf) · [de Rugy-Altherre, original paper](https://arxiv.org/pdf/1309.2156)
 
-q 直線の全固定代数点の困難性には、反転重みの還元の還元を用いた。Hung–Kuo の結果のみから全冪根の場合が出るとはしていない。通常の二値 permanent には Valiant の定理を使用した。反転重みの還元・[Hung–Kuo §3](https://arxiv.org/pdf/2302.08083)・[Valiant](https://doi.org/10.1016/0304-3975(79)90044-6)
+Hardness at every fixed algebraic point on the $q$-line uses the inversion-weight reduction. We make no claim that the Hung–Kuo result alone covers every root of unity. For the ordinary permanent of a binary matrix, we use Valiant's theorem. Inversion-weight reduction · [Hung–Kuo §3](https://arxiv.org/pdf/2302.08083) · [Valiant](https://doi.org/10.1016/0304-3975(79)90044-6)

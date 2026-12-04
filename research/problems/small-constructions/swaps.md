@@ -1,23 +1,23 @@
-# 交換の分枝削減
+# Reducing the Branching Factor for Swaps
 
-## 一桁から全桁へ〔P〕
+## From One Bit to All Bits [P]
 
-n=2^ℓ とする。直結 I は s=v,u=t、入れ替え P は s=t,u=v。W を2×2実行列とし S_W(s,u;v,t)=W(s,t)W(v,u) と置く。E,X,Z,J を順に単位行列、反転置換、diag(1,−1)、ZX とする。四行列はフロベニウス内積で直交し長さの二乗は2。四成分空間での完全性から
+Let $n=2^\ell$. The identity $I$ connects $s=v$ and $u=t$, while the swap $P$ connects $s=t$ and $u=v$. Let $W$ be a real $2\times2$ matrix and set $S_W(s,u;v,t)=W(s,t)W(v,u)$. Let $E,X,Z,J$ denote, respectively, the identity matrix, the bit-flip permutation matrix, $\operatorname{diag}(1,-1)$, and $ZX$. These four matrices are orthogonal under the Frobenius inner product and each has squared norm $2$. Completeness in the four-dimensional space gives
 $$
 2I=P+S_X+S_Z+S_J,\qquad S_E=P.
 $$
-従って D=I−P/2 は三つの項の半和。原稿の C=I−P は D−P/2。各 S_W は t=s⊕f、u=v⊕f の置換に二つの単項符号を掛けたもの。二つの入射辺 w₁(s,z),w₂(t,z) は同じ変数 s と z を読む一つの表に掛け直せる。外側の全ての因子も元の二項以下のまま。ここでは任意符号の辺重みと標数0を使う。
+Thus $D=I-P/2$ is half the sum of the three terms. The manuscript’s $C=I-P$ is $D-P/2$. Each $S_W$ is the permutation $t=s\oplus f,\ u=v\oplus f$ multiplied by two unary sign factors. The two incident edge weights $w_1(s,z),w_2(t,z)$ can be multiplied together into a single table indexed by $s$ and $z$. All outer factors still depend on at most two variables each. This argument uses edge weights of arbitrary sign and characteristic zero.
 
-原稿§4の T は、ℓ桁のうち h≤d=⌊ηℓ⌋ 個で C、他で P を取った積の線形結合。C=D−P/2 を二項展開して、D を取った桁集合で先に集める。係数は桁数だけに依存する。従って同じ T を高々
+The operator $T$ in §4 of the manuscript is a linear combination of products with $C$ in $h\le d=\lfloor\eta\ell\rfloor$ of the $\ell$ bit positions and $P$ in all other positions. Expand each $C=D-P/2$ as a binomial and first group terms by the set of positions in which $D$ is selected. The resulting coefficients depend only on the size of that set. Thus the same $T$ can be expressed using at most
 $$
- M_3=\sum_{h=0}^d {ℓ\choose h}3^h
+ M_3=\sum_{h=0}^d {\ell\choose h}3^h
 $$
-個の符号つき置換にできる。C 一個をただ四項に置換しただけではこの個数は出ない。T が同一なので、低階数項 R=I−T、基底変換、投影の構築費は全て原証明を流用できる。係数の計算は二項変換で poly(ℓ)、整数入力で加わる分母は2の冪でビット長は O(poly(ℓ))。固定九役の再帰でビット費用は指数を変えない。
+signed permutations. Simply replacing each occurrence of $C$ by four terms does not yield this count. Since $T$ is unchanged, the original proof’s construction costs for the low-rank term $R=I-T$, the change of basis, and the projection all carry over. The coefficients can be computed by a binomial transform in $\operatorname{poly}(\ell)$ time. For integer inputs, the denominators introduced are powers of $2$ with bit length $O(\operatorname{poly}(\ell))$. In the recursion with nine fixed roles, the bit complexity does not change the exponent.
 
-## 原稿の定数との比較〔P＋外〕
+## Comparison with the Manuscript’s Constants [P + External]
 
-0<η<1/4 に対し B_b(η)=H₂(η)+η log₂ b。項数の指数は B₄ から B₃ に下がる。差は η log₂(4/3)。二つのウェッジを同時に扱う原式(12)の分岐指数の差は 2η log₂(4/3)。例えば η=1/16 の一箇所では 0.051879… の減少。この数字は最終の clique 指数の差ではない。
+For $0<\eta<1/4$, let $B_b(\eta)=H_2(\eta)+\eta\log_2 b$. The exponent in the term count decreases from $B_4$ to $B_3$, a difference of $\eta\log_2(4/3)$. In the original equation (12), which handles two wedges simultaneously, the branching exponent decreases by $2\eta\log_2(4/3)$. For example, at the single choice $\eta=1/16$, the decrease is $0.051879\ldots$. This figure is not the difference between the final clique exponents.
 
-同じ公表済みの尾確率評価 δ=η²/4（必要なら指数の o(1) に吸収）、同じ式(12)、同じ疎な基底で比較すると、保証される九役の節約を厳密に比較できる。A₀(b)=1 とし、A_m(b) を 0≤η≤1/4 での min{η²/4,A_{m−1}(b)−2B_b(η)} の最大値とする。すべての段で交点は内部にただ一つ（η=1/4 では 2H₂(1/4)>1）。B₃(η)<B₄(η) なので、交点が厳密に右に動き、m≥1 で A_m(3)>A_m(4)>0。これは原稿の**式(12)に掲載の評価を固定して η を最適化した値**との比較。定理1.1は数値的な最良定数を指定しない。行列積の実装、より鋭い尾評価、辺別の帰納まで最適化した既存算法全体との比較は未確立。
+Using the same published tail bound $\delta=\eta^2/4$ (absorbing any necessary correction into the $o(1)$ in the exponent), the same equation (12), and the same sparse basis, we can compare the guaranteed exponent savings for nine roles strictly. Set $A_0(b)=1$, and define $A_m(b)$ as the maximum of $\min\{\eta^2/4,A_{m-1}(b)-2B_b(\eta)\}$ over $0\le\eta\le1/4$. At every stage, the two curves intersect at exactly one interior point (at $\eta=1/4$, $2H_2(1/4)>1$). Since $B_3(\eta)<B_4(\eta)$, the intersection shifts strictly to the right, and $A_m(3)>A_m(4)>0$ for $m\ge1$. The comparison is with **the value obtained by optimizing $\eta$ while holding fixed the bound given in equation (12) of the manuscript**. Theorem 1.1 does not specify a numerically optimal constant. A comparison with the existing algorithm as a whole, after optimizing the matrix multiplication implementation, sharpening the tail bound, and optimizing the induction edge by edge, remains open.
 
-k=9t では九役に束ねて正規化した保証は A₃₆(3)/9、他の k は残り k mod 9 個を先に割り当てて O(1) の指数損。従って固定九役の改善はすべての十分大きい k に及ぶ。九役への束ね直しを何段重ねても保証は同じ比に留まる。実際、一群 t 人ならラベルの指数が t 倍、役数も t 倍になり、両者の比は不変。
+For $k=9t$, grouping into nine roles and normalizing gives a guaranteed saving of $A_{36}(3)/9$. For other $k$, assigning the remaining $k\bmod 9$ vertices first incurs an $O(1)$ loss in the exponent. Thus the improvement for nine fixed roles extends to all sufficiently large $k$. Repeating the grouping into nine roles at any number of levels leaves the guaranteed ratio unchanged. Indeed, with $t$ vertices per group, the label exponent and the number of roles both scale by a factor of $t$, so their ratio is invariant.

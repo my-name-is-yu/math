@@ -6,4 +6,4 @@ For the background on parity and total search see [Clark, Genao and Saia](https:
 
 ## Mathematical notes
 
-- [二元方程式の解の座標](proof.md)
+- [Coordinates of solutions to binary equations](proof.md)

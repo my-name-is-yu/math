@@ -1,43 +1,43 @@
-# 有向 Hamilton 閉路の重み和
+# Weighted Sum of Directed Hamiltonian Cycles
 
-## 原理
+## Principle
 
-標数2の可換環で、\(f\) を \(n\) 変数、全次数が高々 \(n\) の多項式、\(P\) を同じ環の任意の \(n\) 次行列とする。\(z\) の各ビットは環の 0 または 1 に写す。このとき
-\[
+Let $f$ be a polynomial in $n$ variables of total degree at most $n$ over a commutative ring of characteristic 2, and let $P$ be any $n\times n$ matrix over the same ring. Interpret each bit of $z$ as the ring element 0 or 1. Then
+$$
   \sum_{z\in\{0,1\}^n} f(Pz)
   =\det(P)\,[x_1\cdots x_n]f.
-\]
-この式には \(P\) の正則性も \(f\) の斉次性も要らない。係数を割り戻す段では \(\det(P)\) が単元であることを使う。
+$$
+The identity requires neither invertibility of $P$ nor homogeneity of $f$. Recovering the coefficient by division uses the fact that $\det(P)$ is a unit.
 
-**証明。** ブール立方体で、変数を一つでも欠く単項式は、そのビットが 0 と 1 の点で対になって消える。次数の上限から、生き残れるのは全変数をちょうど一度ずつ持つ項である。線形代入の前に反復変数を持つ単項式は、代入後に線形式の平方を因子に持つ。標数2ではその平方に異なる変数の積が現れないので、これも寄与しない。元の全変数積の寄与は \(P\) の permanent であり、標数2では \(\det(P)\) に等しい。
+**Proof.** On the Boolean cube, any monomial missing a variable cancels in pairs of points at which the corresponding bit is 0 and 1. By the degree bound, the only term that can survive is the one containing every variable exactly once. A monomial with a repeated variable before the linear substitution has the square of a linear form as a factor after substitution. In characteristic 2, that square contains no products of distinct variables, so the monomial makes no contribution either. The contribution from the original product of all variables is the permanent of $P$, which equals $\det(P)$ in characteristic 2.
 
-**平行移動と部分係数。** 評価点を c+Pz に替えても同じ係数を復元できる。ビットを一つ加え、その値に応じて二つの立方体を切り替えると、合体した和は n+1 変数で次数が高々 n なので零になる。標数2では二つの和が等しい。また、動かさない変数を係数環に入れれば、選んだ変数だけの全変数積に同じ公式が成り立つ。次数の上限は動かす変数についてのみ必要で、補助変数の次数は任意でよい。平行移動・部分係数
+**Translations and partial coefficients.** The same coefficient can be recovered if the evaluation points are shifted to $c+Pz$. Add one bit and use its value to select between the two cubes. The combined sum vanishes because it comes from a polynomial in $n+1$ variables of degree at most $n$. In characteristic 2, the two sums are therefore equal. Likewise, by absorbing the variables that are held fixed into the coefficient ring, the same formula gives the coefficient of the product of the selected variables. The degree bound applies only to the variables being varied, and the auxiliary variables may have arbitrary degree. Translations and partial coefficients
 
-計算の節約は、この自由度を零点に合わせて使うところから生じる。ある組の線形式がすべて零になるたびに \(f\) が零になるとする。こうした組の全形式がまとめて独立なら、これらを双対基底の一部に選べる。組の大きさを \(b_1,\ldots,b_s\) とすると、訪れるべき点は正確に \(2^{n-\sum_j b_j}\prod_j(2^{b_j}-1)\) 個である。基底行列を \(B\) とすると、実際に代入する行列は \(P=B^{-1}\) である。
+The computational savings come from using this freedom to align the evaluation points with the zeros of $f$. Suppose that $f$ vanishes whenever all the linear forms in a given group vanish. If the forms across all such groups are jointly independent, they can be chosen as part of a dual basis. If the groups have sizes $b_1,\ldots,b_s$, exactly $2^{n-\sum_j b_j}\prod_j(2^{b_j}-1)$ points need to be visited. If $B$ is the basis matrix, the matrix used in the substitution is $P=B^{-1}$.
 
-## 閉路を表す多項式
+## The Polynomial Representing the Cycles
 
-\(A_{ij}\) は弧 \(i\to j\) の重みで、欠けた弧の重みは0とする。根 \(r\) を一つ固定する。\(H(A)\) は、各有向ハミルトン閉路を巡回シフトについて一度だけ数えた重み積の和である。次を用いる。
-\[
+Let $A_{ij}$ be the weight of the arc $i\to j$, with weight 0 for absent arcs. Fix a root $r$. Let $H(A)$ be the sum of the products of arc weights over directed Hamiltonian cycles, counting each cycle once up to cyclic rotation. Define
+$$
  L=\operatorname{diag}(Ax)-A\operatorname{diag}(x),\qquad
  f_A(x)=(Ax)_r\det L_{\hat r,\hat r}.
-\]
-\(f_A\) は \(n\) 次斉次で、全変数積の係数は \(H(A)\) に等しい。有向行列木定理からは、余因子が根へ向かう全域木の和であることを使えばよい。根の出弧を加え、各頂点がちょうど一度ずつ弧の終点となることを課すと、全域木の全頂点が一つの閉路に入る。逆にハミルトン閉路から根の出弧を除くとその全域木が復元される。
+$$
+The polynomial $f_A$ is homogeneous of degree $n$, and the coefficient of the product of all variables equals $H(A)$. By the directed matrix-tree theorem, the cofactor is the sum over spanning trees directed toward the root. Adding an outgoing arc from the root and requiring every vertex to be the head of exactly one arc puts all vertices of the spanning tree on a single cycle. Conversely, removing the outgoing arc from the root of a Hamiltonian cycle recovers the corresponding spanning tree.
 
-Lean ではこの対応を直接証明した。根の行を \((Ax)_r e_r^T\) に置き換え、行列式の各行で後続頂点 \(s(i)\) を選んで展開する。選択の重みは \(\prod_i A_{i,s(i)}x_{s(i)}\) で、全変数積を取る条件は \(s\) が全単射であることに等しい。残った 0,±1 行列は、根の行が \(e_r^T\)、他の行が \(e_i^T-e_{s(i)}^T\) である。二元体上でその核の元は根で零で、根以外では後続頂点と同じ値を持つ。全軌道が根に達すれば核は自明で、行列式は1。達しない軌道があれば、根に達しない頂点全体の指示関数が非零の核の元となり、行列式は0。この二元体上の等式を係数環に移すと、根を含むただ一つの巡回の項だけが残る。
+The Lean formalization proves this correspondence directly. Replace the root row by $(Ax)_r e_r^T$ and expand the determinant by choosing a successor vertex $s(i)$ in each row. The weight of the choice is $\prod_i A_{i,s(i)}x_{s(i)}$, and the resulting monomial contains every variable exactly once if and only if $s$ is a bijection. The remaining $0,\pm1$ matrix has root row $e_r^T$ and rows $e_i^T-e_{s(i)}^T$ for all other vertices. Over the binary field, a vector in its kernel is zero at the root and has the same value at each nonroot vertex as at its successor. If every orbit reaches the root, the kernel is trivial and the determinant is 1. If some orbit fails to reach the root, the indicator function of the vertices that do not reach the root is a nonzero kernel vector, and the determinant is 0. Transferring this identity over the binary field to the coefficient ring leaves only terms corresponding to a single cycle containing the root.
 
-## 壁の正体と算法
+## The Bottleneck and the Algorithm
 
-通常のブール和は \(2^n\) 点を走査する。有向ラプラシアンの第 \(i\) 列で、非対角成分は \(-A_{ji}x_i\)、対角成分は \((Ax)_i-A_{ii}x_i\) である。従って \(i\ne r\) かつ \(x_i=(Ax)_i=0\) なら余因子の列が一本消える。この条件をできるだけ多く、異なる座標対の条件にする。
+The usual Boolean sum runs over $2^n$ points. In column $i$ of the directed Laplacian, the off-diagonal entries are $-A_{ji}x_i$, and the diagonal entry is $(Ax)_i-A_{ii}x_i$. Thus, if $i\ne r$ and $x_i=(Ax)_i=0$, one column of the cofactor matrix vanishes. The aim is to express as many of these vanishing conditions as possible using distinct pairs of coordinates.
 
-1. \(m=\lfloor n/2\rfloor\) とし、相異なる \(2m\) 頂点を尾 \(i_1,\ldots,i_m\) と頭 \(j_1,\ldots,j_m\) に分ける。以下では根を尾以外に固定する。この規約で各尾の零条件は余因子の零列として扱える。根を尾に取る場合も、その対では外側の因子 $(Ax)_r$ が零になる。\(D=(A_{i_a j_b})_{a,b}\) を取り出す。まず \(\det D\ne0\) の場合を考える。
-2. 座標 \(x_{i_a}\)、線形式 \((Ax)_{i_a}\)、余った頂点の座標を、新しい双対座標にする。行と列の順を尾、頭、残余に揃えると、基底行列 \(B\) の対角ブロックは \(I,D,I\) で、尾の座標を消去すれば \(\det B=\det D\) となる。点 \(x=B^{-1}z\) では、各尾の二つの形式が対応するビットに等しい。
-3. 各対から \((0,0)\) を省いて \(f_A(B^{-1}z)\) を足し、\(\det B\) を掛ける。原理の恒等式より結果は \(H(A)\)。評価は \(3^m2^{n-2m}\) 回で、各回は有限体上の行列式一つと多項式個の体演算で済む。
+1. Set $m=\lfloor n/2\rfloor$ and partition $2m$ distinct vertices into tails $i_1,\ldots,i_m$ and heads $j_1,\ldots,j_m$. In what follows, fix the root outside the set of tails. With this convention, the vanishing condition for each tail gives a zero column in the cofactor matrix. If the root is chosen as a tail, the outer factor $(Ax)_r$ vanishes for that pair. Extract $D=(A_{i_a j_b})_{a,b}$. First consider the case $\det D\ne0$.
+2. Use the coordinates $x_{i_a}$, the linear forms $(Ax)_{i_a}$, and the coordinates of the remaining vertices as the new dual coordinates. With rows and columns ordered by tails, heads, and remaining vertices, the diagonal blocks of the basis matrix $B$ are $I,D,I$. Eliminating the tail coordinates gives $\det B=\det D$. At a point $x=B^{-1}z$, the two forms for each tail equal the corresponding bits.
+3. Omit $(0,0)$ from each pair, sum $f_A(B^{-1}z)$ over the remaining points, and multiply by $\det B$. By the identity in the Principle section, the result is $H(A)$. There are $3^m2^{n-2m}$ evaluations, each requiring one determinant over the finite field and a polynomial number of field operations.
 
-**固定重みで特異な場合。** 上の頂点対は、入力に弧があるかによらず固定してよい。選んだ \((i_a,j_a)\) にだけ1を置く行列 \(M\) を作り、\(A(t)=A+tM\) とする。交差小行列式 \(\det(D+tI)\) はモニックな \(m\) 次式であり、相異なる \(2m+1\) 点のうち少なくとも \(m+1\) 点で非零になる。\(H(A(t))\) の次数は高々 \(m\)。巡回が変更された各行で弧を一つしか選ばないからである。良い点でステップ3を実行し、ラグランジュ補間で \(t=0\) の値を求める。必要なら標数2の拡大体を使う。仮の弧が答えに混入することはなく、元の重みをすべて1にして閉路数の偶奇も計算できる。
+**The singular case with fixed weights.** The vertex pairs above can be fixed regardless of which arcs occur in the input. Form a matrix $M$ with 1s only at the chosen positions $(i_a,j_a)$ and set $A(t)=A+tM$. The determinant $\det(D+tI)$ of the cross submatrix is a monic polynomial of degree $m$ and is nonzero at at least $m+1$ of any $2m+1$ distinct points. The degree of $H(A(t))$ is at most $m$ because a cycle selects only one arc from each modified row. Run Step 3 at the points where the determinant is nonzero and use Lagrange interpolation to recover the value at $t=0$. Use an extension field of characteristic 2 if necessary. The temporary arcs do not contribute to the recovered answer, and setting all original arc weights to 1 also gives the parity of the number of cycles.
 
-**判定と費用。** \(4n\) 以上かつ \(8n\) 未満の位数の二元拡大体を選び、実在弧に独立一様な重みを割り当てる。閉路があれば \(H\) は弧の独立変数の非零多項式である。実際、一つの閉路の弧だけに1を入れると値1になる。全次数は高々 \(n\) なので、Schwartz–Zippel により見落としは一試行で \(n/|F|\le1/4\)。閉路がなければ常に0である。固定対補間はこの試行に失敗確率を追加しない。各評価で同じ作業領域を再利用できる。Lean の定義は選んだ標本中の良い点をすべて使い、保存する値は高々 \(2m+1\) 個。有限体は必要な位数が $O(n)$ なので、次数 $O(\log n)$ の二元既約多項式を列挙・既約性判定しても多項式時間で構成できる。各点で逆基底による行列ベクトル積と高々 $n$ 次のガウス消去を行い、三進の語はカウンタで順に生成する。実装では良い点が \(m+1\) 個集まれば打ち切れる。よってビット時間は \(O^*((\sqrt3)^n)\)、空間は多項式となる。
+**Decision and cost.** Choose a binary extension field of order at least $4n$ and less than $8n$, and assign independent uniform weights to the arcs present in the input. If a Hamiltonian cycle exists, $H$ is a nonzero polynomial in the independent arc variables. Indeed, setting the variables on one cycle to 1 and all others to 0 gives the value 1. The total degree is at most $n$, so by Schwartz–Zippel the false-negative probability in one trial is at most $n/|F|\le1/4$. If no Hamiltonian cycle exists, the value is always 0. Interpolation with fixed pairs adds no failure probability to the trial. The same workspace can be reused for each evaluation. The Lean definition uses all good points in the chosen sample and stores at most $2m+1$ values. Since the required field order is $O(n)$, the field can be constructed in polynomial time even by enumerating binary polynomials of degree $O(\log n)$ and testing them for irreducibility. At each point, perform a matrix-vector multiplication by the inverse basis matrix and Gaussian elimination on a matrix of order at most $n$. Generate the ternary words in order with a counter. An implementation can stop collecting good points once it has $m+1$ of them. The resulting bit running time is $O^*((\sqrt3)^n)$, and the space usage is polynomial.
 
-**ビット費用の合計。** $d=\lceil\log_2(4n)\rceil$ とおく。体を構成するには、$2^d$ 個以下のモニック候補を次数 $\lfloor d/2\rfloor$ 以下の既約因子候補で試し割りすれば $O(2^{3d/2}d^2)$ ビット演算で足りる。実在弧に $ed$ 個の乱数ビットを割り当てる。体の加乗算・逆元は各 $O(d^3)$ ビット演算以内である。各補間点での基底の準備は $O(n^3)$ 体演算、三進カウンタによる次の点の生成は $O(n)$、点1個の評価は $O(n^3)$ 体演算、最後の補間は $O(m^2)$ 体演算で済む。従って $P_n=3^m2^{n\bmod2}$ として、一試行は $O(2^{3d/2}d^2+ed+(m+1)n^3d^3(P_n+1))$ ビット時間。$P_n\le(2/\sqrt3)(\sqrt3)^n$ であり、保持する定数枚の行列、カウンタ、補間値の合計は $O(n^2(d+\log n))$ ビットである。
+**Total bit complexity.** Let $d=\lceil\log_2(4n)\rceil$. The field can be constructed in $O(2^{3d/2}d^2)$ bit operations by testing at most $2^d$ monic candidates through trial division by candidate irreducible factors of degree at most $\lfloor d/2\rfloor$. Use $ed$ random bits for the arcs present in the input. Field addition, multiplication, and inversion each take at most $O(d^3)$ bit operations. Preparing the basis at each interpolation point takes $O(n^3)$ field operations, generating the next point with a ternary counter takes $O(n)$, evaluating a single point takes $O(n^3)$ field operations, and the final interpolation takes $O(m^2)$ field operations. Thus, with $P_n=3^m2^{n\bmod2}$, one trial takes $O(2^{3d/2}d^2+ed+(m+1)n^3d^3(P_n+1))$ bit time. We have $P_n\le(2/\sqrt3)(\sqrt3)^n$, and the constant number of matrices, the counter, and the interpolation values together occupy $O(n^2(d+\log n))$ bits.
 
-補間を避ける実装では、向きを忘れた支持で大きさ \(m\) のマッチングを先に探せる。存在しなければ巡回から交互に弧を選ぶこともできず NO となる。選んだ弧の積が \(\det D\) に一度だけ現れるので、特異試行も棄却する版の見落としは \((n+m)/|F|\) 以下。この最適化は定理の上界に必要ない。
+An implementation that avoids interpolation can first look for a matching of size $m$ in the undirected support graph. If no such matching exists, return NO, since taking alternate arcs of a Hamiltonian cycle would give such a matching. The product of the selected arc weights occurs exactly once in $\det D$, so the version that also rejects singular trials has false-negative probability at most $(n+m)/|F|$. This optimization is unnecessary for the theorem’s upper bound.

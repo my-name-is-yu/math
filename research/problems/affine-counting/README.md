@@ -6,7 +6,7 @@ Compare the output-sensitive enumeration bound in [Li, §6](https://arxiv.org/ab
 
 ## Mathematical notes
 
-- [三択を二択で読む](proof.md)
+- [Encoding ternary choices as binary choices](proof.md)
 
 ## Verification
 

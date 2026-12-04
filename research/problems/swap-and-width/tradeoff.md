@@ -1,25 +1,25 @@
-# 固定切断と幅の下界
+# Fixed Cuts and Width Lower Bounds
 
-## 仕様と量化〔P〕
+## Specification and Quantification[P]
 
-両色とも r 頂点、$m=\binom r2$、$t=⌊r^2/4⌋$、失った群対あたりの幅 $u=2λ-q>0$ とする。幅 q は最大許容幅。有理数上の全入力での厳密恒等式とし、項数以外の計算・係数の費用は自由。最良の交換率は $κ=mu/\log_2 M_{\min}$。一項は自身の整列切断で不足するので $M_{\min}≥2$。固定 $0<η<1$、$q=⌊(2-η)λ⌋$ のとき、両変数が無限大に向かう joint limsup について
+Let each color have $r$ vertices, let $m=\binom r2$ and $t=⌊r^2/4⌋$, and let $u=2λ-q>0$ be the width lost per group pair. The width $q$ is the maximum permitted width. We require an exact identity on all inputs over the rationals, with no restriction on computation or coefficient costs apart from the number of terms. The optimal exchange rate is $κ=mu/\log_2 M_{\min}$. A single term falls short on its own aligned cut, so $M_{\min}≥2$. For fixed $0<η<1$ and $q=⌊(2-η)λ⌋$, the joint limsup as both variables tend to infinity satisfies
 $$\limsup κ=\frac{η}{2μ(η)}\quad(1/0=+∞).$$
-分子を $r^2λ$ で割ると $η/2$ に収束するからである。**ある固定 η での非有界性**は μ のゼロと同値。一つの定数が全 η に効く漸近上限には $\inf_{0<η<1} μ(η)/η>0$ が要る。η ごとの正値性だけではこの一様性は出ない。また固定 η での発散だけでは元の $r/\log r$ の速さも全サイズでの構成も出ない。
+This follows because the numerator, divided by $r^2λ$, converges to $η/2$. **Unboundedness at some fixed $η$** is equivalent to $μ(η)=0$. An asymptotic upper bound with a single constant valid for all $η$ requires $\inf_{0<η<1} μ(η)/η>0$. Pointwise positivity of $μ$ in $η$ does not imply this uniform bound. Divergence at fixed $η$ alone also yields neither the original $r/\log r$ growth rate nor a construction for all sizes.
 
-## 文献と幅ゼロ〔P〕
+## Literature and Width Zero[P]
 
-$G_r$ を各辺に二値等値対を置いた r 者テンソルとし、辺指数を
+Let $G_r$ be the $r$-party tensor with a binary equality pair on each edge, and write its per-edge exponent as
 $$τ_{r,F}=\lim_{b→∞}\frac{\log_2R_F(G_r^{\otimes b})}{bm}$$
-と書く（通常ランクの劣乗法性）。一つの併合に固定すると、両色の辺が対応する群対に一本ずつあるため、目標は $G_r^{\otimes 2λ}$。幅ゼロの一項は r 者の単純テンソルそのもの。有理ランク分解の分母は払える。従って $M_{\min}^{\rm fixed}(q=0)=R_{ℚ}(G_r^{\otimes 2λ})$、固定 r での極限交換率は $1/τ_{r,ℚ}$。二色分の係数2は消える。この q=0 は幅仕様を η=2 まで延長した端点である。
+(the limit exists by submultiplicativity of ordinary tensor rank). When the merging is fixed, each group pair has one corresponding edge of each color, so the target is $G_r^{\otimes 2λ}$. A width-zero term is exactly a simple $r$-party tensor. Denominators in a rational rank decomposition are permitted. Thus $M_{\min}^{\rm fixed}(q=0)=R_{ℚ}(G_r^{\otimes 2λ})$, and the limiting exchange rate at fixed $r$ is $1/τ_{r,ℚ}$. The factor of 2 from the two colors cancels. The case $q=0$ is the endpoint obtained by extending the width specification to $η=2$.
 
-- Christandl–Vrana–Zuiddam は複素グラフテンソルを定義し、三角形で $τ_3=ω/3$、全 $r≥4$ で $τ_r≤0.772943$ とした。当時の問いは「ある $r≥5$ で $τ_r<2/3$ か」。切断の有限 r の下界は $τ_r≥t/m$ で、偶数なら $r/[2(r-1)]$、奇数なら $(r+1)/(2r)$。保存原文 46–54、75–98行
-- **Zhou の定理を仮定した条件付きの系。** Zhou の任意体についての定理は $t≤mτ_{r,F}≤r^2/4$。ゆえに全 $r≥5$ で $τ_{r,F}<2/3$、全偶数で上の切断と等号、$\lim_rτ_{r,F}=1/2$。特に $r=4$ の現在の値は $2/3$。歴史的な0.772943を有理数へ移す議論は不要で、後者は直接 F=ℚ に適用できる。出典照合 1–6行・[原論文 §4.5 定理4.10と系4.11–12](https://arxiv.org/html/2610.34273v3#S4.SS5)
-- 固定併合の全 $r,λ,0≤q<2λ$ で $\log_2 M≥ut$。整列した t 横断群対の目標はランク $2^{2λt}$、一項は高々 $2^{qt}$ だからである。よって $κ≤m/t<2$。幅ゼロでさえ有限 r では2に達せず、偶数 r で λ を先に増やせば $κ→m/t=2(r-1)/r$。その後 r を増やすと2に近づく。**最良の一様定数2は固定併合で既に鋭い**。
+- Christandl–Vrana–Zuiddam defined graph tensors over the complex numbers and showed that $τ_3=ω/3$ for the triangle and that $τ_r≤0.772943$ for all $r≥4$. The question at the time was whether $τ_r<2/3$ for some $r≥5$. The finite-$r$ cut lower bound is $τ_r≥t/m$, where $t/m$ equals $r/[2(r-1)]$ for even $r$ and $(r+1)/(2r)$ for odd $r$. Archived original, lines 46–54 and 75–98.
+- **Conditional corollary assuming Zhou’s theorem.** Zhou’s theorem over arbitrary fields states that $t≤mτ_{r,F}≤r^2/4$. Hence $τ_{r,F}<2/3$ for all $r≥5$, the cut lower bound is attained for every even $r$, and $\lim_rτ_{r,F}=1/2$. In particular, the current value for $r=4$ is $2/3$. Zhou’s theorem applies directly to $F=ℚ$, so there is no need to transfer the historical bound of 0.772943 to the rationals. Source cross-check, lines 1–6. [Original paper, §4.5, Theorem 4.10 and Corollaries 4.11–12](https://arxiv.org/html/2610.34273v3#S4.SS5)
+- For a fixed merging, $\log_2 M≥ut$ for all $r,λ$ and $0≤q<2λ$. Across an aligned cut with $t$ crossing group pairs, the target has rank $2^{2λt}$, and each term has rank at most $2^{qt}$. Hence $κ≤m/t<2$. Even at width zero, $κ$ falls short of 2 for finite $r$. For even $r$, taking $λ→∞$ first gives $κ→m/t=2(r-1)/r$. Then letting $r$ grow brings this value arbitrarily close to 2. **The optimal uniform constant of 2 is already sharp for fixed mergings.**
 
-Zhou の原文の定理文を確認したが、その証明はこちらで未確認。以下、上限2の鋭さ、固定率の等号、混合の η/4 上界は全て同定理を仮定した条件付きの系。切断ランク下界には依存しない。奇数 r の全てで $mτ=r^2/4$ とする強化は、11月24日論文の矩形下界を仮定した条件付きの系として Pokutta が記している。本周期の上界・等号・極限には用いない。[条件と形式化の範囲](https://lemmata.iol.berlin/complete-graph-tensor-rank)
+The statement of Zhou’s theorem has been checked against the original paper. Its proof has yet to be checked here. Below, the sharpness of the upper bound of 2, the equality for fixed mergings, and the $η/4$ upper bound for mixed mergings are all conditional corollaries assuming that theorem. The cut-rank lower bound is independent of Zhou’s theorem. Pokutta states the stronger claim that $mτ=r^2/4$ for every odd $r$ as a conditional corollary assuming the rectangular lower bound in the November 24 paper. That stronger claim is not used for the upper bounds, equalities, or limits in this cycle. [Assumptions and scope of formalization](https://lemmata.iol.berlin/complete-graph-tensor-rank)
 
-## 残した幅とグラフ分解を合わせる〔P〕
+## Combining Retained Width with a Graph Tensor Decomposition[P]
 
-各群対で二色を連結した2λ桁のうち q 桁をその補助辺に載せ、残る u 桁は全群対一斉に $G_r^{\otimes u}$ の有理ランク分解で処理する。二色に等分する必要はなく奇数 u でもよい。一項は分解の一つの頂点因子と、残した桁の照合との局所積になる。従って全 r,λ で
+For each group pair, concatenate the $2λ$ digits from the two colors and put $q$ of them on the corresponding auxiliary edge. Handle the remaining $u$ digits across all group pairs simultaneously using a rational rank decomposition of $G_r^{\otimes u}$. The digits need not be split evenly between the two colors, and $u$ may be odd. Each term is formed by locally multiplying the vertex factors of a single summand in the decomposition by the matching constraints on the retained digits. Thus, for all $r,λ$,
 $$M_{\min}^{\rm mix}≤M_{\min}^{\rm fixed}≤R_{ℚ}(G_r^{\otimes u}).$$
-〔Zhou の定理を仮定した条件付きの系〕各 r を固定し $λ→∞$ とした上で、各 r の漸近誤差が $1/r$ 以下になる十分大きい λ を選べば（対角部分列）、$μ(η)≤(η/2)\liminf_rτ_{r,ℚ}=η/4$。r に一様な有限冪の誤差は仮定しない。三角形の分割で $τ$ を $ω_{ℚ}/3$ と評価したのが第5周期の上界。固定併合の joint liminf は下界 $ut$ と合わせて **$μ_{\rm fixed}(η)=η/4$**。混合での同じ式は上界に留まる。
+[Conditional corollary assuming Zhou’s theorem]For each fixed $r$, take $λ→∞$, then choose a sufficiently large $λ$ for that $r$ so that the error relative to the asymptotic value is at most $1/r$. The resulting diagonal subsequence gives $μ(η)≤(η/2)\liminf_rτ_{r,ℚ}=η/4$. No error bound for finite tensor powers that is uniform in $r$ is assumed. The upper bound in cycle 5 came from using a triangle decomposition to bound $τ$ by $ω_{ℚ}/3$. For fixed mergings, combining this estimate with the lower bound $ut$ gives the joint liminf **$μ_{\rm fixed}(η)=η/4$**. For mixed mergings, $η/4$ remains an upper bound.

@@ -1,6 +1,6 @@
 # Problems and proofs
 
-Each entry states a question, the hypotheses of the result, and its evidence. The mathematical notes are primarily in Japanese. AI assisted the derivations and verification code. These manuscripts have not undergone independent human peer review. A finite check establishes only the cases it enumerates. Each formal theorem has the hypotheses in its Lean declaration.
+Each entry states a question, the hypotheses of the result, and its evidence. AI assisted the derivations and verification code. These manuscripts have not undergone independent human peer review. A finite check establishes only the cases it enumerates. Each formal theorem has the hypotheses in its Lean declaration.
 
 - [Which forbidden permutations admit efficient weighted counting?](pattern-avoidance/README.md)
 - [What is the rank of the six-site hexacode tensor?](hexacode/README.md)

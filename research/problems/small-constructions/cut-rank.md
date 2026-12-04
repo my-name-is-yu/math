@@ -1,33 +1,33 @@
-# 切断の階数から、立方体の和を一括計算する
+# Computing the Cube Sum in One Pass from Cut Ranks
 
-**定理（文章証明）。** 標数2の体で、弧に重みを付けた有向グラフと、葉が頂点の二分木を入力する。各部分木の葉集合 $S$ について $A[S,\bar S],A[\bar S,S]$ の階数がともに $k$ 以下なら、重み付き有向 Hamilton 巡回和を
-\[
+**Theorem (proof in prose).** Over a field of characteristic 2, the input consists of a directed graph with weighted arcs and a binary tree whose leaves are the vertices. If both $A[S,\bar S]$ and $A[\bar S,S]$ have rank at most $k$ for every subtree leaf set $S$, then the weighted sum of directed Hamiltonian cycles can be computed deterministically in
+$$
  \operatorname{poly}(n)+n\,2^{12k}\operatorname{poly}(k+1)
-\]
-体演算で決定的に計算できる。各巡回は回転を除いて一度数える。必要なのは与えられた行列の切断階数である。最良の二分木を求める時間はこの式に含めない。
+$$
+field operations. Each cycle is counted once up to rotation. The bound uses the cut ranks of the given matrix. It excludes the time needed to find an optimal binary tree.
 
-**二つの行列式。** 根を $r$ に固定し、全頂点を赤青に分ける。根は赤。各色の誘導小行列の行列式の積を全彩色で足すと、ある巡回被覆が現れる回数は、その巡回数を $c$ として $2^{c-1}$。標数2では単一巡回だけが残る。
+**Two determinants.** Fix a root vertex $r$ and color every vertex red or blue, with the root colored red. Sum, over all such colorings, the product of the determinants of the induced submatrices on the two color classes. A cycle cover with $c$ cycles appears $2^{c-1}$ times. In characteristic 2, only single-cycle covers survive.
 
-各頂点に行変数 $u_i$、列変数 $v_i$ を置き、平方零・可換な外積代数で
-\[
- \Gamma(A)=\prod_{ij}(1+A_{ij}u_iv_j)
-\]
-と置く。$\prod_{i\in X}u_i\prod_{j\in Y}v_j$ の係数は、$|X|=|Y|$ の場合に $\det A[X,Y]$、その他の場合に0である。二色分の独立な外積代数を用意し、各頂点では赤の二変数だけを取った係数と青の二変数だけを取った係数を足す。根では赤の係数だけを取る。これら局所線形汎関数を掛けたものを $\Lambda$ と書く。二つの $\Gamma(A)$ に作用させると上記の巡回和が得られる。
+Introduce a row variable $u_i$ and a column variable $v_i$ for each vertex, and work in the commutative exterior algebra with square-zero generators. Set
+$$
+ \Gamma(A)=\prod_{ij}(1+A_{ij}u_iv_j).
+$$
+The coefficient of $\prod_{i\in X}u_i\prod_{j\in Y}v_j$ is $\det A[X,Y]$ if $|X|=|Y|$ and 0 otherwise. Use an independent exterior algebra for each color. At each vertex, add the coefficient of the local monomial consisting of the two red variables and that of the local monomial consisting of the two blue variables. At the root, take only the red coefficient. Write $\Lambda$ for the product of these local linear functionals. Applying it to the product of the two copies of $\Gamma(A)$ gives the cycle sum above.
 
-**切断を通る変数。** $\Gamma(A+B)=\Gamma(A)\Gamma(B)$ であり、階数1の行列について
-\[
+**Variables crossing a cut.** We have $\Gamma(A+B)=\Gamma(A)\Gamma(B)$, and for a rank-one matrix,
+$$
  \Gamma(ab^\mathsf T)=1+(\textstyle\sum a_i u_i)(\textstyle\sum b_j v_j).
-\]
-後者は二次以上の小行列式が全て零になるため。従って切断を通る情報は、各色で、外へ出る行の形 $u(a)$ と内に入る列の形 $v(b)$ に尽きる。部分木 $S$ では $\operatorname{col} A[S,\bar S]$ と $\operatorname{col}(A[\bar S,S]^\mathsf T)$ の基底を取り、それぞれを $u,v$ の一次形式と見る。どの基底でも同じ外積空間を得る。
+$$
+The latter identity holds because all minors of order two or higher vanish. Thus, for each color, the information crossing a cut is carried entirely by the outgoing row forms $u(a)$ and incoming column forms $v(b)$. For a subtree with leaf set $S$, choose bases of $\operatorname{col} A[S,\bar S]$ and $\operatorname{col}(A[\bar S,S]^\mathsf T)$ and interpret their vectors as linear forms in $u$ and $v$, respectively. Every choice of bases yields the same exterior space.
 
-**計算。** $S$ の表は、その二色の基底一次形式から選んだ任意の部分積 $m$ に対して
-\[
- T_S(m)=\Lambda_S\big(m\ \Gamma_{\rm red}(A[S,S])\Gamma_{\rm blue}(A[S,S])\big)
-\]
-を持つ。葉では四変数の定数サイズの計算。親 $S=U\sqcup V$ の基底一次形式を子に制限すると、各々の子の対応する列空間に入る（子から見た外側は親から見た外側を含む）。同じく $A[U,V]$ の階数分解は、出側の子の行形式と入側の子の列形式で表せる。逆方向と二色についても同様。親の各 $m$ に対し、子の形式で展開した $m$ に全ての横断因子 $1+u(a)v(b)$ を掛ける。得られた各子マスク対 $(m_U,m_V)$ の係数に $T_U(m_U)T_V(m_V)$ を掛けて足す。これが親の表である。根の空マスクの値が答えになる。
+**Computation.** For every product $m$ of a subset of the basis forms for the two colors, the table for $S$ stores
+$$
+ T_S(m)=\Lambda_S\big(m\ \Gamma_{\rm red}(A[S,S])\Gamma_{\rm blue}(A[S,S])\big).
+$$
+At a leaf, the computation has constant size and uses four variables. For a parent $S=U\sqcup V$, restricting a parent basis form to either child places it in that child's corresponding column space, since the complement of the child contains the complement of the parent. Likewise, a rank factorization of $A[U,V]$ can be expressed using the row forms of the source child and the column forms of the destination child. The same holds for the reverse direction and for both colors. For each parent monomial $m$, expand $m$ in the child forms and multiply by all the crossing factors $1+u(a)v(b)$. Multiply the coefficient of each resulting pair of child masks $(m_U,m_V)$ by $T_U(m_U)T_V(m_V)$ and sum. This gives the parent table entry. The value at the empty mask of the root is the answer.
 
-親に高々 $4k$ 個、二つの子を合わせて高々 $8k$ 個の形式がある。各親マスクについて $2^{8k}$ 個の係数を持ち、一次形式との乗算を順に行う。横断因子一個は一次形式との乗算二回と加算一回で足りる。このため任意の二多項式の積にかかる費用を払わず、上記上界となる。基底・座標・行列の階数分解は通常の消去で多項式時間である。
+There are at most $4k$ forms at the parent and at most $8k$ across the two children. For each parent mask, maintain $2^{8k}$ coefficients and perform successive multiplications by linear forms. Each crossing factor requires two multiplications by linear forms and one addition. This avoids the cost of multiplying two arbitrary polynomials and gives the stated bound. Bases, coordinates, and rank factorizations can be computed in polynomial time by standard elimination.
 
-**無向巡回。** 根を除き、その巡回の二つの隣点をラベル順に $s<t$ と決める。残りのグラフで $s$ から $t$ への有向 Hamilton 道を求める。具体的には弧を両向きにし、$t$ の出弧と $s$ の入弧を消して $t\to s$ のみ重み1で追加する。得た有向巡回に元の根への二辺の重みを掛ける。これは無向巡回を一度だけ数える。根の削除と行列の一部の行・列を零にする操作は各切断の階数を増やさず、一弧の追加は高々1だけ増やす。従って $O(n^2)$ 回、$k+1$ で上記算法を呼べばよい（元の頂点数は3以上）。
+**Undirected cycles.** Remove the root vertex and order its two neighbors on the cycle by label as $s<t$. In the remaining graph, compute the weighted sum of directed Hamiltonian paths from $s$ to $t$. Specifically, replace each edge by arcs in both directions, delete the arcs leaving $t$ and entering $s$, and add just the arc $t\to s$ with weight 1. Multiply the resulting directed cycle sum by the weights of the two edges incident to the original root. This counts each undirected cycle exactly once. Deleting the root or zeroing some rows and columns of the matrix cannot increase any cut rank, and adding a single arc increases each cut rank by at most 1. Thus $O(n^2)$ calls to the algorithm with parameter $k+1$ suffice (the original graph has at least three vertices).
 
-**原理。** 任意の基底で局所行列を外積に持ち上げると、切断階数を超える小行列式が一斉に消える。残す表は部分集合全体でなく、境界の一次形式の部分積だけでよい。**壁。** 単一の基底で全切断を同時に表現する費用を、二分木ごとの小さな基底変換に分けた。**移る条件。** 固定個数の行列式の積に頂点ごとの局所線形条件を掛ける数え上げにも、色数に応じて同じ構成が通る。**限界。** 切断の大きい一般入力には通常の算法を使う。この結果が高速に求めるのは体での重み和であり、独立な乱数のタグを追加した後の階数は別途評価する必要がある。
+**Principle.** Lifting a local matrix to the exterior algebra in any basis makes all minors larger than the cut rank vanish. The table needs only products of subsets of the boundary linear forms. **Obstacle.** The cost of representing all cuts simultaneously in a single basis is replaced by small changes of basis along the binary tree. **Conditions for extension.** The same construction applies to counting problems that combine a product of a fixed number of determinants with local linear conditions at each vertex, with the cost depending on the number of colors. **Limitations.** For general inputs with large cut ranks, use the usual algorithm. This result computes the weighted sum over the field efficiently. The cut ranks after adding independent random tags require a separate analysis.

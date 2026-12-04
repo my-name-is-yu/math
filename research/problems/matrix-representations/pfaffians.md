@@ -1,14 +1,14 @@
-# 例外行対を持つ重み
+# Weights with Exceptional Row Pairs
 
-## 1. 例外対の偏極
+## 1. Polarization of the Exceptional Pairs
 
-例外対を (r_i,s_i), r_i<s_i、重みを x_i とする。残り h=n−2k 行を昇順に t_1,…,t_h と書く。列 j<l に対し、交代行列 B_i の上三角を
+Let the exceptional pairs be $(r_i,s_i)$, with $r_i<s_i$, and let their weights be $x_i$. List the remaining $h=n-2k$ rows in increasing order as $t_1,\ldots,t_h$. For columns $j<l$, define the upper triangular entries of the alternating matrix $B_i$ by
 
 $$
  B_i[j,l]=A_{r_i j}A_{s_i l}+x_i A_{r_i l}A_{s_i j}
 $$
 
-で定め、V[j,a]=A_{t_a j} とおく。ρ は元の行を (r_1,s_1,…,r_k,s_k,t_1,…,t_h) の順に並べる置換。次の多項式の全変数を一度ずつ使う係数が答えになる。
+and set $V[j,a]=A_{t_a j}$. Let $\rho$ be the permutation that orders the original rows as $(r_1,s_1,\ldots,r_k,s_k,t_1,\ldots,t_h)$. The answer is given by the coefficient of the monomial in which every variable occurs exactly once in the following polynomial.
 
 $$
  P(z)=\operatorname{Pf}\begin{pmatrix}
@@ -18,9 +18,9 @@ $$
  [z_1\cdots z_k]P(z).
 $$
 
-**証明（文章）。** 下側の h 頂点は全て別々の列頂点と組になる。残りの 2k 列頂点を結ぶ k 辺が上側の行列から来るため P は k 次斉次。目当ての係数では各 B_i が1回現れ、その上三角の2項が r_i,s_i から2列への割当ての二つの向きに相当する。外積の列の並べ替えが異なる対の間の通常の符号を与え、同じ対の内部の逆向きだけに x_i が付く。下側の h 個の基底を右端に集める交換が (−1)^{h(h−1)/2}、入力行を上の順に読む交換が sgn(ρ) を与える。これで各置換の係数が一致する。n が奇数のときも盤の大きさ n+h は偶数である。
+**Proof in words.** Each of the $h$ bottom vertices is matched to a distinct column vertex. The $k$ edges joining the remaining $2k$ column vertices come from the upper-left block, so $P$ is homogeneous of degree $k$. In the desired coefficient, each $B_i$ occurs once, and the two terms in each of its upper triangular entries correspond to the two ways of assigning $r_i,s_i$ to two columns. Reordering the column basis vectors in the exterior product gives the usual signs between distinct pairs, and within each pair only the reversed assignment carries the factor $x_i$. Moving the $h$ bottom basis vectors to the far right gives the sign $(-1)^{h(h-1)/2}$, and reading the input rows in the order given above gives $\operatorname{sgn}(\rho)$. Thus the coefficients agree for every permutation. Even when $n$ is odd, the matrix order $n+h$ is even.
 
-k≥1 では ε_1=1 に固定し、他の ε_i∈{−1,1} を動かすと
+For $k\geq 1$, fix $\epsilon_1=1$ and let the other $\epsilon_i\in\{-1,1\}$ vary. Then
 
 $$
  [z_1\cdots z_k]P(z)
@@ -28,47 +28,49 @@ $$
      \left(\prod_i\epsilon_i\right)P(\epsilon).
 $$
 
-全符号で平均すれば、各変数の指数が奇数の項だけが残り、次数が k だから指数は全て1。斉次性で ε と −ε の寄与は等しい。各 Pfaffian をピボットつき交代消去で計算するので O(2^k n³) 体演算。k=0 では通常の行列式。2 が可逆でない可換環でも最初の係数恒等式と、全ての部分集合の 0/1 評価による包除版が成り立つ。体演算の時間評価は標数0の体について述べた。
+In the average over all sign vectors, only terms for which every variable has an odd exponent survive. Since the degree is $k$, every exponent must be $1$. By homogeneity, $\epsilon$ and $-\epsilon$ contribute equally. Computing each Pfaffian by alternating elimination with pivoting takes $O(2^k n^3)$ field operations in total. For $k=0$, the result is the ordinary determinant. Over a commutative ring in which $2$ is not invertible, the original coefficient identity still holds, as does the inclusion–exclusion formula obtained by evaluating at the $0/1$ indicator vectors of all subsets. The field-operation bound is stated for fields of characteristic zero.
 
-例外1対なら Pfaffian は **1個**。例外対を ⌊log₂ n⌋ 組まで増やしても算法は多項式時間であり、他の n−2k 行の密な重みを任意に変えてよい。支持する置換の集合すら狭まらない例として全例外を +1 にできる。評価器と置換和による照合
+With one exceptional pair, only **one** Pfaffian is needed. The algorithm remains polynomial-time with up to $\lfloor\log_2 n\rfloor$ exceptional pairs, and the dense weights on the other $n-2k$ rows may vary arbitrarily. For example, all exceptional weights can be set to $+1$, leaving the set of supported permutations unrestricted. Cross-checking the evaluator against the permutation sum
 
-### 入力行列1回の消去で Pfaffian を 2k 次に縮める
+### Reducing the Pfaffian to Order $2k$ with One Elimination on the Input Matrix
 
-未対行の h×n 行列を T=Vᵀ とおく。rank(T)<h なら未対行の交代性から答えは0。そうでなければ独立な h 列 I と残りの 2k 列 J を、各々元の順に並べる。T の核の基底を U[J,:]=Id、U[I,:]=−T[:,I]⁻¹T[:,J] で正規化する。全色係数について次が成り立つ。
+Let $T=V^T$ be the $h\times n$ matrix of unpaired rows. If $\operatorname{rank}(T)<h$, the answer is zero by alternation in the unpaired rows. Otherwise, choose a set $I$ of $h$ independent columns and let $J$ be the remaining $2k$ columns, keeping both sets in their original order. Normalize a basis $U$ for the kernel of $T$ by setting $U[J,:]=\mathrm{Id}$ and $U[I,:]=-T[:,I]^{-1}T[:,J]$. The coefficient involving all colors satisfies
 
 $$
  F_x(A)=\operatorname{sgn}(ρ)\operatorname{sgn}(J,I)\det T[:,I]\;
  [z_1\cdots z_k]\operatorname{Pf}\left(\sum_i z_i U^TB_iU\right).
 $$
 
-列の基底を [U,E_I] に変えると、その行列式は列順 (J,I) の符号で、未対行は [0,T[:,I]] になる。底の h 頂点は最後の h 列を必ず使い、残りの交代形式が圧縮後の Pfaffian になる。列番号 l を小さい順に走査し、U の各行をベクトル U_l と書く。色 i の行を u,v とすると、各 l で
-\[
+Changing the column basis to $[U,E_I]$ gives a change-of-basis determinant equal to the sign of the column order $(J,I)$ and transforms the unpaired rows into $[0,T[:,I]]$. The $h$ bottom vertices must be matched to the last $h$ columns, and the remaining alternating form gives the compressed Pfaffian. Scan the column indices $l$ in increasing order and write the rows of $U$ as vectors $U_l$. For the rows $u,v$ of color $i$, accumulate the following term at each $l$ to obtain $U^TB_iU$.
+
+$$
  \left(v_l\sum_{j<l}u_j U_j+x_i u_l\sum_{j<l} v_j U_j\right)\wedge U_l
-\]
-を足せば UᵀB_iU を得る。二つの接頭和を更新するだけで1色あたり O(nk²)。よって体演算は **O(n³+nk³+2^k k³)**。特に **k=⌊log₂ n⌋ でも O(n³)** であり、同じ族に必要なマスク枚数は後述の下界により超多項式になる。独立な有理数実装
+$$
 
-### 同じ種類の Pfaffian の評価回数
+Updating the two prefix sums suffices, at a cost of $O(nk^2)$ per color. The total cost is therefore **$O(n^3+nk^3+2^k k^3)$** field operations. In particular, **the cost is $O(n^3)$ even for $k=\lfloor\log_2 n\rfloor$**, while the lower bound below shows that the same family requires superpolynomially many masks. Independent implementation over the rationals
 
-定数係数の和 Σ_d c_d P(v_d) だけを使い、v_d,c_d が入力行列に依らないモデルを考える。各 x_i≠−1 のとき、上の 2^{k−1} 回はこのモデルでは最良。最初の 2k 列で各例外対の上行を定数 y_i、下行を定数1とし、残りの行・列を単位行列として固定する。すると B_i の該当部分は上三角が全て (1+x_i)y_i の交代行列になる。上三角が全て1の偶数次交代行列の Pfaffian は1（第1行で展開した交代和からの帰納法）。従って P(v_d) は定数倍を除き y の一次式の k 乗、必要な係数は非零定数倍の y_1⋯y_k。複素数上でこの単項式の Waring 階数は 2^{k−1} である。これは固定した行列束 P の評価回数についての条件つきの系で、任意の Pfaffian 表示の下界には及ばない。[Carlini–Catalisano–Geramita、単項式の Waring 階数](https://arxiv.org/abs/1110.0745)
+### Number of Evaluations of the Same Pfaffian
 
-## 2. 同じ族でマスク行列式は何枚必要か
+Consider a model that uses only a linear combination $\sum_d c_d P(v_d)$, where the evaluation points $v_d$ and coefficients $c_d$ are independent of the input matrix. If $x_i\neq -1$ for every $i$, the $2^{k-1}$ evaluations above are optimal in this model. In the first $2k$ columns, set every entry of the upper row of exceptional pair $i$ to $y_i$ and every entry of its lower row to $1$. Fix the remaining rows and columns as an identity block. The corresponding part of $B_i$ is then an alternating matrix with every strictly upper triangular entry equal to $(1+x_i)y_i$. An even-order alternating matrix with every strictly upper triangular entry equal to $1$ has Pfaffian $1$, by induction using the alternating sum in the first-row expansion. Thus, up to a constant factor, $P(v_d)$ is the $k$th power of a linear form in $y$, and the required coefficient is a nonzero constant multiple of $y_1\cdots y_k$. Over the complex numbers, this monomial has Waring rank $2^{k-1}$. This corollary applies under the stated assumptions to the number of evaluations of the fixed matrix pencil $P$ and gives no lower bound for arbitrary Pfaffian representations. [Carlini–Catalisano–Geramita, Waring rank of monomials](https://arxiv.org/abs/1110.0745)
 
-**命題。** 体上で 1+x_i≠0 が全ての例外対に成り立ち、n≥2km、k,m≥1 とする。F_x(A)=Σ_z c_z det(A∘M_z) が多項式恒等式なら、マスクは少なくとも **m^k 枚**必要。各 M_z の成分には零も任意の体定数も許す。
+## 2. How Many Masked Determinants Does the Same Family Require?
 
-各例外対に 2m 行と連続する 2m 列を割り当てる。一方の指定行は奇数番目の列の第 a_i 候補、もう一方は偶数番目の列の第 b_i 候補を取る。奇数側の残り m−1 行、偶数側の残り m−1 行はそれぞれ自分の側の余った列を昇順に使う。余分な行・列は固定する。すると各マスクの積は、全ての a だけの関数と全ての b だけの関数の積になる。係数を通常の置換符号で割って、この置換族を行 a、列 b の行列に置くと、各項の階数は高々1。
+**Proposition.** Work over a field and suppose that $1+x_i\neq 0$ for every exceptional pair, with $n\geq 2km$ and $k,m\geq 1$. If $F_x(A)=\sum_z c_z\det(A\circ M_z)$ is a polynomial identity, then at least **$m^k$ masks** are required. The entries of each $M_z$ may be arbitrary field constants, including zero.
 
-目標の同じ行列は k 個の比較行列 C_i の Kronecker 積になる。C_i[a,b] は a≤b で1、a>b で −x_i。隣り合う行の差を取れば det C_i=(1+x_i)^{m−1} であり、全階数 m^k を持つ。これが下界を与える。通常の符号はこの矩形上で分離する。階数を生むのは、奇数列と偶数列を交互に割り振った結果、**例外対の大小比較だけが二つの独立な選択をまたぐ**ことにある。
+Allocate $2m$ rows and $2m$ consecutive columns to each exceptional pair. One designated row takes the $a_i$th odd-positioned column, and the other takes the $b_i$th even-positioned column. The remaining $m-1$ rows on each side take the unused columns on their own side in increasing order. Fix all extra rows and columns. The product of entries from each mask then factors into a function of $a$ alone and a function of $b$ alone. Divide the coefficients by the usual permutation signs and arrange them in a matrix indexed by $a$ in the rows and $b$ in the columns. Each summand has rank at most $1$.
 
-上からは比較の n×n 行列の未使用の対角を選べる。隣接する2行を同じにするよう、各対の最初の対角を −x_i、次の対角を1とすると階数は高々 ⌈n/2⌉。各階数1項を指定2行の成分マスクに移し、対ごとに掛ければ高々 ⌈n/2⌉^k 枚で足りる。n が偶数で k=1 ならちょうど n/2 枚。k=⌊log₂ n⌋、m=⌊n/(2k)⌋ なら、マスク数の常用対数は Θ((log n)²)、圧縮した偏極算法の体演算数は O(n³)。いずれも同じ入力行列族についての評価である。実際の置換での矩形検査
+The corresponding target matrix is the Kronecker product of $k$ comparison matrices $C_i$. The entry $C_i[a,b]$ is $1$ for $a\leq b$ and $-x_i$ for $a>b$. Taking differences of adjacent rows gives $\det C_i=(1+x_i)^{m-1}$, so the Kronecker product has full rank $m^k$. This gives the lower bound. The usual permutation sign factors on this rectangle. Interleaving the odd and even columns makes **the ordering comparison within each exceptional pair the only comparison that depends on both independent choices**, which accounts for the rank.
 
-### k を制限しないとき
+For the upper bound, the unused diagonal entries of the $n\times n$ comparison matrix may be chosen freely. Within each pair of adjacent rows, set the first diagonal entry to $-x_i$ and the second to $1$, making the two rows identical. The rank is then at most $\lceil n/2\rceil$. Translate each rank-one term into entrywise masks on the two designated rows and multiply the mask expansions across pairs. At most $\lceil n/2\rceil^k$ masks suffice. For even $n$ and $k=1$, exactly $n/2$ masks are required. With $k=\lfloor\log_2 n\rfloor$ and $m=\lfloor n/(2k)\rfloor$, the base-10 logarithm of the number of masks is $\Theta((\log n)^2)$, while the compressed polarization algorithm takes $O(n^3)$ field operations. Both bounds concern the same family of input matrices. Checking the rectangle on actual permutations
 
-入力 k×k 行列 D の列 j を隣接する2列に複製し、各例外対の上行 i には D_{ij} を2回、下行には1を2回置く。例外を (1,2),(3,4),… とした 2k 次盤で
+### When $k$ Is Unrestricted
+
+Duplicate each column $j$ of the $k\times k$ input matrix $D$ into two adjacent columns. In the upper row of exceptional pair $i$, put $D_{ij}$ in both columns, and put $1$ in both columns in the lower row. On the resulting board of order $2k$, with exceptional pairs $(1,2),(3,4),\ldots$, we have
 
 $$
  F_x(A)=\left(\prod_i(1+x_i)\right)\operatorname{per}(D).
 $$
 
-この恒等式は任意の可換環で Lean が通っている。DuplicatedColumns.weighted_inversion_reduction
+This identity has been verified in Lean over arbitrary commutative rings. DuplicatedColumns.weighted_inversion_reduction
 
-同じ列対に属する隣接値が異なる行対から来るとき、その最初の列対で2値を入れ替える。行列の重みは変わらず、異なる行対の通常の符号だけが反転する。残る置換は行対を丸ごと列対に割り当てる。二点ずつのブロックの交換は偶置換で、各対の二つの向きを足すと 1+x_i を得る。従って x_i=0 なら0/1入力で個数を保つ1回の還元、x_i=1 なら二値盤の答えを既知の 2^k で割る1回の還元になる。整数 permanent の既知の困難性を使う範囲はこの合成である。これは一般の k で対を同時に処理する際の制約で、k=O(log n) の正の結果と両立する。[Valiant, The complexity of computing the permanent](https://doi.org/10.1016/0304-3975(79)90044-6)
+If the two adjacent values in a column pair come from different row pairs, swap the values in the first such column pair. The matrix-entry weight stays the same, and only the usual sign associated with the two different row pairs changes. The surviving permutations assign whole row pairs to column pairs. Exchanging two blocks of size two is an even permutation, and summing over the two orientations within pair $i$ gives $1+x_i$. Thus, setting $x_i=0$ for every $i$ gives a single count-preserving reduction on $0/1$ inputs, and setting $x_i=1$ for every $i$ gives a single reduction in which the answer on the binary board is divided by the known factor $2^k$. The known hardness of the integer permanent is used only through this construction. This limits the simultaneous treatment of the pairs for general $k$ and is consistent with the positive result for $k=O(\log n)$. [Valiant, The complexity of computing the permanent](https://doi.org/10.1016/0304-3975(79)90044-6)

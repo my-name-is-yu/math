@@ -8,10 +8,10 @@ For the finite threshold through q=41 and product bounds see [the formalization]
 
 ## Mathematical notes
 
-- [有理交換分解の費用](rational-swap.md)
-- [展開グラフでのヒント長](recovery.md)
-- [再配線の補正ラベルと固定切断](rewiring.md)
-- [固定切断と幅の下界](tradeoff.md)
+- [The cost of rational swap decompositions](rational-swap.md)
+- [Hint length for recovery on expanded graphs](recovery.md)
+- [Correction labels and fixed cuts under rewiring](rewiring.md)
+- [Lower bounds for fixed cuts and width](tradeoff.md)
 
 ## Verification
 

@@ -1,6 +1,6 @@
-# 有界な入射木幅と評価表
+# Bounded Incidence Treewidth and the Evaluation Table
 
-以下は `GeneralWidth.Chart` 内の宣言である。有限基底は `Fin b` 上の族で、空基底・空置換・長さ0の禁止語を許す。`s = true` で符号つき。入力の各行列成分には個別の重みを許す。
+The following declaration is in `GeneralWidth.Chart`. The finite basis is a family indexed by `Fin b`. The empty basis, the empty permutation, and forbidden words of length zero are allowed. The evaluation is signed when `s = true`. Each entry of the input matrix may have its own weight.
 
 ```lean
 theorem treewidth_evaluation {R : Type*} [CommRing R] {k : Fin b → ℕ}
@@ -11,34 +11,34 @@ theorem treewidth_evaluation {R : Type*} [CommRing R] {k : Fin b → ℕ}
       (n+1)^(24*(w+2))*controls (6*(w+2)) (depth (6*(w+2)) k)
 ```
 
-入射グラフは、隣り合う位置の点どうしと、値が隣り合う点どうしを結ぶ。`treewidthLE w σ` は、袋が高々 $w+1$ 点の任意分岐の有限根付き木があり、全頂点を覆い、各辺の両端がいずれかの袋に入り、各頂点の現れる袋が連結であること。袋どうしの差には制約を置かない。任意分岐は、親の根に子の木を一つずつ付け加えることで表した。木辺の両側に現れる頂点がその辺の両端の袋にある、という条件が連結性である。親の分岐袋を複製しても、最大袋サイズ・頂点集合・辺被覆を保てることは Lean の `binarize`。無根の木は任意の袋を根に選べる。二分の通常の袋木を、空の葉・一点の導入・忘却・同じ袋での結合からなる nice tree decomposition に変える証明も Lean に入れた。忘却する点の全隣点が現在または過去の頂点に含まれることを、元の辺被覆条件から証明している。任意分岐と二分化・二分袋木からの変換・nice 形式から表への接続
+The incidence graph joins points in consecutive positions and points with consecutive values. The predicate `treewidthLE w σ` asserts that there is a finite rooted tree of bags with arbitrary branching, each containing at most $w+1$ points, such that the bags cover every vertex, some bag contains both endpoints of each edge, and the bags containing any given vertex form a connected subtree. Adjacent bags may differ arbitrarily. Arbitrary branching is represented by attaching child trees one at a time to the root of the parent tree. The connectivity condition requires that any vertex appearing on both sides of a tree edge belong to the bags at both endpoints of that edge. Lean’s `binarize` shows that duplicating the parent bag at a branch preserves the maximum bag size, the vertex set, and edge coverage. An unrooted tree can be rooted at any bag. Lean also contains the proof that an ordinary binary tree decomposition can be converted into a nice tree decomposition with empty leaves, single-point introduce and forget nodes, and join nodes whose bags agree with those of both children. The original edge coverage condition implies that all neighbors of a point being forgotten are among the current or previously encountered vertices. Arbitrary branching and binarization, conversion from a binary tree decomposition, and the connection from nice decompositions to the table
 
-| 幅の仮定 | 評価対象 | 表に渡す境界上限 $h$ | 水準 |
+| Width assumption | Evaluation target | Boundary bound $h$ passed to the table | Status |
 |---|---|---:|---|
-| 仮定なし、空基底 | 正準木の幅が $h$ 以下の置換 | $h$ | Lean `empty_evaluation` |
-| 仮定なし、任意の有限基底 | 基底を避け、正準木の幅が $h$ 以下の置換 | $h$ | Lean `general_evaluation` |
-| 全ての回避置換が節の両軸の区間数の和を $d$ 以下にできる | クラス全体 | $3d$ | Lean `bounded_class_evaluation` |
-| 全ての回避置換が入射木幅 $w$ 以下 | クラス全体 | $6(w+2)$ | Lean `treewidth_evaluation` |
-| 行の未使用列の区間数が常に $v$ 以下 | その置換が打ち切りを通る | $3(v+1)$ | Lean `slot_tree`、`cutoff_of_slots` |
+| No width assumption, empty basis | Permutations whose canonical tree has width at most $h$ | $h$ | Lean `empty_evaluation` |
+| No width assumption, arbitrary finite basis | Permutations that avoid the basis and whose canonical tree has width at most $h$ | $h$ | Lean `general_evaluation` |
+| Every avoiding permutation admits a tree in which the sum of the interval counts on the two axes is at most $d$ at each node | The entire class | $3d$ | Lean `bounded_class_evaluation` |
+| Every avoiding permutation has incidence treewidth at most $w$ | The entire class | $6(w+2)$ | Lean `treewidth_evaluation` |
+| The number of intervals of unused columns is at most $v$ at every row | The permutation passes the cutoff | $3(v+1)$ | Lean `slot_tree`, `cutoff_of_slots` |
 
-どの置換にも、全点を一つの袋に入れる証人がある。したがって空基底では、たとえば $h=6(\max(0,n-1)+2)$ で通常の permanent と行列式を全ての入力で回収する（Lean `single_bag`、`exhaustion`）。
+Every permutation has a witness with all its points in a single bag. Thus, for the empty basis, taking, for example, $h=6(\max(0,n-1)+2)$ recovers the ordinary permanent and determinant for every input (Lean `single_bag`, `exhaustion`).
 
-正準木、最適な二軸木、入射グラフの最小木幅は区別する。**幅を約束していないクラスで、最小入射木幅がちょうど指定値以下の項だけを抜き出す定理は未了**。正準幅の打ち切りでは、置換 2641735 が既に区別を示す。全分割で最小化した両軸区間数の和は3、正準木では4である。クラスの全ての置換に幅の上限があるときには、定理の予算の拡大で全ての重みが正確に戻る。具体例の再現
+The canonical tree, an optimal two-axis tree, and the minimum treewidth of the incidence graph are distinct. **For a class without a width guarantee, a theorem extracting exactly the terms whose minimum incidence treewidth is at most a specified value remains to be established**. The permutation 2641735 already illustrates the distinction at the canonical-width cutoff. The sum of the interval counts on the two axes, minimized over all partitions, is 3, while the canonical tree gives 4. When every permutation in the class satisfies a width bound, enlarging the budget as prescribed by the theorem recovers all weights exactly. Reproducing the example
 
-## 正準木と有限の制御
+## The Canonical Tree and Finite Control
 
-部分置換 $U$ の費用 $c(U)$ は、行投影と列投影の極大区間数の和。空集合は0、単一点は2である。節の二分割は、空でない真部分集合 $W$ について、まず $\max(c(W),c(U\setminus W))$、次に行番号順の $W$ のビット列を最小化する。部分置換では行集合だけで $W$ が決まる。従って最小化の結果は一意で、環の標数によらず多重計数を生じない。
+The cost $c(U)$ of a partial permutation $U$ is the sum of the numbers of maximal intervals in its row and column projections. The empty set has cost 0, and a singleton has cost 2. To split a node into two parts, choose a nonempty proper subset $W$ by minimizing first $\max(c(W),c(U\setminus W))$ and then the bit vector of $W$ in increasing row order. In a partial permutation, the row set alone determines $W$. The minimizer is therefore unique, so there is no multiple counting in any ring characteristic.
 
-位置順・値順の2本の道の両端に外側への辺を加えると、$U$ を横切る辺数は $2c(U)$。横断辺の各1単位を $U$ 内の端点に課し、もとの幅 $d$ の木でこの重みを分ける。重い場合、適当な部分木に総量の1/3から2/3が入る。片側にもともとの木の切断を足しても上限は3倍。軽い場合は一点を取り出せる。この分割は最適木の節と一致しない $U$ に対しても存在するので、各段で貪欲に分けても係数3を繰り返し掛けることはない。入射木分解では、忘却済み領域の各軸の区間の先頭は、座標0または生きた袋の点の直後に位置する。袋の大きさが $w+1$ なら両軸合計は $2(w+2)$ 以下。分割補題・二軸への接続・袋から木へ
+Add an outward edge at each end of each of the two paths, one in position order and one in value order. The number of edges crossing the boundary of $U$ is then $2c(U)$. Charge one unit for each crossing edge to its endpoint in $U$ and split this weight using the original tree of width $d$. When the total weight is large, a suitable subtree contains between one third and two thirds of it. Even after adding the edges of the original tree cut to one side, the bound increases by at most a factor of 3. When the total weight is small, a single point can be split off. Such a partition also exists when $U$ does not coincide with a node of an optimal tree, so choosing a split greedily at each step does not compound the factor of 3. In an incidence tree decomposition, the first coordinate of each interval of the forgotten region on either axis is either 0 or immediately after a point of the current bag on that axis. If the bag has size $w+1$, the total number of intervals on the two axes is at most $2(w+2)$. The splitting lemma, the connection to the two-axis formulation, and the construction of a tree from bags
 
-表は行集合、列集合、次の有限の情報を添字にする。$m=\max(2h+1,\max_j |B_j|)$。点の任意の二色塗りについて、名前を付けた高々 $m$ 点に見える「各点の二軸の区間名・色・二つの順序」の全体を一つの集合にし、さらに実現可能なそれらの集合を集める。別の分割がある色で $k+1$ 区間を作ることは、同色の $k+1$ 点と高々 $k$ 個の内部の区切りで識別できる。親自身に欠けた座標が区切りになる場合は区間名の違いが証人になる。別の分割の費用が小さいことも、同率で最初に異なる行の色が先行することも、子の制御から移せる。禁止語の検出は、その語の点を名前つき点にとる。符号は、行集合と列集合のそれぞれの並べ戻しで生じる逆転の偶奇の積になる。区間の証人・競合する分割の移送・符号
+The table is indexed by the row set, the column set, and the following finite control information. Let $m=\max(2h+1,\max_j |B_j|)$. For each two-coloring of the points, form the set of all observations on at most $m$ named points. Each observation records each point’s interval name on both axes, its color, and the two orders. The control stores the collection of all such sets realizable by a coloring. To certify that a competing split creates $k+1$ intervals of one color, it suffices to exhibit $k+1$ points of that color and at most $k$ intervening separators. If a coordinate missing from the parent itself serves as a separator, the differing interval names provide the witness. The children’s controls allow one to transfer both the existence of a competing split of lower cost and, in a tie, the fact that the competing split has the earlier color at the first row where the two differ. To detect a forbidden word, take its points as the named points. The sign is the product of the signs determined by the inversion parities of the reorderings on the row and column sets. Interval witnesses, transfer of competing splits, and signs
 
-1層の添字数について Lean は次を与える。
+Lean gives the following bound on the number of indices in one layer.
 
 $$
  S\le (n+1)^{4h}\,2^{2^{(1+2h^2)^m(2^{m^2})^2}} .
 $$
 
-各添字につき高々 $S^2$ 対の子、深さ $n+1$ で、表を共有すれば環演算は $O((n+1)S^3)$。有限基底の長さと幅を固定して初めて多項式になる。
+There are at most $S^2$ pairs of children per index and $n+1$ layers. With a shared table, evaluation takes $O((n+1)S^3)$ ring operations. This bound is polynomial in $n$ only when the lengths of the finite basis elements and the width are fixed.
 
-**遷移の生成。** Lean の等式では実現した制御の代表を `Classical.choose` で書いた。全ての部分置換や全ての二色塗りを前処理で調べる必要があると、状態数だけでは一様な算法にならない。一様に生成するには、空と単一点から到達する添字のみを処理し、各々に一つの部分置換と、異なる観測集合ごとに一つの代表彩色を持たせる。子の代表彩色を独立に合わせれば親の全観測集合を得る。固定彩色の観測は高々 $(n+1)^m$ 個の標本で計算できる。よりよい分割は費用 $h$ 以下なので、候補の行・列区間の端点を列挙すれば十分。到達可能性は環の値と別に保存する。相殺して値が0になった状態も後続の制御に使える。この方法で遷移の生成も $f(h,B)(n+1)^{O(h+m+1)}$ 時間に収まる（有限集合・座標操作、環演算は別計上）。代表彩色の結合、標本数、区間候補の完全性は Lean。上の時間解析と実装との対応は文章で、逐次機械の時計付きの定理は未了。生成に使う補題
+**Generating transitions.** The Lean equality uses `Classical.choose` to select representatives of realized controls. If preprocessing had to examine every partial permutation or every two-coloring, the state count alone would not establish a uniform algorithm. To generate transitions uniformly, process only the indices reachable from the empty partial permutation and singletons. Store one partial permutation per index and one representative coloring for each distinct observation set. Combining the children’s representative colorings independently yields all observation sets of the parent. The observations for a fixed coloring can be computed from at most $(n+1)^m$ samples. Any better split has cost at most $h$, so it suffices to enumerate candidate endpoints of row and column intervals. Store reachability separately from the ring value. A state whose value cancels to zero can still contribute to the control of a later state. With this method, transition generation takes $f(h,B)(n+1)^{O(h+m+1)}$ time for finite-set and coordinate operations, with ring operations counted separately. The combination of representative colorings, the sample bound, and the completeness of the interval candidates are formalized in Lean. The correspondence between the time analysis above and the implementation is described in prose. A clocked theorem for a sequential machine remains to be established. Lemmas used for transition generation

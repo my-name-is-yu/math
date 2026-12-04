@@ -1,47 +1,47 @@
-# 半順序の形と計数の費用
+# The Structure of Partial Orders and the Cost of Counting
 
-## 1　列の端点から行列式を作る
+## 1. Constructing Determinants from Column Endpoints
 
-行番号と列番号は別々に固定する。置換 $p$ は行を列へ送る。自由行を除いた strict order の行を、下集合と上集合がともに等しいとき同じ双子類にまとめる。この関係にある異なる行は比較不能である。係数環は任意の可換環でよく、行列の可逆性を仮定しない。
+Fix the row and column indices independently. A permutation $p$ maps rows to columns. Among the rows of the strict order, excluding the free rows, put two rows in the same twin class if they have the same strict lower set and the same strict upper set. Distinct rows in the same twin class are incomparable. The coefficient ring may be any commutative ring, and no invertibility assumption is imposed on the matrix.
 
-各類 $S$ で列の最小値 $l_S$、最大値 $u_S$ を選び、$S<T$ なら $u_S<l_T$ を要求する。各行をその区間に制限した盤について、各端点が指定の類によって使用されたという事象の包除を取る。事象集合を $E$、端点集合 $T$ の使用を禁止した行列を $A_T$ とすると、固定した区間の寄与は $\sum_{T\subseteq E}(-1)^{|T|}\det A_T$。各置換が寄与する区間は一意であり、全体で高々 $(4N^2)^k$ 個の行列式になる。同じ端点が最小かつ最大なら一事象にまとめられる。固定区間の包除は boundary_sum。
+For each class $S$, choose its minimum column $l_S$ and maximum column $u_S$, and require $u_S<l_T$ whenever $S<T$. On the board obtained by restricting each row to its class interval, apply inclusion–exclusion to the events that each endpoint is used by its designated class. Let $E$ be the event set, and let $A_T$ be the matrix obtained by forbidding the designated classes from using the endpoints corresponding to $T\subseteq E$. The contribution for a fixed choice of intervals is $\sum_{T\subseteq E}(-1)^{|T|}\det A_T$. Each permutation contributes for a unique choice of intervals, and the total number of determinants is at most $(4N^2)^k$. When an endpoint is both the minimum and the maximum, the two events can be treated as one. The inclusion–exclusion sum for fixed intervals is given by boundary_sum.
 
-**最大値だけを指定すれば、包除も不要になる。** 比較関係が有向長方形の和 $P=\bigcup_{t=1}^{b} L_t\times H_t$ で、空の長方形は除く。各 $t$ の列 $z_t$ を選び、次を全て満たす成分だけを残した行列を $A_z$ とする。
+**Specifying only the maxima eliminates the need for inclusion–exclusion.** Suppose the comparisons are a union of directed rectangles $P=\bigcup_{t=1}^{b} L_t\times H_t$, with empty rectangles omitted. Choose a column $z_t$ for each $t$, and let $A_z$ retain only the entries $(i,j)$ satisfying all of the following conditions for every $t$.
 
-- $i\in L_t$ なら $j\le  z_t$。
-- $j=z_t$ なら $i\in L_t$。
-- $i\in H_t$ なら $z_t<j$。
+- If $i\in L_t$, then $j\le  z_t$.
+- If $j=z_t$, then $i\in L_t$.
+- If $i\in H_t$, then $z_t<j$.
 
-どの置換も列 $z_t$ を一度使うから、二つ目の条件が最大値の達成を保証する。従って
+Every permutation uses column $z_t$ exactly once, so the second condition ensures that the maximum is attained. Thus
 $$
  \operatorname{Det}_P(A)=\sum_{z\in[N]^b}\det A_z .
 $$
-長方形の重なりや、異なる長方形に同じ $z_t$ が割り当てられることも許す。exact_masks と cover_sum
+The rectangles may overlap, and distinct rectangles may be assigned the same $z_t$. See exact_masks and cover_sum.
 
-上側に一つでも比較を持つ双子類ごとに、その類と全後続行の積を取ればよい。比較があれば極大行の類が少なくとも一つあるので $b\le  k-1$。異なる類の後続集合が等しければ左辺を併合できる。列順を反転して双対を使うこともできる。推移閉包と双子類の計算は多項式時間。体上の通常の消去なら、マスク構築を含め $O(N^b(N^3+bN^2))$ 算術演算、比較なしなら通常の行列式一個である。一般の可換環では除算なしの多項式サイズの行列式算法を使える。
+For each twin class with at least one strict successor, take the Cartesian product of that class with the set of all its strict successors. If there is at least one comparison, there is at least one twin class of maximal rows, so $b\le  k-1$. If distinct classes have the same successor set, their left-hand sides can be merged. One can also use the dual order by reversing the column order. The transitive closure and the twin classes can be computed in polynomial time. Over a field, ordinary elimination takes $O(N^b(N^3+bN^2))$ arithmetic operations, including the construction of the masks. When there are no comparisons, a single ordinary determinant suffices. Over an arbitrary commutative ring, a division-free determinant algorithm of polynomial size can be used.
 
-## 2　余マッチングと半グラフで答えが分かれる
+## 2. Different Outcomes for Comatchings and Half-Graphs
 
-| 比較の族 | 得られた評価 | 根拠 |
+| Family of comparisons | Result | Basis |
 |---|---|---|
-| 余マッチング $a_i<b_j \Leftrightarrow i\ne j$、その誘導部分順序、自由行の追加 | $O(N^3)$ 個の行列式。体上で $O(N^6)$ 算術演算 | Crown.sum |
-| 半グラフ $a_i<b_j \Leftrightarrow i\le  j$ | $m$ 次 permanent を $4m^2+2m$ 行の純粋な半グラフ一枚へ射影 | Half.permanent_half |
-| マッチング $a_i<b_j \Leftrightarrow i=j$ | $m$ 次 permanent を $2m$ 行へ射影 | 前周期の pairs_permanent |
-| 全行が一本の鎖 | 恒等順の積一項（行ラベルに応じた固定符号を伴う） | 線形拡張が一つ |
-| 一本の鎖と任意個の自由行 | 鎖の長さが可変なら permanent の射影を持つ | PosetDetGadget |
+| Comatching $a_i<b_j \Leftrightarrow i\ne j$, its induced suborders, and the addition of free rows | $O(N^3)$ determinants. Over a field, $O(N^6)$ arithmetic operations | Crown.sum |
+| Half-graph $a_i<b_j \Leftrightarrow i\le  j$ | Projection of the permanent of an $m\times m$ matrix to a single pure half-graph with $4m^2+2m$ rows | Half.permanent_half |
+| Matching $a_i<b_j \Leftrightarrow i=j$ | Projection of the permanent of an $m\times m$ matrix to $2m$ rows | pairs_permanent from the previous cycle |
+| All rows form a single chain | One product term in identity order, with a fixed sign determined by the row labels | There is exactly one linear extension |
+| One chain and any number of free rows | Admits a permanent projection when the chain length is variable | PosetDetGadget |
 
-**余マッチング。** 下段 $L$、上段 $H$ とし、各上段行に欠けている先行行が高々一つとする。最後の下段行 $i$、その列 $j$、残りの下段の最後の列に1を加えた値 $t$ を指定する（残りが空なら0、列は0始まり）。上段行は、$i$ が先行行なら $j$ の後、例外なら列番号 $t$ 以上でなければならない。残りの下段の列上限を課し、$t>0$ では列 $t-1$ をそこに予約する。すると各許容置換の三つ組が一意なので、三つ組ごとの行列式を加えればよい。誘導部分順序では、比較を持つ行の出入りから上下段を回収でき、孤立行は自由にする。完全な余マッチングは $r\ge 3$ で双子類が $2r$ 個ある。従ってこの反例は任意の大きさで働く。
+**Comatching.** Let $L$ be the lower level and $H$ the upper level, and suppose each upper row has at most one missing predecessor in $L$. Specify the last lower row $i$, its column $j$, and a value $t$ equal to one plus the last column occupied by the remaining lower rows. Set $t=0$ if there are no remaining lower rows, and use zero-based column indices. An upper row must lie after column $j$ if $i$ is its predecessor, and must lie in a column numbered at least $t$ if $i$ is its missing predecessor. Impose the column upper bound on the remaining lower rows and, when $t>0$, reserve column $t-1$ for one of those rows. Each admissible permutation then determines a unique triple, so it suffices to sum the determinants for the individual triples. In an induced suborder, the lower and upper levels can be recovered from the outgoing and incoming comparisons of the rows involved in comparisons, and isolated rows are left free. The full comatching has $2r$ twin classes for $r\ge 3$. Thus this counterexample works for arbitrarily large sizes.
 
-**半グラフ。** 以前の2元鎖の交互列の盤をそのまま使うと、対角比較で二つの置換 $\alpha,\beta$ が一致し、追加比較で $\alpha$ は増加するため恒等置換一つになる。余マッチングでは $\alpha(i)$ が最大になる行で、$r-1$ 個の異なる $\beta(j)$ が全て最大以上を要求され、$r\ge 3$ で寄与が消える。
+**Half-graph.** If the earlier board with alternating columns for two-element chains is used unchanged, the diagonal comparisons force the two permutations $\alpha,\beta$ to agree, and the additional comparisons force $\alpha$ to be increasing, leaving only the identity permutation. In a comatching, at the row where $\alpha(i)$ attains its maximum, $r-1$ distinct values $\beta(j)$ must all be at least that maximum, so the contribution vanishes for $r\ge 3$.
 
-そこで各選択を表す列に、第一キーとして元の行 $i$ を持たせる。異なる $i<j$ の比較は自動で通り、同じ $i$ だけが二つの置換の一致を強制する。既存の permanent 射影では選択を表す補助行が必要である。それらを半グラフの上段の先頭 $2m^2$ 行に置き、対応する下段に、全ての旧列より前の新列に固定した単位行を足す。これで全行が半グラフのいずれかの側に入り、重みも符号も保存される。左右の行の列挙が全単射であることは `Half.ports`、列キーの単射性は `Half.col_injective`。**外部定理による系。** 整数上の二値行列の permanent に対する Valiant の定理1と合わせると、純粋な半グラフの整数評価は #P 困難である。[Valiant, *The complexity of computing the permanent*, Theorem 1](https://www.cs.bu.edu/faculty/gacs/courses/cs535/papers/Valiant_permanent.pdf)
+Instead, give each column representing a choice the original row $i$ as its primary key. Comparisons between distinct indices $i<j$ are satisfied automatically, while comparisons at the same $i$ force the two permutations to agree. The existing permanent projection requires auxiliary rows to represent the choices. Place them in the first $2m^2$ upper rows of the half-graph and add corresponding unit rows on the lower side, fixed to new columns preceding all the original columns. Every row now belongs to one of the two sides of the half-graph, and both weights and signs are preserved. The bijectivity of the enumerations of rows on the two sides is given by `Half.ports`, and the injectivity of the column keys by `Half.col_injective`. **Corollary from an external theorem.** Combined with Valiant’s Theorem 1 on the permanent of binary matrices over the integers, this shows that exact integer evaluation for pure half-graphs is #P-hard. [Valiant, *The complexity of computing the permanent*, Theorem 1](https://www.cs.bu.edu/faculty/gacs/courses/cs535/papers/Valiant_permanent.pdf)
 
-## 3　双子類数の指数に対する下界
+## 3. A Lower Bound on the Exponent in Terms of the Number of Twin Classes
 
-有限値域 $[D]$、変数集合 $C$、二項制約表の集合 $J$ を取り、各変数が少なくとも一度現れるとする。次の二値盤はサイズ $N=|J|(1+8D^2)$、非自由な双子類数は高々 $2|C|$ である。
+Let $[D]$ be a finite domain, $C$ a set of variables, and $J$ a set of binary constraint tables. Assume that each variable occurs at least once. The following binary board has size $N=|J|(1+8D^2)$ and at most $2|C|$ non-free twin classes.
 
-各表に根を一つ置く。値対ごとに8個の専用点を持つ根発着の有向9閉路を用意し、専用点には自己ループを置く。根から最初の点へは許される値対だけ進める。完全マッチングでは各根がちょうど一つの値対を選び、選ばなかった点は自己ループを使う。全ての項の符号は正。選択した各値を下側と上側の二つの観測行で読み、変数ごとに全ての下側行を全ての上側行より先に置く。選択された値 $x$ の列キーは下側で $2x+1$、上側で $2x+2$。非選択の下側と上側は両端の番兵に行く。キーの同値は別の固定番号で解消する。これで比較を全て通る条件は、同じ変数の全出現が同じ値を選んだことと同値になる。行列と列順の構成は入力表から決定的な多項式時間で実行できる。
+Create one root for each table. For every value pair, construct a directed 9-cycle that starts and ends at the root and uses eight vertices dedicated to that pair, and add a self-loop at each dedicated vertex. Include the edge from the root to the first vertex only for allowed value pairs. In a perfect matching, each root selects exactly one value pair, and the unselected vertices use their self-loops. Every term has positive sign. Read each selected value using two observation rows, one lower and one upper, and require every lower row for a variable to precede every upper row for that variable. For a selected value $x$, the column key is $2x+1$ on the lower side and $2x+2$ on the upper side. Unselected lower and upper rows go to sentinel columns at the two extremes. Ties in the keys are broken by a separate fixed index. All comparisons are satisfied if and only if every occurrence of the same variable selects the same value. The matrix and column order can be constructed from the input tables in deterministic polynomial time.
 
-従って整数の制約つき行列式は解数そのものに等しい。比較は変数ごとに互いに素な長方形一つ。全変数対に表を置き、異なる色の頂点の隣接表を入力すると、多色クリークの個数を保つ。色数 $h\ge 2$ で $k\le 2h$、盤は $O(h^2D^2)$ 行。Lean の等式の入力は一般の二項制約表で、クリークはその具体化である。assignment_projection・pair_board_size
+The constrained determinant over the integers therefore equals the number of solutions. The comparisons form one rectangle per variable, and these rectangles are pairwise disjoint. Using one table for every pair of variables and supplying the adjacency tables for vertices of different colors preserves the number of multicolored cliques. With $h\ge 2$ colors, $k\le 2h$, and the board has $O(h^2D^2)$ rows. The equality in Lean takes general binary constraint tables as input, with cliques as a specialization. See assignment_projection and pair_board_size.
 
-**外部定理を仮定する系。** 決定的 ETH の下で、多色クリークの存在は任意の計算可能な $f$ に対し $f(h)n^{o(h)}$ 時間で判定できない。この盤の整数値が正かを判定するだけでその問題が解けるため、同じモデルで $f(k)N^{o(k)}$ 時間の一般算法は存在しない。特に双子類数だけでの FPT 性は否定される。これは整数での厳密評価の下界であり、標数2の下界や各固定 $k$ の最適な絶対指数までは主張しない。[Lokshtanov–Marx–Saurabh, *Lower bounds based on the Exponential Time Hypothesis*, Theorem 5.2](https://cs.bme.hu/~dmarx/papers/survey-eth-beatcs.pdf#page=18)
+**Corollary conditional on an external theorem.** Under deterministic ETH, there is no algorithm that decides the existence of a multicolored clique in time $f(h)n^{o(h)}$ for any computable $f$. Since this problem can be solved by testing whether the integer value of the board is positive, there is no general algorithm running in time $f(k)N^{o(k)}$ in the same model. In particular, the problem is not fixed-parameter tractable when parameterized solely by the number of twin classes. This lower bound concerns exact evaluation over the integers. It makes no claim about a lower bound in characteristic 2 or the optimal absolute exponent for each fixed $k$. [Lokshtanov–Marx–Saurabh, *Lower bounds based on the Exponential Time Hypothesis*, Theorem 5.2](https://cs.bme.hu/~dmarx/papers/survey-eth-beatcs.pdf#page=18)

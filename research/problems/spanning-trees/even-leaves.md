@@ -1,27 +1,27 @@
-# 偶数枚の葉をもつ木の重み和
+# Weighted Sum of Trees with an Even Number of Leaves
 
-## 葉を指定したときに残る木
+## The Tree That Remains After Removing Specified Leaves
 
-τ(G) を全域木の辺重みの積の総和、τ_S を「S の全頂点が葉」の同じ和とする。S 以外にも葉を許す。n≥3、S⊊V で次が成り立つ。
+Let τ(G) be the sum, over all spanning trees, of the products of their edge weights. Let τ_S be the same sum restricted to spanning trees in which every vertex in S is a leaf. Vertices outside S may also be leaves. For n≥3 and S⊊V, we have
 
 $$
 \tau_S=\tau(G-S)\prod_{s\in S}\left(\sum_{u\notin S}w_{su}\right).
 $$
 
-指定した葉同士を結ぶ木辺があると、その2頂点が木全体になる。したがって n≥3 では各葉の隣は補集合にあり、葉を除くと補集合の全域木が残る。逆に、残った木と各葉の接続先で元の木が一意に決まる。多重辺は接続重みを合算する。S=V なら τ_S=0。1頂点の木の葉を次数1で定義すると葉は0個、2頂点の木は葉が2個で、いずれも全木を採る。Selvam–Zhang–Van den Broeck は指定葉と葉集合の包除を既に扱っている。[Mixtures of All Trees、付録 Lemma 4 と Corollary 1](https://starai.cs.ucla.edu/papers/SelvamAISTATS23.pdf)
+If a tree edge joins two specified leaves, those two vertices constitute the entire tree. Thus, for n≥3, the neighbor of each specified leaf lies in the complement of S. Removing the specified leaves leaves a spanning tree of the complement. Conversely, the remaining tree and the choice of neighbor for each specified leaf uniquely determine the original tree. For parallel edges, sum the weights of the available attachment edges. If S=V, then τ_S=0. Under the definition of a leaf as a vertex of degree 1, a one-vertex tree has no leaves and a two-vertex tree has two leaves. In both cases, all spanning trees are counted. Selvam–Zhang–Van den Broeck have already treated specified leaves and inclusion–exclusion over leaf sets. [*Mixtures of All Trees*, Appendix, Lemma 4 and Corollary 1](https://starai.cs.ucla.edu/papers/SelvamAISTATS23.pdf)
 
-木 T の葉数を ℓ とすると、偶数の指示関数は (1+(1−2)^ℓ)/2 である。二項展開して木について足すと
+If ℓ is the number of leaves of a tree T, the indicator that ℓ is even is (1+(1−2)^ℓ)/2. Applying the binomial theorem and summing over the trees gives
 
 $$
  E(G)\equiv\tau(G)+\sum_{1\le |S|\le K}(-1)^{|S|}2^{|S|-1}\tau_S\pmod {2^K}.
 $$
 
-特に **法4では τ(G)−∑ᵥτ_{v}+2∑_{u<v}τ_{u,v}**。元の permanent 展開の t<K に対して、ここは |S|≤K まで要る。整数上の恒等式で偶数の指示関数を取り出す段で2を一度割ったためで、実装では割らない。K=1 でも一般には全木の偶奇だけでは足りない。4頂点の星は全木が1本、偶数葉の木が0本である。
+In particular, **modulo 4 the formula is τ(G)−∑ᵥτ_{v}+2∑_{u<v}τ_{u,v}**. The original permanent expansion uses t<K. Here the sum must extend through |S|≤K because extracting the evenness indicator in the integer identity involves one division by 2. The implementation requires no division by 2. Even for K=1, the parity of the total number of spanning trees is generally insufficient. A four-vertex star has one spanning tree and none with an even number of leaves.
 
-算法は S を大きさ順に列挙し、誘導グラフ G−S **から作り直した** Laplacian の余因子に、上の接続重みを掛けて加算する。元の Laplacian の該当主小行列をそのまま使うと、消した頂点へ向かう辺が次数に残る。補集合の根を一つ任意に取ると、各無向木に根向きの親写像が一つだけ対応する。1頂点の余因子は空行列式1。非連結な補集合も同じ式で扱える。1回につき厳密整数上の分数なし消去 O(n³) 回と多項式ビット長で済む。したがって O(n³∑_{t≤min(K,n)} C(n,t)) 算術演算であり、固定 K についてビット計算量も多項式。法の中で非単元を割る仮定は要らない。[Chaiken、全小行列版の行列木定理](https://doi.org/10.1137/0603033)
+The algorithm enumerates the sets S in order of size. For each S, it multiplies a cofactor of the Laplacian **recomputed from the induced graph G−S** by the attachment-weight factor above and adds the result. Using the corresponding principal submatrix of the original Laplacian would leave contributions from edges to deleted vertices in the degrees. Once a root is chosen arbitrarily in the complement, each undirected tree corresponds to exactly one parent map directed toward the root. For a one-vertex graph, the cofactor is the empty determinant, which equals 1. The same formula applies when the complement is disconnected. Each evaluation uses O(n³) arithmetic operations via exact fraction-free integer elimination, with polynomially bounded bit lengths. The total is therefore O(n³∑_{t≤min(K,n)} C(n,t)) arithmetic operations, and the bit complexity is also polynomial for fixed K. The algorithm requires no division by nonunits modulo 2^K. [Chaiken, the all-minors matrix-tree theorem](https://doi.org/10.1137/0603033)
 
-**交差対にも同じ式を使える。** 入力で指定する辺の対の集合 H について、木に含まれる対が偶数個の木を数える。選んだ対の集合 F の端点側で必要なのは、その全ての**辺の和集合** U である。U に閉路があれば指定和は0、森なら w(U)τ(G/U)。縮約後の平行辺は残す。この指定和を上の τ_S に代入すれば、法4は全木−単一の対の指定和＋2×異なる二対の指定和。二対が辺を共有する場合もその辺の重みは一度だけ掛ける。
+**The same formula applies to crossing pairs.** Given an input set H of pairs of edges, count trees that contain both edges of an even number of these pairs. For a selected set F of pairs, the edge constraint is determined by the **union U of all edges in those pairs**. If U contains a cycle, the specified sum is 0. If U is a forest, the sum is w(U)τ(G/U). Retain parallel edges after contraction. Substituting these specified sums for τ_S in the formula above gives, modulo 4, the sum over all trees minus the sum of the single-pair specified sums, plus twice the sum of the specified sums for two distinct pairs. When two pairs share an edge, its weight is included only once.
 
-**元の符号補正をそのまま使う例。** 木の中で成立した各交差対に独立に3色の一つを付けると、対象数は Z=∑_T 3^{h(T)}（h はその木で成立した対の数）。各色に +,+,− の符号を付けると、木ごとの符号和が1になり、全符号和は τ(G)。法4では Z≡τ(G)+2∑ₑτₑ、法 2^K では Z≡∑_{|F|<K}2^{|F|}τ_F。これは 3^h=(1+2)^h の展開で、色付き全域木は (a)(b)(c) の三条件を文字どおり満たす。偶数葉の木は、同じ指定和を偶数部分の選別に使う変種である。
+**An example using the original sign correction unchanged.** Assign one of three colors independently to each crossing pair present in a tree. The resulting count is Z=∑_T 3^{h(T)}, where h(T) is the number of pairs present in T. Give the three colors signs +,+,−. The signs sum to 1 for each tree, so the total signed sum is τ(G). Modulo 4, Z≡τ(G)+2∑ₑτₑ, and modulo 2^K, Z≡∑_{|F|<K}2^{|F|}τ_F. This follows by expanding 3^h=(1+2)^h, and the colored spanning trees satisfy all three conditions (a)(b)(c) as stated. Counting trees with an even number of leaves is a variant that uses the same specified sums to select the even part.
 
-**偶奇以外の固定剰余類。** Q=2^d を固定し、R=(ℤ/2^K)[z]/(z^Q−1) で z^ℓ を集計すれば、基底 1,z,…,z^{Q−1} における z^r の係数が ℓ≡r (mod Q) の和になる。(z−1)^Q は 2R に入るので、(z−1)^{QK}=0。各木で z^ℓ=(1+(z−1))^ℓ と展開すれば、|S|<QK の同じ τ_S で全剰余類を計算できる。これは文章による系である。葉の個数を厳密に2に指定すると、対象は無向 Hamilton 道になる。固定した Q でこの指定を表すことは、頂点数が増えるとできない。
+**Other fixed residue classes.** Fix Q=2^d and sum z^ℓ in R=(ℤ/2^K)[z]/(z^Q−1). In the basis 1,z,…,z^{Q−1}, the coefficient of z^r gives the sum for ℓ≡r (mod Q). Since (z−1)^Q lies in 2R, we have (z−1)^{QK}=0. Expanding z^ℓ=(1+(z−1))^ℓ for each tree gives all residue classes using the same specified sums τ_S with |S|<QK. This corollary is stated in prose. Specifying exactly two leaves selects undirected Hamiltonian paths. A fixed Q cannot express this exact requirement as the number of vertices grows.

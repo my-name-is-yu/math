@@ -8,6 +8,6 @@ The coefficient extraction proof starts with [PointExtraction](../proofs/Core/Po
 
 ## Mathematical notes
 
-- [二部支持の境界階数](bipartite.md)
-- [消える因子を持つ積の係数抽出](extraction.md)
-- [低階数混合判別式](proof.md)
+- [Border rank for bipartite support](bipartite.md)
+- [Coefficient extraction for products with vanishing factors](extraction.md)
+- [Low-rank mixed discriminants](proof.md)

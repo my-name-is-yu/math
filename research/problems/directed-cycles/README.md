@@ -8,11 +8,11 @@ The [algebraic proof](weighted/Hamiltonicity.lean) and [resource bounds](resourc
 
 ## Mathematical notes
 
-- [低精度の閉路計数と係数抽出](low-bits.md)
-- [有向 Hamilton 閉路の重み和](proof.md)
-- [出次数と閉路数の制限](restricted.md)
+- [Low-precision cycle counting and coefficient extraction](low-bits.md)
+- [Weighted sums of directed Hamiltonian cycles](proof.md)
+- [Outdegree and cycle-count restrictions](restricted.md)
 
-- [与えられた独立集合を使う無向閉路の篩](independent-set.md)
+- [Sieving undirected cycles with a given independent set](independent-set.md)
 
 ## Verification
 

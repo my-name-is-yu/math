@@ -1,32 +1,32 @@
-# 端子署名の格子
+# The Lattice of Terminal Signatures
 
-## 再現できる証明書
+## A Reproducible Certificate
 
-行を E0,E1,S0,S1、列を W0,W1,N0,N1 とする。入力 (u,v) で W_u,N_v を消し、出力集合 O で対応する行を消す。残った長方形の permanent は列から行への全単射にわたる和である。以下は64状態での署名の非零部分の全体である。
+Label the rows E0,E1,S0,S1 and the columns W0,W1,N0,N1. For input (u,v), delete W_u,N_v, and for the output set O, delete the corresponding rows. The permanent of the remaining rectangular matrix is the sum over all bijections from its columns to its rows. The table below gives all nonzero entries of the signatures over the 64 states.
 
-| 行列 | 西 | 北 | 消す行 | 値 |
+| Matrix | West | North | Rows deleted | Value |
 |---|---:|---:|---|---:|
 | diag(0,1,0,1) | 0 | 0 | E0,S0 | 1 |
 | diag(1,0,1,0) | 1 | 1 | E1,S1 | 1 |
 
-両署名の和が入力の等値と出力の伝播を同時に実現する。両係数を2にすれば倍率2の証明書にもなる。
+The sum of the two signatures enforces equality of the inputs while propagating them to the outputs. Setting both coefficients to 2 gives a certificate with scale factor 2.
 
-## 一般の格子
+## The General Lattice
 
-出力をちょうど2行消す状態を平衡と呼ぶ。任意の n について、署名の整数格子は平衡状態を添字とする整数の自由加群に等しい。不平衡状態では全単射が存在しない。逆に各平衡状態で、その状態で残る列と行の間の全単射を一つ選ぶ。そのグラフだけに1を置く部分置換行列は、指定した状態の標準基底ベクトルを与える。従って平衡状態に台をもつ全ての整数関数で e=0、それ以外で e=∞。法2・法4を含む任意の法で線形障害は不平衡座標のみに台をもつ。
+Call a state balanced if exactly two output rows are deleted. For every n, the integer lattice of signatures is the free ℤ-module with basis indexed by the balanced states. In an unbalanced state, no bijection exists. Conversely, for each balanced state, choose a bijection between the columns and rows that remain in that state. The partial permutation matrix with 1s precisely on the graph of this bijection gives the standard basis vector for the chosen state. Thus e=0 for every integer-valued function supported on balanced states, and e=∞ otherwise. For every modulus, including 2 and 4, linear obstructions are supported only on unbalanced coordinates.
 
-## 単一ゲートの障害
+## The Single-Gate Obstruction
 
-端子集合 P、内部 H、端子を S 行 T 列消した残りの部分 permanent を m(S,T) と置く。F₂ 上で
+Let P be the set of terminals and H the set of internal indices. Let m(S,T) be the permanent of the submatrix obtained by deleting the terminal rows indexed by S and the terminal columns indexed by T. Over F₂,
 
     Σ_{S⊆P} m(S,T)m(P∖S,P∖T) = det(A mod 2) det(A[H,H] mod 2).
 
-右辺は T によらない。内部を二重化し、端子行を二つのコピーに割り振った展開が左辺を与える。その行列式を特性2でブロック三角化して右辺を得る。二値入力で伝播を伴う表 R に適用すると左辺は R(u,v)R(1−u,1−v)。等値では (u,v)=(0,0) で1、(0,1) で0になる。この差は任意の大きさの単一ゲートと奇数倍率の組を排除する。
+The right-hand side is independent of T. Duplicating the internal indices and expanding the determinant by distributing the terminal rows between the two copies yields the left-hand side. Reducing the resulting matrix to block triangular form in characteristic 2 yields the right-hand side. Applied to a table R on binary inputs with propagation, the left-hand side is R(u,v)R(1−u,1−v). For the equality table, this product is 1 at (u,v)=(0,0) and 0 at (0,1). This discrepancy rules out realization by a single gate of any size at any odd scale factor.
 
-二値表のビット位置は 2u+v。全16表の e は0。奇数倍率で単一ゲートを使える条件は表の行列式が法2で0、同値に台が直積であること。各直積は倍率1で実現できる。任意の二値表を二つの行に分ければ2個で足りる。
+The bit position for entry (u,v) of a binary table is 2u+v. All 16 tables have e=0. A table can be realized by a single gate at an odd scale factor if and only if its determinant is 0 modulo 2, or equivalently, if its support is a Cartesian product. Every such Cartesian product can be realized at scale factor 1. Splitting any binary table into its two rows shows that two gates suffice.
 
-| マスク（16進） | e | 倍率1でのゲート数 |
+| Mask (hexadecimal) | e | Number of gates at scale factor 1 |
 |---|---:|---|
-| 0 | 0 | 空和または1個 |
-| 1,2,3,4,5,8,A,C,F | 0 | 1個 |
-| 6,7,9,B,D,E | 0 | 2個が必要十分。XOR=6、等値=9、OR=E |
+| 0 | 0 | Empty sum or 1 gate |
+| 1,2,3,4,5,8,A,C,F | 0 | 1 gate |
+| 6,7,9,B,D,E | 0 | 2 gates are necessary and sufficient. XOR=6, equality=9, OR=E |

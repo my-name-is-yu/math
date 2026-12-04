@@ -1,187 +1,185 @@
-# 低精度の閉路計数と係数抽出
+# Low-Precision Cycle Counting and Coefficient Extraction
 
-## 低精度での閉路計数と、余剰をパラメータとする係数抽出
+## Low-Precision Cycle Counting and Coefficient Extraction Parameterized by Slack
 
-### 整数重み付き有向ハミルトン閉路和の下位ビット（A2）
+### Low Bits of the Integer-Weighted Directed Hamiltonian Cycle Sum (A2)
 
-**定理．** ループなしの $n\ge2$ 頂点の有向グラフに任意の整数弧重み $A_{ij}$ を与える。$H(A)$ を、向きを区別し巡回シフトを同一視するハミルトン閉路の積重みの和とする。$K\ge1$ を与えれば、$H(A)\bmod 2^K$ を決定的に計算できる。$m=n-1$、$\alpha=(K-1)/m\le1/4$ では、入力長と $K$ の多項式因子を除く時間上界は
-\[
+**Theorem.** Let a loopless directed graph on $n\ge2$ vertices have arbitrary integer arc weights $A_{ij}$. Let $H(A)$ be the sum of the products of the arc weights over Hamiltonian cycles, with orientations distinguished and cyclic shifts identified. Given $K\ge1$, one can compute $H(A)\bmod 2^K$ deterministically. For $m=n-1$ and $\alpha=(K-1)/m\le1/4$, the running time, up to factors polynomial in the input length and $K$, is bounded by
+$$
   2^{o(n)}(3/2)^m\,2^{mH_2(\alpha)}3^{-\alpha m},
   \quad H_2(a)=-a\log_2a-(1-a)\log_2(1-a),
-\]
-空間は多項式である。特に $K=o(n)$ で時間は $(3/2)^{n+o(n)}$ となる。さらに、係数環が $(\mathbb Z/2^K)[z]/(g)$ で $g$ がモニック、かつ入力各成分の法 $2$ の像が $0,1$ のいずれかなら、同じ構成が動く。ここでは行列式一回の費用に環の表示長を含める。任意の $K$ では以下の全点和から $2^n$ 点の上界も得られる。
+$$
+and the space requirement is polynomial. In particular, for $K=o(n)$ the running time is $(3/2)^{n+o(n)}$. The same construction works over the coefficient ring $(\mathbb Z/2^K)[z]/(g)$ when $g$ is monic and the image modulo $2$ of each input entry is either $0$ or $1$. In this setting, the cost of a determinant computation includes the representation length of the ring. For arbitrary $K$, the sum over all points below also gives a bound of $2^n$ evaluation points.
 
-**係数恒等式．** 根 $r$ を固定し、$L(x)=\operatorname{diag}(Ax)-A\operatorname{diag}(x)$、
-\[
-  f(x)=(Ax)_r\det L(x)_{\hat r,\hat r}
-\]
-と置く。余因子の非根行 $i$ は、各行先 $j$ の重み $A_{ij}x_j$ に行ベクトル $e_i^\top-e_j^\top$ を掛けた和であり、$e_r^\top=0$ とする。行ごとの展開で一つずつ選んだ行先が根を含まない有向閉路を作れば、その閉路の行の和が零になる。閉路がなければ全頂点が根に到達し、根からの距離順に行と列を並べると単位三角行列になる。従って余因子は根へ向かう木の和である。根の因子が根の出弧を選ぶ。$x_1\cdots x_n$ を作るときに限り全入次数が $1$ になり、元の木は連結なので単一閉路である。逆に閉路は根の出弧を除いて一意に木を与える。従って $[x_1\cdots x_n]f=H(A)$。
+**Coefficient identity.** Fix a root $r$ and set $L(x)=\operatorname{diag}(Ax)-A\operatorname{diag}(x)$ and
+$$
+  f(x)=(Ax)_r\det L(x)_{\hat r,\hat r}.
+$$
+Each nonroot row $i$ of the cofactor is the sum, over destinations $j$, of the row vectors $e_i^\top-e_j^\top$ weighted by $A_{ij}x_j$, where $e_r^\top=0$. In the row-by-row expansion, if the selected destinations form a directed cycle avoiding the root, the rows on that cycle sum to zero. If there is no cycle, every vertex reaches the root, and ordering the rows and columns by distance from the root gives a unit triangular matrix. The cofactor therefore sums over trees directed toward the root. The root factor selects an outgoing arc from the root. Every indegree is $1$ exactly when the resulting monomial is $x_1\cdots x_n$. Since the original tree is connected, the result is a single cycle. Conversely, deleting the root’s outgoing arc from a cycle gives a unique tree. Thus $[x_1\cdots x_n]f=H(A)$.
 
-非根列 $j$ が使う二入力 $x_j,(Ax)_j$ を個別に $x_j+a_j,(Ax)_j+b_j$ に置き換え、根の因子は元のままとした多項式を $f_{a,b}$ とする。定数を一つでも選んだ積の次数は高々 $n-1$ なので、目標係数は不変である。各変数について $0,1$ で差分を取ると、その変数を使わない項が消え、全次数が高々 $n$ なので
-\[
+Let $f_{a,b}$ be the polynomial obtained by replacing the two inputs $x_j,(Ax)_j$ used in each nonroot column $j$ by $x_j+a_j,(Ax)_j+b_j$, respectively, leaving the root factor as it was. Any product in which at least one of the added constants is selected has degree at most $n-1$, so the target coefficient is unchanged. Taking the difference between evaluations at $1$ and $0$ in each variable eliminates every term missing that variable. Since the total degree is at most $n$,
+$$
  H(A)=\sum_{x\in\{0,1\}^n}(-1)^{n-|x|}f_{a,b}(x).
-\]
-$x$ で二入力がともに偶数の列は、その全成分が $2$ の倍数である。そのような列が $K$ 本以上なら評価値は法 $2^K$ で零となる。以降は各非根列の二入力を $\mathbb F_2^2$ の記号と見て、零記号が $K-1$ 個以下の点だけを扱う。
+$$
+At a point $x$, a column whose two inputs are both even has every entry divisible by $2$. If there are at least $K$ such columns, the evaluation vanishes modulo $2^K$. We therefore regard the two inputs of each nonroot column as a symbol in $\mathbb F_2^2$ and process only points with at most $K-1$ zero symbols.
 
-**語の被覆．** $\mathbb F_2^2$ のアフィン直線は、原点を通るもの 3 本と通らないもの 3 本である。各列で確率 $\rho$ で前者から、残りの確率で後者から一様に選ぶ。零記号は確率 $\rho$ で、非零記号は確率 $(2-\rho)/3$ で覆われる。長さ $m$、零数 $j$ の固定した語を箱（各列の直線の直積）が覆う確率は $p(j)=\rho^j((2-\rho)/3)^{m-j}$ である。
+**Covering words.** Of the affine lines in $\mathbb F_2^2$, three pass through the origin and three do not. For each column, choose uniformly from the former with probability $\rho$ and from the latter with the remaining probability. A zero symbol is covered with probability $\rho$, and a nonzero symbol with probability $(2-\rho)/3$. A box, defined as the Cartesian product of the lines chosen for the columns, covers a fixed word of length $m$ with $j$ zero symbols with probability $p(j)=\rho^j((2-\rho)/3)^{m-j}$.
 
-$b=\max(1,\lfloor\sqrt{\log_2(n+1)}\rfloor)$ として列を長さ高々 $b$ の連続ブロックに切る。長さ $b'$ のブロックと局所零数 $j'$ を固定する。候補 $6^{b'}$ 箱を比較し、未被覆の指定語を最も多く覆う箱を繰り返し追加する。少なくとも未被覆語の $\rho^{j'}((2-\rho)/3)^{b'-j'}$ 倍を覆う箱が期待値から存在する。指定語は高々 $4^{b'}$ 個であるから、その被覆確率の逆数の $O(b'+1)$ 倍の箱で足りる。この局所計算は明示列挙でも $n$ の多項式時間・空間である。局所零数ベクトルの総和が $K-1$ 以下のものについて各局所被覆の直積を取る。$\rho=2\alpha$ とすれば $\alpha\le1/4$ で $p$ は零数について単調非増加となる。$\alpha=0$ では各局所零数が零のため、原点を通らない直線だけで同じ議論ができる。ブロック数は $O(n/b)$ なので局所零数の指定と $O(b+1)$ 因子の積は合わせて $2^{O(n\log(b+1)/b)}$。従って箱数は $2^{o(n)}/p(K-1)$ 以下であり、
-\[
+Set $b=\max(1,\lfloor\sqrt{\log_2(n+1)}\rfloor)$ and partition the columns into consecutive blocks of length at most $b$. Fix a block of length $b'$ and a local zero count $j'$. Compare the $6^{b'}$ candidate boxes and repeatedly add the box covering the most uncovered words with the prescribed zero count. By averaging, some box covers at least a fraction $\rho^{j'}((2-\rho)/3)^{b'-j'}$ of the uncovered words. There are at most $4^{b'}$ prescribed words, so the reciprocal of this coverage probability times $O(b'+1)$ boxes suffices. Even explicit enumeration in this local computation takes time and space polynomial in $n$. For each vector of local zero counts whose sum is at most $K-1$, take the Cartesian product of the corresponding local covers. With $\rho=2\alpha$ and $\alpha\le1/4$, $p$ is nonincreasing in the zero count. When $\alpha=0$, every local zero count is zero, so the same argument uses only lines avoiding the origin. There are $O(n/b)$ blocks, so specifying the local zero counts and multiplying the $O(b+1)$ factors together contributes a factor of $2^{O(n\log(b+1)/b)}$. Hence the number of boxes is at most $2^{o(n)}/p(K-1)$, and
+$$
  p(K-1)^{-1}
-   =(3/2)^m3^{-\alpha m}\bigl(\alpha^{-\alpha}(1-\alpha)^{-(1-\alpha)}\bigr)^m
-\]
-となる。
+   =(3/2)^m3^{-\alpha m}\bigl(\alpha^{-\alpha}(1-\alpha)^{-(1-\alpha)}\bigr)^m.
+$$
 
-**点列挙の決定化．** 箱の各直線を一つのアフィン方程式で表す。列ごとのオフセットの二ビットを独立一様に選ぶと、各固定 $x$ が固定した箱に入る確率は $2^{-m}$。全箱への延べ訪問数の期待値は箱数の 2 倍となる。非根列の先頭 $i$ 個のオフセットを固定したとき、一箱の訪問数の条件付き期待値は、その箱の先頭 $i$ 方程式の解数に $2^{-(m-i)}$ を掛けたもの。解数は消去で $0$ または $2^{n-\operatorname{rank}}$ と分かる。各列で四つの候補を全箱について評価し、総期待値を最小にする候補を選べば、延べ訪問数は箱数の 2 倍以下となる。$2^n$ 個の $x$ を事前に調べる必要はない。
+**Derandomizing point enumeration.** Represent each line in a box by one affine equation. If the two offset bits for each column are chosen independently and uniformly, a fixed $x$ belongs to a fixed box with probability $2^{-m}$. The expected total number of visits across all boxes is twice the number of boxes. Once the offsets for the first $i$ nonroot columns have been fixed, the conditional expected number of visits to a box is the number of solutions of its first $i$ equations times $2^{-(m-i)}$. Elimination gives the solution count as either $0$ or $2^{n-\operatorname{rank}}$. At each column, evaluate the four candidates over all boxes and choose one minimizing the total conditional expectation. The total number of visits is then at most twice the number of boxes. This requires no advance examination of the $2^n$ points $x$.
 
-完成した各箱の連立二元方程式から解を列挙する。各点は実際の局所零数ベクトルの箱について、各ブロックで最初にその点を覆う局所箱の直積に含まれるときだけ加える。局所被覆を再生成すれば重複検査は多項式時間で、訪問履歴を蓄積しない。行列式も除算なしの多項式時間算法で求まる。条件付き期待値の走査と最終列挙は箱を逐次生成できるので、全体の時間と空間が定理の上界に従う。この導出は Li の偶奇算法や外部の速度定理を前提にしない。〔文章の証明、有限検算。整数への拡張は Lean 未形式化〕A2 の原報告
+Enumerate the solutions of the binary linear system for each completed box. Count a point only in the product box formed by taking, in each block, the first local box that covers the point in the cover for its actual local zero count. Regenerating the local covers makes this duplicate check polynomial-time and avoids storing a history of visits. The determinant can also be computed by a division-free polynomial-time algorithm. Both the conditional-expectation scans and the final enumeration can generate boxes sequentially, so the overall time and space obey the bounds in the theorem. This derivation uses neither Li’s parity algorithm nor any external running-time theorem. [Written proof and finite checks. The extension to integers has not been formalized in Lean.] Original A2 report
 
-**存在判定の約束．** 許容弧を集合 $E$、そのうち重み 1 の基点を $B$ とし、弧 $e$ の重みを $1_B(e)+2u_e$ とする。多重線形な閉路和を展開し、整数係数の最小 $2$ 進付値を $\kappa_B$ と置く（零多項式は $+\infty$）。全弧基点では $u_F$ の係数が $2^{|F|}H_F$ で、$H_F$ は $F$ を含む閉路本数である。一閉路の全弧を指定した係数から、正例では $\kappa_B\le n$。ブール束の整数メビウス反転で、$u\in\{0,1\}^E$ 上における最小評価付値も $\kappa_B$ に一致する。一般基点では
-\[
+**Promise for existence testing.** Let $E$ be the set of allowed arcs and let $B$ be the baseline set of arcs of weight $1$. Give arc $e$ weight $1_B(e)+2u_e$. Expand the multilinear cycle sum and let $\kappa_B$ be the minimum $2$-adic valuation of its integer coefficients, with $+\infty$ for the zero polynomial. At the baseline consisting of all arcs, the coefficient of $u_F$ is $2^{|F|}H_F$, where $H_F$ counts the cycles containing $F$. Taking the coefficient indexed by all arcs of a single Hamiltonian cycle gives $\kappa_B\le n$ for a positive instance. Integer Möbius inversion on the Boolean lattice shows that the minimum valuation of the evaluations over $u\in\{0,1\}^E$ also equals $\kappa_B$. For a general baseline,
+$$
  \kappa_B=\min_{D\subseteq E}\bigl(|D|+v_2(H(B\triangle D))\bigr).
-\]
-実際、混合偏微分 $\partial_F H(B)$ と頂点評価 $H(B\triangle D)$ は、包含される添字の符号付き和で相互に変換される。各変換で小さい添字に掛かる付値の負担は大きい添字以下なので、両辺は互いに下界になる。この距離変換は、$B\mapsto v_2(H(B))$ 以下の最大の 1-Lipschitz 関数でもある。
+$$
+Indeed, mixed partial derivatives $\partial_F H(B)$ and vertex evaluations $H(B\triangle D)$ can each be expressed as signed sums of the other over subsets of the indexing set. In either transformation, the valuation penalty for a smaller index set is at most that for the larger index set. This makes each side a lower bound for the other. This distance transform is also the greatest 1-Lipschitz function bounded above by $B\mapsto v_2(H(B))$.
 
-$\kappa_B<K$ の正例では、$2^{\kappa_B}$ で除いた整数多項式を法 2 に落としたものは非零、次数は高々 $\kappa_B$ である。$2^h>2n$ を満たす二元拡大体の一様独立な各 $u_e$ を、モニックな既約多項式の整数リフトで定めた法 $2^K$ の環へ持ち上げる。この環は基礎環上自由なので、体上で非零の評価なら元の評価も法 $2^K$ で非零である。Schwartz–Zippel により失敗確率は $\kappa_B/2^h<1/2$。実装は $\kappa_B$ を求めず、値が非零かだけを調べる。負例の値は常に零である。3 頂点ごとの区間に内部 2 頂点の両順序を許す輪を $k$ 区間置くと、全弧基点の深さは $k$ になる。局所因子の定数は 2、一次の係数にも付値 1 を達成する弧があり、別変数の積なので深さは加法的である。従って低精度定理から一般の存在判定に同じ指数は従わない。A2 の原報告
+For a positive instance with $\kappa_B<K$, dividing the integer polynomial by $2^{\kappa_B}$ and reducing modulo $2$ gives a nonzero polynomial of degree at most $\kappa_B$. Draw the $u_e$ independently and uniformly from a binary extension field with $2^h>2n$, and lift them to the ring modulo $2^K$ defined by an integer lift of a monic irreducible polynomial. This ring is free over the base ring, so a nonzero evaluation over the field implies that the original evaluation is nonzero modulo $2^K$. By Schwartz–Zippel, the failure probability is $\kappa_B/2^h<1/2$. The implementation tests only whether the value is nonzero and does not compute $\kappa_B$. Every negative instance evaluates to zero. In a ring of $k$ three-vertex segments, each allowing both orders of its two internal vertices, the depth at the all-arc baseline is $k$. Each local factor has constant term $2$ and has an arc whose linear coefficient attains valuation $1$. The factors use disjoint variables, so the depths add. The low-precision theorem therefore does not imply the same exponent for general existence testing. Original A2 report
 
-### 平方零環の最高係数を余剰 $c$ で求める（A8）
+### Computing the Top Coefficient in a Square-Zero Ring with Slack $c$ (A8)
 
-**定理．** 標数 2 の体 $F$、$R_B=F[e_1,\ldots,e_B]/(e_i^2:1\le i\le B)$ とする。$G,f_1,\ldots,f_s$ を与えられた加算・乗算回路で表し、各 $f_i$ は定数項零とする。求める値は $[e_1\cdots e_B]G\prod_{i=1}^sf_i$。$s>B$ なら次数により零である。$s\le B$ なら $c=B-s$ とし、回路サイズと $B$ の多項式に $2^c$ を掛けた回数の体演算で厳密に計算できる。補間点が足りない有限体では、元の体の $2s+1$ 元以上の拡大体を作って演算する。有限体は多項式基底等の通常の計算可能な表示を仮定する。ここでの二元体からの応用では次数 $O(\log(B+1))$ の既約多項式の全候補の検査が多項式時間で済み、ビット費用も上記と同形である。
+**Theorem.** Let $F$ be a field of characteristic $2$ and let $R_B=F[e_1,\ldots,e_B]/(e_i^2:1\le i\le B)$. Suppose $G,f_1,\ldots,f_s$ are given by addition and multiplication circuits and each $f_i$ has zero constant term. The target is $[e_1\cdots e_B]G\prod_{i=1}^sf_i$. If $s>B$, the coefficient is zero by degree. If $s\le B$, set $c=B-s$. The coefficient can be computed exactly using $2^c$ times a polynomial in the circuit size and $B$ field operations. When a finite field has too few interpolation points, perform the operations in an extension of the original field with at least $2s+1$ elements. Finite fields are assumed to have standard computational representations, such as polynomial bases. For the applications here starting from the binary field, testing all candidate irreducible polynomials of degree $O(\log(B+1))$ takes polynomial time, and the bit complexity has the same form as the bound above.
 
-**座標変換式．** 最初は $f_i$ の一次部分が独立とする。$y=(f_1,\ldots,f_s,z_1,\ldots,z_c)$ となるように残りの座標変数 $z$ を選び、一次部行列 $P=(\partial y/\partial e)(0)$ を正則にする。正次数の元は標数 2 で全て平方零である。従って代入は準同型を定め、次数ごとの消去により逆 $e=h(y)$ が存在する（各次数の先頭で、一次部の可逆な代入が誘導する可逆写像を解く）。$J(e)=\partial y/\partial e$ とすると
-\[
+**Change of coordinates.** First suppose the linear parts of the $f_i$ are independent. Choose the remaining coordinate variables $z$ so that $y=(f_1,\ldots,f_s,z_1,\ldots,z_c)$ has an invertible linear-part matrix $P=(\partial y/\partial e)(0)$. In characteristic $2$, every element of positive degree squares to zero. Substitution thus defines a homomorphism, and elimination degree by degree gives an inverse $e=h(y)$. At each degree, solve using the invertible map induced by the invertible linear substitution. With $J(e)=\partial y/\partial e$,
+$$
  [e_1\cdots e_B]G(e)\prod_{i=1}^sf_i(e)
  =
  [z_1\cdots z_c]\,G(h(0,z))\,\det J(h(0,z)).
  \tag{1}
-\]
-これを示すには、通常の偏微分が $e_i^2=0$ の関係を保つことを使う。$de_1\wedge\cdots\wedge de_B$ を体積形式とする。最高単項式以外の係数単項式を持つ体積形式は完全微分である。係数に欠けている $e_i$ を掛け、$de_i$ を除いた $(B-1)$ 形式を微分すればよい。反対に $\partial/\partial e_i$ の値は $e_i$ を持たないため、完全微分は最高係数零である。代入の引き戻しは微分と可換である。$\prod_i y_i$ の引き戻しは $\det(P)\prod_i e_i$ であり、それに掛かる体積形式の因子の定数項は $\det P$。よって $L_e,L_y$ をそれぞれ最高係数として任意の $A$ について
-\[
+$$
+To prove this, use the fact that ordinary partial differentiation respects the relations $e_i^2=0$. Take $de_1\wedge\cdots\wedge de_B$ as the volume form. A volume form whose coefficient is a monomial other than the top monomial is exact. Multiply its coefficient by a missing $e_i$ and differentiate the $(B-1)$-form obtained by omitting $de_i$. Conversely, the image of $\partial/\partial e_i$ contains no $e_i$, so an exact form has zero top coefficient. Pullback under substitution commutes with differentiation. The pullback of $\prod_i y_i$ is $\det(P)\prod_i e_i$, and the volume-form factor multiplying it has constant term $\det P$. Thus, writing $L_e,L_y$ for the respective top-coefficient functionals, for any $A$ we have
+$$
  L_e\!\left(\det J(e) A(y(e))\right)=(\det P)^2 L_y(A).
-\]
-$A(y)= (G/\det J)(h(y))\,y_1\cdots y_s$ を代入すると、右辺の $y_1,\ldots,y_s$ の正次数項は消える。$\det J$ の定数項は可逆で、その平方は $(\det P)^2$（正次数部の平方は零）。従って $(\det P)^2/\det J(h(0,z))=\det J(h(0,z))$ となり (1) を得る。
+$$
+Substitute $A(y)= (G/\det J)(h(y))\,y_1\cdots y_s$. On the right, terms of positive degree in any of $y_1,\ldots,y_s$ in $(G/\det J)(h(y))$ vanish upon multiplication by $y_1\cdots y_s$. The constant term of $\det J$ is invertible, and the square of $\det J$ is $(\det P)^2$ because its positive-degree part squares to zero. Hence $(\det P)^2/\det J(h(0,z))=\det J(h(0,z))$, which gives (1).
 
-**読み出しの費用．** $e=(u,z)$ と分け、$u$ を選んだ $s$ 本のピボット座標、$P_u$ を $f$ のそれらの座標における一次部とする。$R_c$ 内で $u=0$ から $u\leftarrow u+P_u^{-1}f(u,z)$ を $c$ 回行う。初期値と真の解の差は次数 1 以上であり、差が次数 $d$ 以上なら次の差は次数 $d+1$ 以上となる。差の一次寄与 $P_u(u-u_*)$ が消え、非線形項がその差と正次数の別因子を必要とするためである。次数 $c+1$ は零なので、全逆写像の表を作らずに $h(0,z)$ を得る。各 $f_i$ とその偏微分は回路を積の微分則で伝播させて計算する。$J$ の消去は必要なら行交換し、可逆な定数項を持つピボットを用いる。定数項が $a\ne0$ の元 $a+w$ の逆は $a^{-2}(a+w)$。$R_c$ の積は互いに素な集合の畳み込みである。入力を部分集合の大きさ別にゼータ変換してサイズを足しながら積を取り、メビウス逆変換で和集合を回収する。結果のサイズと添字集合の濃度が一致する成分だけを残せば、交わりがある積は残らない。積一回は $O((c+1)^2 2^c)$ 体演算である。
+**Cost of coefficient extraction.** Split $e=(u,z)$, where $u$ consists of the $s$ chosen pivot coordinates, and let $P_u$ be the linear part of $f$ in those coordinates. In $R_c$, start at $u=0$ and perform $u\leftarrow u+P_u^{-1}f(u,z)$ a total of $c$ times. The initial error has degree at least $1$, and an error of degree at least $d$ becomes an error of degree at least $d+1$. The linear contribution $P_u(u-u_*)$ cancels, while each nonlinear contribution requires both the error and another factor of positive degree. Degree $c+1$ vanishes, so this computes $h(0,z)$ without tabulating the full inverse map. Compute the $f_i$ and their partial derivatives by propagating the product rule through the circuits. In eliminating $J$, swap rows as needed and use pivots with invertible constant terms. An element $a+w$ with constant term $a\ne0$ has inverse $a^{-2}(a+w)$. Multiplication in $R_c$ is disjoint subset convolution. Apply the zeta transform to the inputs by subset size, multiply with the sizes added, and recover the unions by Möbius inversion. Retain only components whose resulting size equals the cardinality of their indexing set, so products with intersecting subsets disappear. Each multiplication takes $O((c+1)^2 2^c)$ field operations.
 
-**特異な場合．** $f_i$ を $f_i+t e_i$ に置き換える。最初の $s$ 座標の小行列式は $t$ の次数 $s$ のモニック多項式なので、使用不可は高々 $s$ 点。目的の係数も $t$ の次数高々 $s$ である。正則な $s+1$ 点で (1) を評価して補間し、$t=0$ の値を返す。正則点かどうかは一次部の消去だけで決まり、未知の係数抽出に頼らない。
+**The singular case.** Replace $f_i$ by $f_i+t e_i$. The minor on the first $s$ coordinates is a monic polynomial in $t$ of degree $s$, so at most $s$ points are unusable. The target coefficient also has degree at most $s$ in $t$. Evaluate (1) at $s+1$ nonsingular points, interpolate, and return the value at $t=0$. Nonsingularity is determined solely by eliminating the linear part, without extracting any unknown coefficient.
 
-任意の標数 2 の体について補間点の構成まで基礎体上の演算で数えるには、次の方法が使える。$2^h>s(h+1)$ を満たす $h=O(\log(s+2))$ を選び、$\mathbb F_2[Z]$ の次数 $h$ の既約多項式 $g$ を列挙で得る。$F[Z]/(g)$ は $g$ が分離的なので高々 $h$ 個の体の直積である。各成分体には $\mathbb F_2[Z]/(g)$ が単射で入り、その $2^h$ 元から取る点のうち、成分ごとに高々 $s$ 個で小行列式が零となる。従ってこの直積の全成分で使える点が $s+1$ 個以上ある。候補一点で小行列式を計算し、$g$ との最大公約数が 1 かを調べれば、それが単元かを検査できる。逆は拡張 Euclid 法、行列式は除算なしの算法で求める。(1) と反復は成分ごとに成立し、補間で現れる相異なる点の差も単元である。この直積環で必要な演算は次数 $h$ 以下の多項式として実行し、出力はもとの $F$ に属する。従って $F$ が任意でも新たな体元を供給する別のオラクルを仮定する必要はない。〔文章の証明、独立点検、有限検算。直積環での補間はここでの文章の補足。Lean 未形式化〕A8 の原報告
+For an arbitrary field of characteristic $2$, the following method also accounts for constructing the interpolation points using operations over the base field. Choose $h=O(\log(s+2))$ with $2^h>s(h+1)$ and find a degree-$h$ irreducible polynomial $g$ in $\mathbb F_2[Z]$ by enumeration. Since $g$ is separable, $F[Z]/(g)$ is a direct product of at most $h$ fields. The field $\mathbb F_2[Z]/(g)$ embeds into each component field, and of the $2^h$ points taken from this field, at most $s$ per component make the minor vanish. Thus at least $s+1$ points work in every component of the direct product. To test a candidate, compute the minor and check whether its greatest common divisor with $g$ is $1$, which determines whether it is a unit. Compute inverses by the extended Euclidean algorithm and determinants by a division-free algorithm. Equation (1) and the iteration hold componentwise, and differences between distinct interpolation points are units. The required operations in the product ring are performed on polynomials of degree at most $h$, and the output belongs to the original field $F$. Thus for arbitrary $F$, no separate oracle supplying new field elements is needed. [Written proof, independent review, and finite checks. Interpolation over the product ring is a supplement to the written proof given here. No Lean formalization.] Original A8 report
 
-### アフィン制約と三択 XOR への適用（A1、A8）
+### Applications to Affine Constraints and Three-Choice XOR (A1, A8)
 
-ブール変数 $x\in\mathbb F_2^n$ に $B=n+c$ 本の体値アフィン形式 $\ell_i=a_{i0}+\sum_j a_{ij}x_j$ があるとする。$\sum_x\prod_i\ell_i(x)$ は、平方零変数を行に付けた
-\[
- G=\prod_i(1+a_{i0}e_i),\qquad f_j=\prod_i(1+a_{ij}e_i)-1
-\]
-による上の係数抽出に一致する。積の各行は定数か一つの列に使われ、各列は少なくとも一度使われなければならない。これは元の和で、未使用変数の和が $1+1=0$、使用変数の和が $0+1=1$ になることに対応する。よって重み固定後の値は決定的に $2^c\operatorname{poly}(N)$ で読める。
+Suppose there are $B=n+c$ field-valued affine forms $\ell_i=a_{i0}+\sum_j a_{ij}x_j$ in Boolean variables $x\in\mathbb F_2^n$. The sum $\sum_x\prod_i\ell_i(x)$ is the coefficient extracted above using a square-zero variable for each row and setting
+$$
+ G=\prod_i(1+a_{i0}e_i),\qquad f_j=\prod_i(1+a_{ij}e_i)-1.
+$$
+In each product, every row contributes either its constant or a term from one column, and every column must be used at least once. In the original sum, this corresponds to an unused variable contributing $1+1=0$ and a used variable contributing $0+1=1$. Once the weights are fixed, the value can therefore be extracted deterministically in $2^c\operatorname{poly}(N)$ time.
 
-**アフィン OR．** $b$ ブロックのそれぞれで、列挙された二元アフィン形式の一つ以上が 1 になることを要求する。$N$ は明示入力の長さと変数数の和とする。各ブロックから一つまで選べる独立な法線の最大本数を $\nu$ とし、不足を $c=b-\nu$ とする。選択は線形マトロイドと分割マトロイドの交差で多項式時間に求まる。選んだ法線を二元基底に補い、補方向 $a$ について恒真ブロック $(a\cdot x)\lor(1+a\cdot x)$ を加える。合計は $B=n+c$ ブロック。出現別に独立な不定元 $w_{ij}$ を用い、
-\[
- Z(w)=\sum_x\prod_i\left(\sum_j w_{ij}\ell_{ij}(x)\right)
-\]
-と置く。単項式は一つの代表選択に対応し、係数は選んだ全形式を 1 にする連立系の解数の偶奇である。
+**Affine OR.** In each of $b$ blocks, require at least one of the listed binary affine forms to take value $1$. Let $N$ be the explicit input length plus the number of variables. Let $\nu$ be the maximum number of independent normals that can be selected with at most one per block, and let $c=b-\nu$ be the deficiency. Such a selection can be found in polynomial time by intersecting a linear matroid with a partition matroid. Extend the selected normals to a binary basis and add a tautological block $(a\cdot x)\lor(1+a\cdot x)$ for each added basis direction $a$. This gives $B=n+c$ blocks in total. Using independent indeterminates $w_{ij}$ for the individual occurrences, define
+$$
+ Z(w)=\sum_x\prod_i\left(\sum_j w_{ij}\ell_{ij}(x)\right).
+$$
+Each monomial corresponds to a choice of representatives, and its coefficient is the parity of the number of solutions of the system requiring all the selected forms to equal $1$.
 
-元の制約に解があれば、それで真の形式を最初の代表とする。現在の法線が全空間を張らない間、先の基底に入っていて現在の包の外にある代表を選び、そのブロックの今の代表と差し替える。既存の他の式は整合、差し替えた法線はそれらから独立なので、新たな方程式を満たす解がある。固定した基底代表はその後も現在の包にあるため、同じブロックを再度選ぶことはない。階数が一度に増えることを仮定する必要はなく、最大 $n$ 回で固定代表を全て使うか、それより先に全空間を張る。最終の整合系は一意解であり、その単項式の係数は 1。負例では各割当てで零因子がある。従って $Z\not\equiv0$ と充足可能性は同値で、$|F|\ge 2(n+c)$ の標数 2 の体で一様独立な代入を一度行えば、偽陽性なし、正例検出確率は少なくとも $1/2$。一試行の費用が上の定理で $2^c\operatorname{poly}(N)$ となる。$c=0$ では独立代表の全法線による連立系を解けばよく、証人を決定的に得られる。通常の CNF に直に入れると $c\ge b-n$ なので、この帰結は密な一般 CNF の高速化を保証しない。
+If the original constraints have a solution, start by choosing a form that is true under that solution in each block. While the current normals fail to span the whole space, pick a representative from the basis constructed above whose normal lies outside the current span, and replace the current representative from its block. The other equations remain consistent, and the replacement normal is independent of theirs, so the new equation can also be satisfied. A basis representative installed this way stays in the current span, since its block cannot be chosen again while it remains present. There is no need for the rank to increase at every step. After at most $n$ replacements, either all basis representatives are in use or the current normals already span the space. The final consistent system has a unique solution, so its monomial has coefficient $1$. For a negative instance, every assignment has a zero factor. Hence $Z\not\equiv0$ is equivalent to satisfiability. One independent uniform substitution over a field of characteristic $2$ with $|F|\ge 2(n+c)$ gives no false positives and detects a positive instance with probability at least $1/2$. By the preceding theorem, one trial costs $2^c\operatorname{poly}(N)$. When $c=0$, solving the system given by all the independent representatives deterministically yields a witness. A direct application to ordinary CNF gives $c\ge b-n$, so this result does not guarantee a speedup for dense general CNF.
 
-**A1 の直接評価．** A8 の係数抽出を使う前の上界は $\sum_{j=0}^{\min(n,c)}2^j\binom nj$ 回の Pfaffian である。積を展開し、正の偶数回使う列集合を $E$ とすると $|E|\le c$。補集合の各列は奇数回使う。$J\subseteq E$ ごとにその列を禁止し、その他の偶数列には使用回数 0 を許す。各行に頂点を一つ、奇数列に補助頂点を一つ置く。行と補助の辺重みは対応する要素、行同士の辺重みは許された列について両行の係数積の和、補助同士は辺なしとする。定数列も許し、補助頂点数と行数の差が奇数の場合だけ定数列の補助も付ける。展開した完全マッチングのうち、ある色を $h$ 回使った行の組み方は、補助なしで $h$ が偶数なら $(h-1)!!$ 通り、補助ありで $h$ が奇数なら $h(h-2)!!$ 通り。いずれも奇数で、$h=0$ は 1 通りとする。残る場合は 0 通り。標数 2 では完全マッチング和が Pfaffian であり、$J$ の全選択について足すと未使用の正偶数列を持つ項が消える。
+**Direct evaluation in A1.** The bound before applying A8 coefficient extraction is $\sum_{j=0}^{\min(n,c)}2^j\binom nj$ Pfaffian evaluations. Expand the product and let $E$ be the set of columns used a positive even number of times. Then $|E|\le c$, and each column in the complement is used an odd number of times. For each $J\subseteq E$, forbid the columns in $J$ and allow every other even column to be used zero times. Put one vertex at each row and one auxiliary vertex at each odd column. The edge weight between a row and an auxiliary vertex is the corresponding entry. The edge weight between two rows is the sum, over allowed columns, of the products of the two row coefficients. There are no edges between auxiliary vertices. Allow the constant column as well, and give it an auxiliary vertex only when the difference between the number of auxiliary vertices and the number of rows is odd. In the expanded perfect matchings, the rows using a given color $h$ times can be matched in $(h-1)!!$ ways if there is no auxiliary vertex and $h$ is even, and in $h(h-2)!!$ ways if there is an auxiliary vertex and $h$ is odd. Both counts are odd, with one way for $h=0$. All other cases have zero matchings. In characteristic $2$, the perfect matching sum is the Pfaffian. Summing over all choices of $J$ cancels terms that leave any column in $E$ unused.
 
-**三択 XOR．** 各地点の候補を平行移動して $\{0,u_i,v_i\}$ とし、目標 $t$ がそれらから一つずつ取った和になるか問う。$M=(u_1,v_1,\ldots,u_b,v_b)$ の階数を $d$、各地点から一つまでの独立代表の最大本数を $r$ とする。$t\notin\operatorname{im}M$ は即座に否。残りでは $Mz=t$ のアフィン解空間上で対 $(z_{2i-1},z_{2i})=(1,1)$ だけを禁止するので、1 地点が二つのアフィン形式の OR となる。地点集合 $I$ 上の二座標への $\ker M$ の射影次元は $2|I|-d+\operatorname{rank}M_{\bar I}$（全核と $I$ を零にした核の次元差）。線形マトロイドと分割マトロイドの交差の最大最小公式により $r=\min_I(|I|+\operatorname{rank}M_{\bar I})$。同じ公式を双対の法線に使うとアフィン OR の不足は
-\[
+**Three-choice XOR.** Translate the choices at each site to $\{0,u_i,v_i\}$ and ask whether the target $t$ is the sum of one choice from each site. Let $d$ be the rank of $M=(u_1,v_1,\ldots,u_b,v_b)$, and let $r$ be the maximum number of independent representatives with at most one from each site. If $t\notin\operatorname{im}M$, reject immediately. Otherwise, on the affine solution space of $Mz=t$, the only forbidden pair at site $i$ is $(z_{2i-1},z_{2i})=(1,1)$, so each site becomes an OR of two affine forms. For a set of sites $I$, the projection of $\ker M$ onto the two coordinates per site in $I$ has dimension $2|I|-d+\operatorname{rank}M_{\bar I}$. This is the difference between the dimension of the full kernel and that of the kernel with the coordinates in $I$ set to zero. The max–min formula for the intersection of a linear matroid and a partition matroid gives $r=\min_I(|I|+\operatorname{rank}M_{\bar I})$. Applying the same formula to the dual normals gives the affine OR deficiency
+$$
  \max_I\left(|I|-\dim\operatorname{proj}_I\ker M\right)=d-r.
-\]
-従って根の不足 $d-r$ だけで片側誤り $2^{d-r}\operatorname{poly}(N)$。順序や分解木、既知の到達不能点は不要である。〔文章の証明、有限検算。通常の CNF については最大不足数の既存算法との比較が必要〕A1、A8
+$$
+Thus the deficiency $d-r$ at the root alone gives a one-sided-error algorithm running in $2^{d-r}\operatorname{poly}(N)$ time. No ordering, decomposition tree, or known unreachable point is required. [Written proof and finite checks. For ordinary CNF, comparison with existing algorithms parameterized by maximum deficiency is needed.] A1, A8
 
-### 固定した層表の倍増と、階数から保証できる付値（A6）
+### Precision Doubling with a Fixed Layer Table and Valuations Guaranteed by Rank (A6)
 
-A2 の各点の符号付き行列木評価を $W(x)$、二入力とも偶数である非根列の集合を $E(x)$ とする。$L_E=\sum_{E(x)=E}W(x)/2^{|E|}$、$L_j=\sum_{|E|=j}L_E$ と置けば $H=\sum_j2^jL_j$。$q=2^k$、$A_k=\sum_{j<k}2^jL_j$ としたとき、次の $k$ ビットは
-\[
+Let $W(x)$ be the signed matrix-tree evaluation at a point in A2, and let $E(x)$ be the set of nonroot columns whose two inputs are both even. Set $L_E=\sum_{E(x)=E}W(x)/2^{|E|}$ and $L_j=\sum_{|E|=j}L_E$, so that $H=\sum_j2^jL_j$. For $q=2^k$ and $A_k=\sum_{j<k}2^jL_j$, the next $k$ bits are given by
+$$
  \lfloor H/q\rfloor\equiv \lfloor A_k/q\rfloor+
  B_k\pmod q,\qquad B_k=\sum_{k\le j<2k}2^{j-k}L_j.
-\]
-旧出力から直接分かるのは $A_k\bmod q$。新規層 $B_k$ と旧層の繰り上がりは別の項である。
+$$
+The old output directly determines $A_k\bmod q$. The new-layer contribution $B_k$ and the carry from the old layers enter as separate terms.
 
-**新規層の計算．** $U(T)=\sum_{x:T\subseteq E(x)}W(x)/2^{|T|}$ とする。$T$ の条件は、相異なる $|T|$ 個の座標 $x_j$ の指定を含む二元アフィン方程式なので、整合なら高々 $n-|T|$ 個の自由変数の上の和になる。$A_t^*=\sum_{|T|=t}U(T)$ と置く。$U(T)=\sum_{E\supseteq T}2^{|E|-|T|}L_E$ に上側のメビウス反転を掛けると $L_j=\sum_{t\ge j}(-2)^{t-j}\binom tj A_t^*$。従って
-\[
+**Computing the new layers.** Set $U(T)=\sum_{x:T\subseteq E(x)}W(x)/2^{|T|}$. The conditions for $T$ form a binary affine system that fixes $|T|$ distinct coordinates $x_j$. If it is consistent, the sum is therefore over at most $n-|T|$ free variables. Set $A_t^*=\sum_{|T|=t}U(T)$. Upper Möbius inversion applied to $U(T)=\sum_{E\supseteq T}2^{|E|-|T|}L_E$ gives $L_j=\sum_{t\ge j}(-2)^{t-j}\binom tj A_t^*$. Hence
+$$
  B_k\equiv\sum_{t=k}^{\min(2k-1,n-1)}
        (-2)^{t-k}\binom{t-1}{k-1} A_t^*\pmod q.
-\]
-係数は $\sum_{j=k}^t(-1)^{t-j}\binom tj=(-1)^{t-k}\binom{t-1}{k-1}$ による。各和に必要なのは高々 $k$ ビットである。$t=k$ の項には $\binom{n-1}{k}$ 個の明示的な $T$ があるため、この個別列挙は一般の多項式サイズの還元を与えない。
+$$
+The coefficient follows from $\sum_{j=k}^t(-1)^{t-j}\binom tj=(-1)^{t-k}\binom{t-1}{k-1}$. At most $k$ bits are needed for each sum. The term with $t=k$ involves $\binom{n-1}{k}$ explicit sets $T$, so enumerating them individually does not give a polynomial-size reduction in general.
 
-**全 $k$ に対する衝突．** $n=2k+2$ で、非根の出弧は両グラフとも全て（自己ループを除く）、根の出弧を空と $0\to1$ の一弧にする。ゼロオフセットでは $E(x)$ が点ごとに一致する。$s=\sum_i x_i$ とすれば非根の余因子は $sI-\mathbf 1(x_1,\ldots,x_{n-1})$ で、その行列式は $x_0s^{n-2}$（階数 1 補正の行列式を展開する）。根に弧のある側の根因子は $x_1$。$E(x)\ne\varnothing$ なら $s$ は偶数なので各 $W(x)$ が $q^2$ の倍数である。非空の旧層の正規化和は $|E|<k$ で $q$ の倍数。空層も全閉路和 $(n-2)!$ が $q$ の倍数であるため旧精度で零になる。一方法 $q^2$ では、根に弧がある側の閉路和は $(2k)!$、他方は 0 で、$k\le v_2((2k)!)=2k-\operatorname{popcount}(k)<2k$。従って旧層の正規化剰余と新規層の必要精度の値をすべて渡しても、固定ゼロオフセットのこの情報だけから高位桁は決まらない。
+**A collision for every $k$.** Set $n=2k+2$. In both graphs, include every outgoing arc from every nonroot vertex except self-loops. Give the root no outgoing arcs in one graph and exactly the arc $0\to1$ in the other. With zero offsets, $E(x)$ agrees pointwise between the two graphs. Writing $s=\sum_i x_i$, the nonroot cofactor matrix is $sI-\mathbf 1(x_1,\ldots,x_{n-1})$, whose determinant is $x_0s^{n-2}$ by expansion of the rank-one correction. In the graph with the root arc, the root factor is $x_1$. If $E(x)\ne\varnothing$, then $s$ is even, so every such $W(x)$ is a multiple of $q^2$. The normalized sums for nonempty old layers with $|E|<k$ are multiples of $q$. The empty layer also vanishes at the old precision because the full cycle sum $(n-2)!$ is a multiple of $q$. Modulo $q^2$, however, the cycle sum is $(2k)!$ in the graph with the root arc and $0$ in the other, with $k\le v_2((2k)!)=2k-\operatorname{popcount}(k)<2k$. Consequently, even supplying all the normalized residues of the old layers and all the new-layer values at the required precision does not determine the higher bits from this fixed zero-offset information alone.
 
-**基準行列が低階数の場合．** 整数因子表示 $B=UV$（幅 $r$）と $A=B+2^k C$ が与えられれば、多重線形性から
-\[
+**Low-rank baseline matrices.** If an integer factorization $B=UV$ of width $r$ and a representation $A=B+2^k C$ are given, multilinearity yields
+$$
  H(A)\equiv H(B)+2^k\sum_{u\ne v}C_{uv}H(B/uv)\pmod{2^{2k}}.
-\]
-$B/uv$ は弧 $u\to v$ を選び、その弧の重みを外して両端を縮約した行列。縮約点の入側に $u$ の $V$ 成分、出側に $v$ の $U$ 成分を取るため幅は増えない。$n=2$ の縮約では一地点の戻り弧を数える。
+$$
+Here $B/uv$ is the matrix obtained by selecting the arc $u\to v$, omitting its weight, and contracting its endpoints. Use the $V$ components of $u$ for arcs entering the contracted vertex and the $U$ components of $v$ for arcs leaving it, so the width does not increase. When $n=2$, the contraction counts a return arc at the single remaining vertex.
 
-$H(B)$ も入力から求められる。頂点 $j$ に到着色 $a$ と出発色 $b$ を割り当て、係数 $V_{aj}U_{jb}$ を付ける。各頂点をラベル付き辺 $a\to b$ とすると、色の接続を満たす巡回順は色グラフの Euler 巡回に一致する。色対の本数行列を動的計画で累積する。同じ本数表の各割当ては、不均衡なら寄与零、均衡なら使用色の一つへ向かう全域木の本数に $\prod_i(d_i-1)!$ を掛けた巡回数を持つ。ここで $d_i>0$ は使用色の出次数。最初のラベル付き出弧を一本指定すると回転の重複がなく、他色の最後の出弧が根へ向かう木となり、木を選んだ後は各色の残りの出弧の順序を自由に選べる。この最後の出弧規則は逆に巡回を作る（全辺を使う前に根で停止すると未使用の辺から木をたどって既に使い切った頂点に到達し、次数均衡に反する）。状態数は高々 $\binom{n+r^2}{r^2}$。従って固定 $r$ で倍精度まで多項式時間である。対角を除く基準値が $t$ 個の頂点型の対のみで決まる場合、補正和を型対ごとにまとめれば高々 $t^2$ 個の縮約で足りる。
+The value $H(B)$ can also be computed from the input. Assign each vertex $j$ an arriving color $a$ and a departing color $b$, with coefficient $V_{aj}U_{jb}$. Regard each vertex as a labeled edge $a\to b$. Cyclic orders that respect the color connections correspond to Euler tours of the color graph. Use dynamic programming to accumulate the matrix of counts of color pairs. Assignments with the same count matrix contribute zero if the color graph is unbalanced. If it is balanced, each assignment has a tour count equal to the number of spanning trees directed toward one of the used colors, times $\prod_i(d_i-1)!$, where $d_i>0$ is the outdegree of a used color. Fixing the first labeled outgoing edge removes rotational duplication. The last outgoing edges of the other colors form a tree directed toward the root. Once the tree is chosen, the remaining outgoing edges of each color may be ordered freely, subject to the fixed first edge. Conversely, this last-exit rule produces a tour. If the traversal stops at the root before using every edge, following the tree from an unused edge leads to a vertex whose outgoing edges are exhausted, contradicting degree balance. The number of states is at most $\binom{n+r^2}{r^2}$. Thus for fixed $r$, one can compute to twice the precision in polynomial time. If the off-diagonal baseline entries depend only on the ordered pair of vertex types from a set of $t$ types, grouping the correction sum by type pair reduces the number of contractions to at most $t^2$.
 
-**二元階数だけの最良保証．** 非対角を保存する対角補完の法 2 の階数が高々 $r\ge1$ なら、$H(A)$ が必ず割り切れる $2$ の最大冪の指数は
-\[
+**The sharp guarantee from binary rank alone.** If a diagonal completion preserving the off-diagonal entries has rank at most $r\ge1$ modulo $2$, the exponent of the largest power of $2$ guaranteed to divide $H(A)$ is
+$$
  D(n,r)=n-r-\max_{\substack{a_1,\ldots,a_r\ge0\\\sum_i a_i\le n-r}}
                   \sum_i\operatorname{popcount}(a_i).
-\]
-$r=0$ では $D(n,0)=n$。証明は同じ色展開を使う。一般に色 $i$ に因数 $2^{s_i}$ が掛かる整数因子表示では、$d_i>0$ 本を使う色の付値は少なくとも $s_i d_i+v_2((d_i-1)!)$。全占用 $d_i$ の中でこの和の最小値が下界である。法 2 の階数 $r$ の因子を持ち上げ、残った偶数の行列に価格 $s_i=1$ の色を使う。そこで $j$ 本使ったとする。$n-j<r$ なら $j>n-r$ だけで足りる。そうでなければ $n-j$ 本の価格 0 の色の次数を $r$ 個の正の次数へ細分しても階乗の付値は増えない。各次数から 1 を引いた値 $a_i$ の和は $n-r-j$ だから、Legendre の公式により下界が得られる。
+$$
+For $r=0$, $D(n,0)=n$. The proof uses the same color expansion. In general, in an integer factorization in which color $i$ carries a factor $2^{s_i}$, a color used $d_i>0$ times contributes valuation at least $s_i d_i+v_2((d_i-1)!)$. Minimizing the sum of these contributions over all occupancies $d_i$ gives a lower bound. Lift a rank-$r$ factorization modulo $2$ and use colors of cost $s_i=1$ for the remaining even matrix. Suppose there are $j$ uses of those colors. If $n-j<r$, then $j>n-r$ already suffices. Otherwise, split the degrees of the cost-$0$ colors, whose total is $n-j$, into $r$ positive degrees. This cannot increase the sum of the factorial valuations. Subtracting $1$ from each of the resulting degrees gives values $a_i$ summing to $n-r-j$, so Legendre’s formula gives the lower bound.
 
-等号には、最大化する $a_i$ に対し価格 0 の色を次数 $a_i+1$ とし、余りの各一本に別の価格 1 の色を使う。使用色を一巡する有向輪と各色の $d_i-1$ 本のラベル付き自己ループを作り、これらの辺を元グラフの頂点とする。連続できる辺対に中継色の重み $2^{s_i}$ を与え、それ以外の重みを零とする。木の選択は一つなので、付値は上式の下界に一致する。$r=0$ は全弧重み 2 の有向輪で達成する。ここでの階数上限は適切な対角補完に対する約束であり、最小階数の対角補完を求める算法は不要である。〔文章の証明、有限検算。Lean 未形式化〕A6
+To attain equality, take a maximizing choice of $a_i$, give the cost-$0$ colors degrees $a_i+1$, and use a separate cost-$1$ color for each remaining use. Form a directed cycle through the used colors and add $d_i-1$ labeled self-loops at each color. Take these edges as the vertices of the original graph. Give each successive edge pair the weight $2^{s_i}$ of its intermediate color and give all other pairs weight zero. There is one choice of tree, so the valuation attains the stated lower bound. For $r=0$, a directed cycle with all arc weights $2$ attains the bound. The rank bound is a promise on a suitable diagonal completion. An algorithm for finding a minimum-rank diagonal completion is unnecessary. [Written proof and finite checks. No Lean formalization.] A6
 
-**繰り上がりを一回の法 $2^k$ 計数で読む際のサイズ．** 点ごとの標準剰余を $r_x+qh_x$ とし $M=\sum_x r_x$ とすると、繰り上がりは $\lfloor M/q\rfloor\bmod q$。$M\bmod q$ に加え $\binom Mq\bmod q$ があればこれを復元できる。Vandermonde の公式と $v_2\binom{2^{k+j}}i=k+j-v_2(i)$（$1\le i\le q$）から、$M$ に $2^{k+j}$ を足すと $\binom Mq$ の差は $2^j\bmod 2^{j+1}$。従って低い桁から決定できる。ただしこの二項係数を通常の証人計数で照会するには、$M$ 個のトークンから $q$ 個を厳密昇順で選ぶ証人を検査するため、素直な照会の入力長に $q=2^k$ が掛かる。集計値 $M$ の整数値多項式だけを観測する模型では、次数 $<q$ のものを何個使っても、シフト $2^{2k-1}$ が全ての二項係数基底 $\binom Mi$（$i<q$）を法 $q$ で保つため最上位ビットを読めない。この反証の範囲は当該観測模型である。A6
+**Query size for extracting the carry with one count modulo $2^k$.** Write the canonical residue at each point as $r_x+qh_x$ and let $M=\sum_x r_x$. The carry is $\lfloor M/q\rfloor\bmod q$. It can be recovered from $M\bmod q$ together with $\binom Mq\bmod q$. By Vandermonde’s identity and $v_2\binom{2^{k+j}}i=k+j-v_2(i)$ for $1\le i\le q$, adding $2^{k+j}$ to $M$ changes $\binom Mq$ by $2^j\bmod 2^{j+1}$. The bits can therefore be determined from low to high. Querying this binomial coefficient by ordinary witness counting requires checking a witness that selects $q$ of the $M$ tokens in strictly increasing order, so the straightforward query incurs a factor of $q=2^k$ in its input length. In a model that observes only integer-valued polynomials in the aggregate $M$, the shift $2^{2k-1}$ preserves every binomial basis element $\binom Mi$ with $i<q$ modulo $q$. Thus no number of observations of degree $<q$ can recover the most significant bit. This impossibility result is confined to that observation model. A6
 
-### Permanent の読み出しと上三角剰余（A7）
+### Permanent Readout and Upper-Triangular Residues (A7)
 
-$R=\mathbb Z[x_1,\ldots,x_N]/(x_i^2)$、$D=\det(I-\operatorname{diag}(x)A)$、$u=1-D$。$u^{N+1}=0$ なので、$t\mapsto u$ とする一変数表では逆元を $\sum_{j=0}^N t^j$ と書ける。Newton 更新 $g\mapsto 2g-(1-t)g^2$ も表の $N+1$ 係数で閉じる。代入後の残差 $e=1-Dg(u)$ が $2^k$ の倍数なら、定数項が零のため更新後の $e^2$ は $2^{2k+1}$ の倍数となる（同じ単項式の平方が消え、異なる二項の順序交換で 2 が掛かる）。
+Let $R=\mathbb Z[x_1,\ldots,x_N]/(x_i^2)$, $D=\det(I-\operatorname{diag}(x)A)$, and $u=1-D$. Since $u^{N+1}=0$, in the univariate table with $t\mapsto u$ the inverse is represented by $\sum_{j=0}^N t^j$. The Newton update $g\mapsto 2g-(1-t)g^2$ also stays within the table of $N+1$ coefficients. If the residual $e=1-Dg(u)$ after substitution is a multiple of $2^k$, its zero constant term implies that the updated residual $e^2$ is a multiple of $2^{2k+1}$. The squares of individual monomials vanish, and products of two distinct monomials occur in both orders, giving a factor of $2$.
 
-一方、$L=[x_1\cdots x_N]$、$C_d(A)$ を $d$ 閉路の巡回被覆の重み和とすれば、$N>0$ で
-\[
+Let $L=[x_1\cdots x_N]$ and let $C_d(A)$ be the weight sum of cycle covers with $d$ cycles. For $N>0$,
+$$
  L(u^j)=j!\sum_{d=1}^N(-1)^{d+j}{d\brace j}C_d(A),
  \qquad L\!\left(\sum_{j=0}^N u^j\right)=\operatorname{per}(A).
-\]
-各主小行列の選択は閉路族を選び、$j$ 因子への分配は $j!{d\brace j}$ 通り。符号は $d$ 閉路から $(-1)^d$、$u$ の $j$ 因子から $(-1)^j$。$z^d=\sum_j{d\brace j}(z)_j$ の $z=-1$ で係数和が 1 になり、第 2 式を得る。従って、この表現で既知の逆元状態から最高係数を読む仕事は求めている permanent と等価である。二元平方零環の全ての積文脈を線形に保つ圧縮先にも次元下界 $2^N$ がある。$L(x_Sx_T)=[T=\bar S]$ が正則であり、積を保つ準同型と線形読み出しを通るなら、その階数以上の次元が必要だからである。また普通の $\det(I+tA)$ への置換は、対角零の行列 $(0110,1000,1000,0000)$ と $(0011,0011,0100,1000)$ で異なる。両者の行列式は $1-2t^2$、permanent はそれぞれ 0, 2 である。
+$$
+Each principal minor selects a family of cycles, and there are $j!{d\brace j}$ ways to distribute them among the $j$ factors. The $d$ cycles give the sign $(-1)^d$, and the $j$ factors of $u$ give $(-1)^j$. Setting $z=-1$ in $z^d=\sum_j{d\brace j}(z)_j$ gives a coefficient sum of $1$ and yields the second identity. Hence extracting the top coefficient from the known inverse state in this representation is equivalent to computing the desired permanent. A compression that linearly preserves every multiplicative context of the binary square-zero ring also has a dimension lower bound of $2^N$. The pairing $L(x_Sx_T)=[T=\bar S]$ is nonsingular, and any factorization through a multiplicative homomorphism and a linear readout must have dimension at least its rank. Ordinary $\det(I+tA)$ also fails as a substitute, as shown by the zero-diagonal matrices $(0110,1000,1000,0000)$ and $(0011,0011,0100,1000)$. Both have determinant polynomial $1-2t^2$, and their permanents are $0$ and $2$, respectively.
 
-**多項式時間まで閉じる族．** 頂点順が与えられ、法 $q=2^k$、$k\ge1$ で上三角の整数行列 $A$ なら、$\operatorname{per}(A)\bmod 2^{2k+1}$ を決定的多項式時間で求められる。$A=B+qE$、$B$ は上三角とし、$p_j=[t^j]\operatorname{per}(B+tE)$。$q^3$ が $2q^2$ の倍数なので必要なのは $p_0,p_1,p_2$ である。各 $p_j$ は
-\[
+**A family admitting a polynomial-time algorithm.** Given a vertex order and an integer matrix $A$ that is upper triangular modulo $q=2^k$, $k\ge1$, one can compute $\operatorname{per}(A)\bmod 2^{2k+1}$ deterministically in polynomial time. Write $A=B+qE$ with $B$ upper triangular and let $p_j=[t^j]\operatorname{per}(B+tE)$. Since $q^3$ is a multiple of $2q^2$, only $p_0,p_1,p_2$ are needed. Each $p_j$ is
+$$
  \sum_{|I|=|J|=j}\operatorname{per}(E[I,J])\operatorname{per}(B[I^c,J^c]).
-\]
-右の小行列では番号順に行・列を走査し、残る行を追加、残る列を未使用行の一つに割り当てる。上三角性により後から追加する行は既に通った列へ行けない。各段で未使用行数は接頭の残る行数と列数の差で、可能な状態では $0$ 以上 $j$ 以下。$j\le2$ なら $O(N^2)$ 状態、各列で高々 3 遷移。全ての小行列を個別に処理しても $O(N^7)$ 回の法 $2q^2$ の環演算で足りる。
+$$
+For the second submatrix in each summand, scan the row and column indices in order. Add each retained row and assign each retained column to one unused row. Upper triangularity prevents a row added later from being assigned to a column already passed. At each step, the number of unused rows is the difference between the numbers of retained rows and retained columns in the prefix. In a feasible state this difference lies between $0$ and $j$. For $j\le2$, there are $O(N^2)$ states and at most three transitions per column. Even processing all submatrices separately takes only $O(N^7)$ ring operations modulo $2q^2$.
 
-厳密整数値はこの族でも二値 permanent と同じ困難性を持つ。$m\times m$ 二値行列 $C$ から
-\[
+Computing the exact integer value for this family is as hard as computing the permanent of a binary matrix. Given an $m\times m$ binary matrix $C$, construct
+$$
  A=\begin{pmatrix}I&tC\\qI&I\end{pmatrix},\qquad
- \operatorname{per}(A)=\sum_{j=0}^{m}(qt)^j\sum_{|S|=j}\operatorname{per}(C[S,S])
-\]
-を作る。下段から左へ行く行の集合が $S$ を決め、上段の自由な置換が $C[S,S]$ になる。係数は $m!$ 以下なので $t=1+2q^2m!$ とすると、基数 $qt$ の次数 $m$ の桁が $\operatorname{per}(C)$ である。この還元は $k$ 固定でも成立し、$t$ のビット長は多項式である。行列の下三角部の付値 $k$ を固定して要求精度を上げると、考慮すべき例外数も増える。上三角剰余の約束が効く精度では上界が成立し、一般の精度倍増はこの構成からは得られない。〔文章の証明、有限検算。Lean 未形式化〕A7
+ \operatorname{per}(A)=\sum_{j=0}^{m}(qt)^j\sum_{|S|=j}\operatorname{per}(C[S,S]).
+$$
+The set of rows that go from the lower block to the left determines $S$, and the free permutation in the upper block is on $C[S,S]$. The coefficients are bounded by $m!$, so taking $t=1+2q^2m!$ makes the digit at position $m$ in base $qt$ equal to $\operatorname{per}(C)$. This reduction works even for fixed $k$, and the bit length of $t$ is polynomial. With the valuation $k$ below the diagonal held fixed, increasing the requested precision increases the number of exceptions to consider. The bound holds at the precision where the upper-triangular residue promise applies, and this construction gives no general precision-doubling algorithm. [Written proof and finite checks. No Lean formalization.] A7
 
-### 三次標準形での少数解の復元と四元体による対照（A9）
+### Recovering Small Solution Sets in Cubic Normal Form and a Contrast over the Four-Element Field (A9)
 
-$N=3t$ 個の変数を互いに素な三つ組 $B_i$ に分け、$\mathbb F_2$ 上の方程式を
-\[
- f_i(x)=x_{B_i}+q_i(x)=y_i,\qquad \deg q_i\le2
-\]
-とする。$x_A=\prod_{j\in A}x_j$ と書く。$q_i$ は全変数に依存してよい。アフィンな指定を一つ加えた解集合を $S$ とする。既知の上限 $s\ge1$ があり $|S|\le s$ なら、全点を決定的に $(N+1)^{O(\log(s+1))}$ 時間で求められる。以下は B 側の三次標準形の定理 3 の独立な証明点検と、B 側のプログラムを使わない実装に基づく。A5 が参照する任意表の算術回路下界とは扱う問題が異なる。B6 の三次標準形、A9 の独立実装
+Partition $N=3t$ variables into disjoint triples $B_i$ and consider equations over $\mathbb F_2$ of the form
+$$
+ f_i(x)=x_{B_i}+q_i(x)=y_i,\qquad \deg q_i\le2.
+$$
+Write $x_A=\prod_{j\in A}x_j$. Each $q_i$ may depend on all variables. Let $S$ be the solution set after imposing one additional affine condition. If a bound $s\ge1$ is known and $|S|\le s$, all the points can be recovered deterministically in $(N+1)^{O(\log(s+1))}$ time. The account below is based on an independent check of the proof of Theorem 3 on cubic normal form in Part B and on an implementation that does not use the Part B program. This is a different problem from the arithmetic circuit lower bound for arbitrary tables cited in A5. Cubic normal form in B6, independent implementation in A9
 
-**モーメント計算．** $I_y=\prod_i(1+y_i+f_i)$ に指定を満たす点で 1 になるアフィン指示因子を掛ければ $S$ の指示関数を得る。さらに $x_A$ を掛けて立方体上で足す。一つの項で $j$ 個の三次主項を下位因子に換えたとき、次数は高々 $N-j+1+|A|$ なので $j>|A|+1$ なら和は零（少なくとも一変数がない）。換えなかった三つ組は全ビットが 1 に固定される。従って
-\[
+**Computing moments.** Multiplying $I_y=\prod_i(1+y_i+f_i)$ by the affine indicator factor that equals $1$ at points satisfying the additional condition gives the indicator of $S$. Multiply further by $x_A$ and sum over the cube. If a term replaces the leading cubic monomial by a lower-degree factor at $j$ positions, its degree is at most $N-j+1+|A|$. For $j>|A|+1$ the sum vanishes, because at least one variable is missing. Each triple whose leading monomial is retained has all its bits fixed to $1$. Thus
+$$
  \mu_A=\sum_{x\in S}x_A
- \quad\text{を}\quad
- \operatorname{poly}(N)\sum_{j\le\min(t,|A|+1)}\binom tj8^j
-\]
-の時間で計算できる。
+ \quad\text{can be computed in time}\quad
+ \operatorname{poly}(N)\sum_{j\le\min(t,|A|+1)}\binom tj8^j.
+$$
 
-**識別と復元．** 非空集合 $T\subseteq\mathbb F_2^N$ 上で次数 $r$ 以下の全単項式の和が零なら $|T|\ge2^{r+1}$。$r=0$ は偶数性による。$r>0$ では二点を分ける座標で二分する。各側で次数 $r-1$ 以下の単項式の和を取ることは、指定の一次因子を掛けて $T$ 上で足すことに等しい。両側の帰納仮定から主張を得る。そこで $r=\lfloor\log_2 s\rfloor$ とし、次数 $r$ 以下の単項式を $S$ 上で評価した行列 $E$ を考える。行に非自明な依存があれば、その支持 $T\subseteq S$ は $|T|<2^{r+1}$ で上の主張に反する。従って $E$ の行は独立である。
+**Identification and recovery.** If the sum of every monomial of degree at most $r$ over a nonempty set $T\subseteq\mathbb F_2^N$ is zero, then $|T|\ge2^{r+1}$. For $r=0$, this follows from even cardinality. For $r>0$, split the set on a coordinate that separates two points. Summing any monomial of degree at most $r-1$ on either side is equivalent to multiplying by the linear indicator of that side and summing over $T$. Applying induction to both sides proves the claim. Now set $r=\lfloor\log_2 s\rfloor$ and let $E$ be the matrix evaluating the monomials of degree at most $r$ on $S$. A nontrivial row dependence would have support $T\subseteq S$ with $|T|<2^{r+1}$, contradicting the claim. Thus the rows of $E$ are independent.
 
-$E$ を知らなくても $H=E^\top E$ は成分 $\mu_{A\cup B}$ から計算できる。$E$ は全射、$E^\top$ は単射なので $\operatorname{rank}H=|S|$。$H$ の列基底 $J$ は $E$ の列基底でもあり、$H_J=E_J^\top E_J$ は正則。座標 $j$ のモーメントを足した部分行列 $H_{J,j}$ から
-\[
- H_J^{-1}H_{J,j}=E_J^{-1}\operatorname{diag}(x_j:x\in S)E_J
-\]
-を得る。像と核に順に分け、空間が零に落ちない固有値列を出力すれば、それが $S$ の点列になる。空集合なら最初の階数が 0。使うモーメントの次数は高々 $2r+1$、行列サイズは $\sum_{i\le r}\binom Ni$（$i>N$ を 0 とする）である。$s$ が真の上限であることは定理の仮定であり、破られた場合に検出する保証はない。独立実装で一節から作った 28 解の入力を $s=28$ で復元すると 28 点が出る。$s=1$ では同じ入力の定数モーメントが偶数性で零となり、空集合を返した。
+Even without knowing $E$, one can compute $H=E^\top E$ from the entries $\mu_{A\cup B}$. Since $E$ is surjective and $E^\top$ is injective, $\operatorname{rank}H=|S|$. A column basis $J$ of $H$ is also a column basis of $E$, and $H_J=E_J^\top E_J$ is invertible. From the submatrix $H_{J,j}$ formed using moments with coordinate $j$ inserted, obtain
+$$
+ H_J^{-1}H_{J,j}=E_J^{-1}\operatorname{diag}(x_j:x\in S)E_J.
+$$
+Successively split the spaces into images and kernels, and output the eigenvalue sequences for which the resulting subspace is nonzero. These sequences are the points of $S$. If $S$ is empty, the initial rank is $0$. The moments used have degree at most $2r+1$, and the matrix size is $\sum_{i\le r}\binom Ni$, with terms for $i>N$ taken as zero. The theorem assumes that $s$ is a valid upper bound. There is no guarantee of detecting a violation. On an instance with 28 solutions constructed from a single clause, the independent implementation returned 28 points when run with $s=28$. With $s=1$, the constant moment of the same instance vanished by parity, and the implementation returned the empty set.
 
-**標準形への還元で増える解数．** 3-CNF の節数を $M\ge1$、使用変数数を $n\le3M$ とする。節の偽ビット $a,b,c$ を $z+ab=0,zc=0$ に書き換えると各充足割当てには補助変数 $z$ の一意な延長がある。$2M$ 本の残差を二分木の葉の $h_i$ とし、各内部節点の $h_i$ を $1+b_\ell b_r$ とする。全 $t=4M-1$ 節点に三つ組 $(b_i,u_i,v_i)$ と式 $(1+b_i)u_iv_i+h_i=0$ を置き、元の変数と節補助変数を葉の $u,v$ スロットへ置く。根の $b=1$ を指定すると全てのフラグが 1 になり、葉の二次式だけが残る。未使用の $d=2t-(n+M)=7M-n-2\ge4M-2$ スロットは自由である。指定後の解数は厳密に $2^d\#\mathrm{SAT}$。先に元の解を一つに孤立化しても、定理 3 の小さい上限は得られない。
+**Solution-count growth in the reduction to normal form.** Let a 3-CNF formula have $M\ge1$ clauses and $n\le3M$ variables that appear in the clauses. Rewrite the condition on the clause’s falsity bits $a,b,c$ as $z+ab=0,zc=0$. Each satisfying assignment has a unique extension to the auxiliary variable $z$. Use the $2M$ residuals as the leaf values $h_i$ of a binary tree, and set $h_i=1+b_\ell b_r$ at each internal node. At each of the $t=4M-1$ nodes, place a triple $(b_i,u_i,v_i)$ and an equation $(1+b_i)u_iv_i+h_i=0$. Place the original variables and the clause auxiliary variables in the leaf $u,v$ slots. Fixing $b=1$ at the root forces all flags to be $1$, leaving only the quadratic equations at the leaves. The unused $d=2t-(n+M)=7M-n-2\ge4M-2$ slots are free. After imposing the condition, the solution count is exactly $2^d\#\mathrm{SAT}$. Isolating a single original solution in advance still does not yield the small upper bound required in Theorem 3.
 
-**奇数ファイバーを保つ包み込み．** データ $x$ の偶数個のビットを $\mathbb F_4$ の座標にし、選択子 $\alpha\in\mathbb F_4$ を加える。$\alpha\ne0$ で $F(\alpha,x)=\alpha x$、$\alpha=0$ で $F(0,x)=h(x)$ とする。$h$ は自由な 2 ビット以上に依存しない。各右辺 $y$ に通常の三分枝から一つずつ解 $(\alpha,\alpha^{-1}y)$ があり、この三点の XOR は零（非零元の和と、それらの逆元の和が零）。例外分枝は自由ビットの二次元立方体で分割され、各四点も XOR 零である。従って全右辺の解数は奇数で、共通 XOR は零。零右辺でデータの一ビットを 1 に指定すれば、通常分枝からの解は全部落ちる。
+**An embedding that preserves odd fiber sizes.** Pack the even number of data bits in $x$ into $\mathbb F_4$ coordinates and add a selector $\alpha\in\mathbb F_4$. Set $F(\alpha,x)=\alpha x$ for $\alpha\ne0$ and $F(0,x)=h(x)$. The function $h$ is independent of at least two free bits. Each right-hand side $y$ has one solution $(\alpha,\alpha^{-1}y)$ from each of the three ordinary branches. The XOR of these three points is zero because the nonzero field elements and their inverses each sum to zero. The exceptional branch partitions into two-dimensional cubes on the free bits, and each group of four points also has XOR zero. Thus every right-hand side has an odd number of solutions, and every fiber has XOR zero. For the zero right-hand side, fixing one data bit to $1$ excludes all solutions from the ordinary branches.
 
-$h$ に旧三次系の残差を並べ、自由ビットを $\ell=2$ または 3 個加えてデータ全体を偶数個にすれば、指定後の集合は選択子 0、旧指定側 $S$、$\ell$ 個の自由ビットの直積。新モーメントは、選択子を含むか自由ビットのどれかを欠けば零、そうでなければ自由ビットを除いた旧モーメントである。従って既知の由来を持つ入力では安価な旧照会を移せる。旧解数に掛かる倍率は厳密に $2^\ell$ で、前段の $2^d$ を取り除かない。置換後の系に XOR を改めて課す場合、元解の関数を $z$、自由ビットを $w$ とし、制約を $Az+Bw=b$ と書けば、一つの元解の許す $w$ は零個または $2^{d+\ell-\operatorname{rank}B}$ 個となる。奇数個の延長にするには少なくとも $d+\ell$ 本の独立な制約が必要で、指定因子の次数費用が増え得る。
+Let $h$ list the residuals of the old cubic system and add $\ell=2$ or $3$ free bits to make the total number of data bits even. After imposing the condition, the solution set is the Cartesian product of selector value $0$, the old conditioned set $S$, and the $\ell$ free bits. A new moment is zero if it involves a selector bit or omits any free bit. Otherwise it equals the old moment with the free bits removed. Thus for inputs known to arise from this construction, inexpensive moment queries for the old system can be carried over. The old solution count is multiplied by exactly $2^\ell$, leaving the previous factor $2^d$ in place. If additional XOR constraints are imposed on the resulting system, write them as $Az+Bw=b$, where $z$ is a function of the original solution and $w$ consists of the free bits. For a fixed original solution, the number of admissible $w$ is either zero or $2^{d+\ell-\operatorname{rank}B}$. Obtaining an odd number of extensions requires at least $d+\ell$ independent constraints, which can increase the degree contributed by the indicator factors for the conditions.
 
-**四次系での二倍の対照．** 三次標準形を使わず、3-CNF の OR/AND 計算を二入力ゲートで表し、各ゲートに出力ビット一つと二次以下の残差一つを置く。最後の出力を 1 に固定し、必要ならデータの偶数化のため固定ビットも足し、自由ビット $u,v$ を加える。元の変数が一つ以上なら残差数はデータビット数以下であり、$h$ の余った座標は零で埋められる。上の切り替えは $F(\alpha,x)=\alpha x+(1+\alpha^3)h(x)$。$\alpha^3$ は選択子の二ビットの OR なので、各残差の次数は高々 4 である。零右辺で $u=1$ とすると、旧各解からゲートが一意に定まり $v$ だけが自由なのでちょうど二解に延長する。その側での一次モーメント $\sum v$ は元の解数の偶奇そのものとなる。従ってこの広い四次系について一次モーメントを多項式時間で読む算法は、3-SAT の解数の偶奇の多項式算法を与える。
+**A twofold-extension contrast for quartic systems.** Represent the OR and AND computation of a 3-CNF formula by two-input gates, using one output bit and one residual of degree at most two per gate. Fix the final output to $1$, add a fixed bit if needed to make the number of data bits even, and add free bits $u,v$. If there is at least one original variable, there are at most as many residuals as data bits, so any remaining coordinates of $h$ can be filled with zeros. The switch above is $F(\alpha,x)=\alpha x+(1+\alpha^3)h(x)$. Since $\alpha^3$ is the OR of the two selector bits, each residual has degree at most $4$. For the zero right-hand side with $u=1$, each original solution uniquely determines the gate values and leaves only $v$ free, so it extends to exactly two solutions. The first moment $\sum v$ on that side is precisely the parity of the original solution count. Thus a polynomial-time algorithm for extracting first moments for this broad class of quartic systems would give a polynomial-time algorithm for the parity of the number of solutions of 3-SAT.
 
-最小の四元体座標にも、三次標準形の打ち切りを移す際の障害がある。$\omega^2=\omega+1$、$\alpha=s+t\omega$、$x=u+v\omega$ なら積は $(su+tv,\,sv+tu+tv)$。零右辺・$u=1$ の解数は 2。$su,tv$ を主項に選び、零次モーメントの式で選択した主項の置き換え集合を $\varnothing,\{1\},\{2\},\{1,2\}$ とすると寄与は $1,0,0,1$ である。両方を置き換えても次数が落ちないので、一次指定を理由に置き換えを一つまでとすると誤答する。これらの結論は提示した還元と標準形の仮定に対するもので、一般の少数解還元の不存在や $\mathrm{NP}$ と $\mathrm{RP}$ の分離を与えない。〔文章の独立点検、独立実装による有限検算〕A9
+Even a single four-element-field coordinate presents an obstacle to carrying over the truncation from cubic normal form. With $\omega^2=\omega+1$, $\alpha=s+t\omega$, and $x=u+v\omega$, the product is $(su+tv,\,sv+tu+tv)$. The zero right-hand side with $u=1$ has two solutions. Choose $su,tv$ as the leading monomials. In the zeroth-moment formula, the contributions for the sets $\varnothing,\{1\},\{2\},\{1,2\}$ of replaced leading monomials are $1,0,0,1$, respectively. Replacing both does not lower the degree, so limiting the expansion to one replacement on account of the linear condition gives the wrong answer. These conclusions apply to the stated reductions and normal-form assumptions. They establish neither the nonexistence of general reductions to small solution sets nor a separation of $\mathrm{NP}$ from $\mathrm{RP}$. [Independent review of the written proof and finite checks using an independent implementation.] A9

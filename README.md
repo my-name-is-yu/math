@@ -65,7 +65,7 @@ research/poly8/      bilinear rank and XOR circuits for binary polynomial multip
 lakefile.toml …      Lean project of the tensor-rank unit
 ```
 
-Research logs written during the work are kept in each unit and are partly in Japanese.
+The three earlier units retain their original research logs, some of which are in Japanese.
 
 ## License and citation
 

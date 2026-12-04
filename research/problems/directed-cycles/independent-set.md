@@ -1,8 +1,8 @@
-# 与えられた独立集合を使う無向閉路の篩
+# A Sieve for Undirected Hamiltonian Cycles Using a Given Independent Set
 
-有限・単純・無向の n 頂点グラフ G、明示した独立集合 I（i=|I|, a=i/n）、誤り上限 0<δ≤1/2 を入力とする。出力はハミルトン閉路の存在ビット。NO に対しては常に NO、YES に対する偽陰性は高々 δ。独立公平ビットを使うビット計算模型で時間は poly(n,log(1/δ))·2^{nE(a)+o(n)}、作業領域は poly(n,log(1/δ)) ビット。I の独立性は検査できる。I を発見する時間は定理の入力仮定に含まれず、別の手続を使う場合はその時間・空間を加える。
+The input consists of a finite simple undirected graph G on n vertices, an explicitly given independent set I (i=|I|, a=i/n), and an error bound 0<δ≤1/2. The output is a bit indicating whether G has a Hamiltonian cycle. The algorithm always returns NO on NO instances, and its false-negative probability on YES instances is at most δ. In a bit computation model with independent fair bits, the running time is poly(n,log(1/δ))·2^{nE(a)+o(n)}, and the workspace is poly(n,log(1/δ)) bits. The independence of I can be checked. The theorem assumes that I is supplied as input. If a separate procedure is used to find I, its time and space costs must be added.
 
-D(q)=1+2q−q²、L(q)=(1+√(1+4q(1−q)))/2 として
+Let D(q)=1+2q−q² and L(q)=(1+√(1+4q(1−q)))/2. Then
 
 $$
 E(a)=\begin{cases}
@@ -11,60 +11,68 @@ E(a)=\begin{cases}
 \end{cases}
 $$
 
-n<3 は単純閉路の規約で NO。Mathlib の一頂点の規約との差は、ここでの n≥3 の定理には影響しない。i>n/2 は I の後続頂点を全て別の V∖I に取れないので NO。i=0 で底は 4/(1+√2)、i=n/3 では指数 2/3。最大独立集合を要求しない。以下では式を達成するため、(分割の大きさ,正確な層) の多項式個の候補を並べて走らせる。特定の一組が全ての閉路に好都合であるとの仮定は要らない。
+For n<3, the answer is NO under the simple-cycle convention. Mathlib's convention for a single vertex differs, with no effect on the theorem here for n≥3. If i>n/2, the answer is NO because the vertices of I cannot all have distinct successors in V∖I. At i=0, the base is 4/(1+√2), and at i=n/3, the exponent is 2/3. The independent set need not be maximum. To attain the stated bound, we run the algorithm across a polynomial number of candidate pairs (partition size, exact layer). The analysis allows the favorable pair to depend on the cycle.
 
-## 1　任意の分割の正確な層
+## 1. The Exact Layer for an Arbitrary Partition
 
-n≥3 の単純無向グラフで V=X⊔Y、x=|X|≥2 とする。X に根を一つ固定する。m 本の X 内辺を含む閉路を検査する。ラベル集合は Y と m 個の互いに異なるダミーの直和、d=|Y|+m。全ラベルに可換変数 z_j を与える。各実辺には独立の重み変数を置く。根への入辺・出辺は区別し、その他は無向。X 内の直接辺にはダミーごとの別々の辺重みを使う（変数は辺・ダミー・必要なら方向を添字とする）。存在しない辺の重みは0。
+Let G be a simple undirected graph with n≥3, let V=X⊔Y, and let x=|X|≥2. Fix one root in X. We test for a Hamiltonian cycle containing exactly m edges with both endpoints in X. The label set is the disjoint union of Y and m distinct dummy labels, with d=|Y|+m. Assign a commuting variable z_j to every label. Give each real edge an independent weight variable. Distinguish edges entering the root from edges leaving it, and treat all other edges as undirected. For direct edges within X, use separate edge weights for each dummy label. The variables are indexed by edge, dummy label, and direction where applicable. Give absent edges weight 0.
 
-X 上の行列 A の対角は0。u≠v では次の項を足す。
+Construct a matrix A on X with zero diagonal. For u≠v, sum the following terms.
 
-1. 各ダミー j について z_j 倍した直接辺 uv の重み。
-2. u から v へ、Y 内の内部頂点をちょうど l 個訪れる全歩道（1≤l≤|Y|）の辺重みの積。訪問ごとに対応する z_j を掛ける。途中の頂点の再訪を許す。
+1. For each dummy label j, the weight of the direct edge uv multiplied by z_j.
+2. For every walk from u to v that visits exactly l internal vertices in Y (1≤l≤|Y|), the product of its edge weights. Multiply by the corresponding z_j at each visit. Repeated visits to internal vertices are allowed.
 
-検査多項式は det A の全ラベル積の係数。標数2で置換の符号は消える。係数に残る各項では全ラベルがちょうど一度ずつ使われる。したがって内部の歩道は単純で互いに頂点を共有せず、直接辺に割り当てたダミーも異なる。置換が複数の閉路を持てば、根を含まない一つを最小頂点順で選び、通った道ごと逆向きにする。長さ2の圧縮閉路でも、両弧のラベル集合は非空かつ互いに素なので入替えに固定点はない。重みは等しく、この二項は消える。
+The test polynomial is the coefficient of the product of all label variables in det A. In characteristic 2, the permutation signs disappear. Each term contributing to this coefficient uses every label exactly once. Thus the walks are simple and have pairwise disjoint sets of internal vertices, and the dummy labels assigned to direct edges are distinct. If a permutation has multiple cycles, choose the first cycle avoiding the root in the order of minimum vertex, then reverse the cycle along with every path it traverses. Even for a compressed cycle of length 2, the swap has no fixed point because the label sets of the two arcs are nonempty and disjoint. The weights are equal, so the two terms cancel.
 
-残る項は X の一つの巡回を G の有向ハミルトン閉路に展開したもの。指定の m を満たす閉路ごとに、向きとダミーの全単射を選べる。単項式から元の辺集合・根に入る方向・ダミーの割当てを読めるため、それぞれ係数1で残る。従って非零多項式であることと指定層の YES は同値。根で方向を区別しない実装や、直接辺でダミーを区別しない実装ではこの結論は出ない。
+Each remaining term expands a single cycle on X into an oriented Hamiltonian cycle of G. For each cycle with the specified m, one can choose an orientation and a bijective assignment of the dummy labels. The monomial determines the original edge set, the direction of entry into the root, and the dummy-label assignment, so each such term survives with coefficient 1. Thus the polynomial is nonzero if and only if the specified layer is a YES instance. This equivalence relies on distinguishing directions at the root and distinguishing dummy labels on direct edges.
 
-**評価。** z_j を各部分集合の指示にしたうえで、総次数 d の成分だけを取り、2^d 個の結果を足す。使わないラベルが一つでもあれば二通りの部分集合で消え、次数 d で全 d ラベルを使う項は各指数が1である。スカラー t を指示に掛けて [t^d] を補間で読む。各部分集合・各 t で、行列の各成分は最後の内部頂点と歩数だけを持つ歩道 DP、その後の行列式は消去で求める。次数は高々 x·max(1,|Y|)。この次数より多くの点を持ち、かつ体サイズが 2n 以上の二元拡大体を取る。次数 O(log n) の既約多項式はモニック候補と半次数以下のモニック因子の全探索でも poly(n) で得られる。入力辺重みを体上で独立一様に選ぶと、残る全単項式は n 個の辺重みの積なので、非零層での零評価確率は高々 n/|体|≤1/2（多変数の根数評価は、一変数ずつ最高次係数の消失と最後の変数の根を数える帰納法）。逐次補間・部分集合カウンタ・歩道ベクトル・消去行列は多項式空間、各層は O*(2^d) ビット時間。同一試行中の全項で同じ辺重みを使う。これは Björklund の Lemmas 4、6、9 と §4 の多項式空間評価に対応する。[Björklund 原文](https://arxiv.org/pdf/1008.0541)
+**Evaluation.** Set the z_j to the indicators of each subset, extract the component of total degree d, and sum the 2^d results. If a term omits any label, the two choices for including that label in a subset cancel. A term of degree d that uses all d labels has every exponent equal to 1. Multiply the indicators by a scalar t and extract [t^d] by interpolation. For each subset and each t, compute every matrix entry by walk dynamic programming that tracks only the last internal vertex and the number of steps, then compute the determinant by elimination. The degree is at most x·max(1,|Y|). Choose a binary extension field with more elements than this degree and at least 2n elements. An irreducible polynomial of degree O(log n) can be found in poly(n) time even by exhaustively enumerating monic candidates and testing all monic factors of degree at most half the candidate degree. Choose the input edge weights independently and uniformly from the field. Every surviving monomial is a product of n edge weights, so the probability of a zero evaluation in a nonzero layer is at most n/|field|≤1/2. The multivariate root bound follows by induction on the number of variables, accounting for the vanishing of the leading coefficient and counting roots in the last variable. Sequential interpolation, the subset counter, the walk vectors, and the elimination matrix require polynomial space. Each layer takes O*(2^d) bit time. Use the same edge weights in all terms of a trial. This corresponds to Lemmas 4, 6, and 9 and the polynomial-space evaluation in §4 of Björklund's paper. [Björklund's paper](https://arxiv.org/pdf/1008.0541)
 
-x≤1 を含めるときは元の全グラフで O*(2^n) の検査へ切替える。このとき単純閉路の m は0。根から長さ n の閉歩道を数え、訪問を許す頂点を根以外の全ての部分集合にわたって足す。全頂点を使った閉歩道だけが残り、重みと根の方向の条件は上と同じ。費用は 2^{n−x+O(1)} なので同じ予算でよい。大きさ0,1の X に無ループの圧縮を適用する必要はない。
+To include x≤1, switch to an O*(2^n) test on the original graph. In this case, a simple cycle has m=0. Count closed walks of length n from the root, summing over all subsets of the nonroot vertices as the vertices allowed to be visited. Only closed walks that use every vertex survive, with the same weight and root-direction conventions as above. The cost is 2^{n−x+O(1)}, so the same budget applies. The loopless compression can be omitted for X of size 0 or 1.
 
-## 2　一様な層の成功確率と予算
+## 2. Success Probability and Budget for Uniform Sampling Within a Layer
 
-YES の証人 H を一つ固定する。U=V∖I、N=n−i。i>0 なら H−I は合計 N 頂点の i 本の非空な道となる。i=0 なら一つの閉路のまま扱う。U から一様な x 点集合 X を選び、Y=V∖X とする。m(X) は残った道で両端が X に入る辺の総数。c(x,m) を |X|=x, m(X)=m となる選択数とすれば、層の適合確率は厳密に c(x,m)/C(N,x)。表の誤りを含む一試行の成功率はその半分以上となる。
+Fix a witness H for a YES instance. Let U=V∖I and N=n−i. If i>0, then H−I consists of i nonempty paths on a total of N vertices. If i=0, keep the single cycle. Choose a uniformly random x-element subset X of U and let Y=V∖X. Let m(X) be the total number of edges in the remaining paths whose endpoints both lie in X. Let c(x,m) count the choices satisfying |X|=x and m(X)=m. Then the probability of matching the layer is exactly c(x,m)/C(N,x). The success probability of one trial, including evaluation error, is at least half that value.
 
-0≤q≤1 とし、独立に確率 q で各点を X に置いたときの
+For 0≤q≤1, use the following quantity only in the analysis, where each vertex is placed in X independently with probability q.
+
 $$Z_F(q)=\sum_{X\subseteq U} q^{|X|}(1-q)^{N-|X|}\,2^{|X|-m(X)}$$
-を解析にだけ使う。項を (x,m) でまとめる。二項分布の一項 C(N,x)q^x(1−q)^{N−x}≤1 と、層数 K≤(n+1)² から、少なくとも一層で
+
+Group the terms by (x,m). Each binomial probability C(N,x)q^x(1−q)^{N−x} is at most 1, and the number of layers is K≤(n+1)². Thus at least one layer satisfies
+
 $$2^{x-m}c(x,m)/\binom N x\ge Z_F(q)/K.$$
-よって費用を適合確率で割った最良の層の予算は K·2^n/Z_F(q) 以下。実行時の分割は大きさ固定であり、q を乱数生成や実数の最適化に用いる必要はない。
 
-**証人を知らずに打ち切る方法。** 各道長分割 F ごとに、c>0 の層で C(N,x)2^{n−x+m}/c(x,m) の最小を取り、全 F における最大の切上げを B とする。空の I には閉路一つを使う。各道の先頭から前の1ビット・選択点数・内部辺数を持つ整数 DP と道間の畳み込みで c を得る。長さ ≤√n の多重度と長さ >√n の列を列挙すれば候補 F は n^{O(√n)}。表は順に破棄でき、整数は O(n+log n) ビット。B は準指数時間・多項式空間で計算可能。全層のうち 2^{n−x+m}≤B のものを走らせ、一層に ⌈4B/2^{n−x+m}⌉ 回ずつ独立の試行を配る。適合する証人の最良層が必ずその中にある。
+It follows that the minimum, over layers, of the cost divided by the probability of matching the layer is at most K·2^n/Z_F(q). The algorithm samples partitions of fixed size and requires neither q for random sampling nor real-valued optimization.
 
-厳密一様な x 点集合は C(N,x) 個の順位から選ぶ。⌈log₂ C(N,x)⌉ ビットで範囲を外した試行をその場で失敗にすれば最悪ビット時間も多項式で、成功率にさらに高々2の損失。従って一巡の偽陰性 ≤exp(−1)。⌈ln(1/δ)⌉ 巡して一度でも非零なら YES。これで全層の費用、PIT、乱数、停止予算を含み、NO 入力でも時間が有界となる。
+**Stopping without knowing the witness.** For each path-length partition F, minimize C(N,x)2^{n−x+m}/c(x,m) over layers with c>0. Let B be the ceiling of the maximum of these minima over all F. For empty I, use a single cycle. Compute c by an integer dynamic program that scans each path from its first vertex and tracks the previous selection bit, the number of selected vertices, and the number of internal edges, then convolves the counts across paths. Enumerating multiplicities of lengths ≤√n and lists of lengths >√n gives n^{O(√n)} candidate partitions F. The tables can be discarded one at a time, and the integers have O(n+log n) bits. Thus B can be computed in subexponential time and polynomial space. Run every layer with 2^{n−x+m}≤B, allocating ⌈4B/2^{n−x+m}⌉ independent trials to each. The best layer for the witness is among them.
 
-## 3　すべての道長に共通の評価
+To choose an exactly uniform x-element subset, sample a rank from the C(N,x) possibilities. Use ⌈log₂ C(N,x)⌉ bits and count an out-of-range draw as an immediate failure. This keeps the worst-case bit time polynomial and reduces the success probability by at most another factor of 2. Thus the false-negative probability for one round is at most exp(−1). Run ⌈ln(1/δ)⌉ rounds and return YES if any evaluation is nonzero. This accounts for the cost across all layers, polynomial identity testing (PIT), random bits, and the stopping budget, with bounded running time even on NO instances.
 
-c=q(1−q) と置く。j 頂点の道の重み和を G_j とし、X の一頂点に 2q、Y の一頂点に 1−q、XX の一辺に 1/2 を掛ける。この節の G_j は独立検証報告の G_j の 2^j 倍である。直前のビット（Y,X）を状態とすると転送行列の二行は (1−q,2q)、(1−q,q)。トレース1・行列式 −c より
+## 3. Bounds Uniform in the Path Lengths
+
+Set c=q(1−q). Let G_j be the sum of the weights for a path on j vertices, with a factor of 2q for each vertex in X, a factor of 1−q for each vertex in Y, and a factor of 1/2 for each XX edge. The G_j in this section is 2^j times the G_j in the independent verification report. With the previous bit (Y,X) as the state, the two rows of the transfer matrix are (1−q,2q) and (1−q,q). The trace is 1 and the determinant is −c, giving
 
 $$G_0=1,\quad G_1=1+q,\quad G_2=D(q),\qquad G_{j+2}=G_{j+1}+cG_j.$$
 
-L≥1 は L²=L+c を満たす。G₂≤LG₁ を確認するには
-$$(D-LG_1)(D+(L-1)G_1)=-2q^3(1-q)$$
-を展開すればよい。第二因子は正。従って j=1,2 で G_j≥D L^{j−2}、非負の漸化式から全ての j≥1 へ帰納できる。同様に G₀≤2, G₁≤2L から G_j≤2L^j。これは有限長を打ち切らない評価である。各道の選択を独立に合算して積を取れば、i>0 で
+The quantity L≥1 satisfies L²=L+c. To check G₂≤LG₁, expand
+
+$$(D-LG_1)(D+(L-1)G_1)=-2q^3(1-q).$$
+
+The second factor is positive. Hence G_j≥D L^{j−2} for j=1,2, and the recurrence with nonnegative coefficients extends the bound to all j≥1 by induction. Similarly, G₀≤2 and G₁≤2L give G_j≤2L^j. These bounds hold without any cutoff on the path length. Summing independently over the choices on each path and multiplying gives, for i>0,
+
 $$Z_F(q)=\prod_j G_{\ell_j}(q)\ \ge\ D(q)^i L(q)^{n-3i}.$$
-i=0 の閉路は辺を一本落とせば道であり、落とした辺の重みは常に 1 または 1/2。よって道の上下界に対して定数倍で足りる。以上を §2 に入れ q を最適化すると第一分岐を得る。a≥1/3 では X=V∖I に固定する。I に接する閉路辺は常に 2i 本なので m=n−2i と確定し、費用は 2^{i+m}=2^{n−i}。いずれも前処理 2^{o(n)} を吸収する。
 
-**漸近の最悪という言葉の範囲。** 一つの証人に対する「一試行の費用／適合確率」の構造間の最悪を測る。i≤n/3, i>0 では i−1 本の二頂点道と長さ n−3i+2 の道を選ぶ。この配置で Z_F(q)≤2D(q)^{i−1}L(q)^{n−3i+2}。上の下界との比は全 q で有界。i≥n/3 では 3i−n 本の一頂点道、n−2i 本の二頂点道を取ると Z_F=(1+q)^{3i−n}D(q)^{n−2i} で、最大は q=1。いずれも単純閉路上で I の間にこれらの道を置けば実現する。
+For i=0, deleting one edge of the cycle gives a path, and the weight of the deleted edge is always 1 or 1/2. Thus the path bounds apply up to constant factors. Substituting these bounds into §2 and optimizing q gives the first branch. For a≥1/3, fix X=V∖I. Exactly 2i cycle edges are incident with I, so m=n−2i and the cost is 2^{i+m}=2^{n−i}. Both bounds absorb the 2^{o(n)} preprocessing time.
 
-最良の層の指数を逆から評価するには、固定サイズ x での 2^{x−m(X)} の平均を B_x とする。正確な層の利得 2^{x−m}c(x,m)/C(N,x) は B_x 以下。Z_F(q)=Σ_x C(N,x)q^x(1−q)^{N−x}B_x を q∈[0,1] で積分すると、ベータ積分（部分積分の反復）から Σ_x B_x=(N+1)∫Z_F(q)dq。よって最良の層も (N+1)max_q Z_F を超える利得を持たない。上記の配置が指数の精度で下界を達成する。同じ証人・固定層の費用評価についての鋭さで、入力ごとの最速時間を下から抑える主張には使わない。有限の n での順位は別で、a=1/4 の n=96 では三頂点道だけの方が悪く、n=192 では両者の順位が逆転する。独立検証 §3
+**Scope of the asymptotic worst case.** For a single witness, we measure the worst case across structures of the ratio of the cost of one trial to the probability of matching its layer. For i≤n/3 and i>0, take i−1 paths on two vertices and one path of length n−3i+2. For this configuration, Z_F(q)≤2D(q)^{i−1}L(q)^{n−3i+2}. The ratio to the lower bound above is bounded over all q. For i≥n/3, take 3i−n paths on one vertex and n−2i paths on two vertices. Then Z_F=(1+q)^{3i−n}D(q)^{n−2i}, whose maximum is attained at q=1. Both configurations can be realized on a simple cycle by placing these paths between the vertices of I.
 
-## 4　既存の上界との比較
+For the reverse bound on the exponent of the best layer, let B_x be the mean of 2^{x−m(X)} at fixed size x. The exact-layer gain 2^{x−m}c(x,m)/C(N,x) is at most B_x. Integrating Z_F(q)=Σ_x C(N,x)q^x(1−q)^{N−x}B_x over q∈[0,1] and using the beta integral, obtained by repeated integration by parts, gives Σ_x B_x=(N+1)∫Z_F(q)dq. Thus even the best layer has gain at most (N+1)max_q Z_F. The configurations above attain the lower bound to within the stated exponent. This sharpness applies to the cost analysis for a fixed witness and a fixed layer. A lower bound on the fastest running time for each input is outside its scope. The ranking at finite n can differ. For a=1/4 and n=96, the configuration consisting entirely of three-vertex paths is worse, and at n=192 the ranking of the two configurations reverses. Independent Verification §3
 
-比較する指数は min(1−a,E₀)、E₀=log₂(4/(1+√2))。a<1/3 のとき目的関数の q=1 における左からの導関数は負（D′(1)=0、L′(1)=−1）。少し左へ動くと q=1 の値 a を超えるため E(a)<1−a。一般の E₀ との厳密な比較には有理数 q=0.51774 を固定する。a=0.0342 で D(q)^171 L(q)^4487>L(1/2)^5000、さらに D(q)>L(q)^3。従って a を増やすとこの固定 q の利得は増え、0.0342<a<1/3 の全区間で両方の上界を下回る。下端は十分条件で、交点の数値解は約 0.0341614。
+## 4. Comparison with Existing Upper Bounds
 
-| i/n | 混成の指数 | 比較する指数 |
+The exponent used for comparison is min(1−a,E₀), with E₀=log₂(4/(1+√2)). For a<1/3, the left derivative of the objective at q=1 is negative (D′(1)=0 and L′(1)=−1). Moving slightly to the left increases the objective above its value a at q=1, so E(a)<1−a. For a strict comparison with the general bound E₀, fix the rational value q=0.51774. At a=0.0342, D(q)^171 L(q)^4487>L(1/2)^5000, and D(q)>L(q)^3. Thus the gain at this fixed q increases with a, and the exponent is strictly below both upper bounds throughout 0.0342<a<1/3. The lower endpoint gives a sufficient condition. The numerical crossover is approximately 0.0341614.
+
+| i/n | Hybrid exponent | Comparison exponent |
 |---:|---:|---:|
 | 0 | 0.728447 | 0.728447 |
 | 0.10 | 0.726736 | 0.728447 |
@@ -73,13 +81,13 @@ i=0 の閉路は辺を一本落とせば道であり、落とした辺の重み�
 | 0.30 | 0.689226 | 0.700000 |
 | 1/3 | 2/3 | 2/3 |
 
-最大次数 Δ から I を得る場合は、非連結、完全グラフ、奇閉路など直接判定できる例外を処理後、構成的 Brooks 彩色から少なくとも n/Δ 点の色類を得る。必要ならこの色類を ceil(n/Δ) 点に縮める。Björklund–Kamat–Kowalik–Zehavi の Corollary 5.1 の指数は 1−⌊Δ/2⌋⌈Δ/2⌉/(Δ(Δ−1))。一般の上界とこの次数別の式を併せた比較では **Δ=11 および 13〜29** で混成が速い。Δ=6 では混成の底 1.6491 に対し同系は 1.6245、Δ=12 でも 1.6557 に対し 1.6555。Δ=29 の差は指数約 0.0000025。定理の適用範囲「I を与えたグラフ」と、次数だけから保証できる改善の範囲を区別する。[BKKZ Corollary 5.1](https://arxiv.org/pdf/1501.00563#page=20)
+To obtain I from the maximum degree Δ, first handle exceptions that can be decided directly, such as disconnected graphs, complete graphs, and odd cycles. A constructive Brooks coloring then yields a color class of at least n/Δ vertices. If necessary, reduce this color class to ceil(n/Δ) vertices. The exponent in Corollary 5.1 of Björklund–Kamat–Kowalik–Zehavi is 1−⌊Δ/2⌋⌈Δ/2⌉/(Δ(Δ−1)). Comparing the hybrid with the better of the general upper bound and this degree-dependent bound, the hybrid is faster for **Δ=11 and 13–29**. At Δ=6, the hybrid base is 1.6491 and the degree-dependent base is 1.6245. At Δ=12, the respective bases are 1.6557 and 1.6555. At Δ=29, the exponents differ by approximately 0.0000025. The theorem applies to graphs supplied with I, while the degree comparison specifies where the maximum degree alone guarantees an improvement. [BKKZ Corollary 5.1](https://arxiv.org/pdf/1501.00563#page=20)
 
-**追加監査への判断。** 同じ一様試行について、証人が指定する一つの層と PIT の成功率だけで旧下界を上回る。予算 DP が使う層数の同定も別の主張なので、両指摘を採った。監査の34モジュール・358定理宣言の再ビルドは標準3公理に収まった。独立監査
+**Disposition of the additional audit.** For the same uniform trial, the single layer specified by the witness and the PIT success probability already suffice to improve on the previous lower bound. Identifying the number of layers used by the budget DP is a separate claim, so both audit points were incorporated. The audit rebuild of 34 modules and 358 theorem declarations used only the three standard axioms. Independent Audit
 
-## 5　一試行の明示下界（L）
+## 5. An Explicit Lower Bound for One Trial (L)
 
-原グラフを I とその補集合 U の直和として番号付けする。n≥3、N=n−i、M=N−i、C=(N+1)(M+1) とする。YES 入力では i≤N。x を 0,…,N、m を 0,…,M から独立一様に選ぶ。次に U から一様な x 点集合 X を選び、各辺重みを大きさ 2n 以上の標数2の有限体から独立一様に選ぶ。X の番号から根を選び、|X|≤1 では §1 の閉歩道の和に切り替える。この試行が非零を返す確率は $1/(2(M+1))$ 以上である。各 X で証人の正しい m が一つあり、PIT の成功確率が少なくとも 1/2 だからである。監査の Lean 定理は `uniform_trial_trivial` と `hybrid_first_le_trivial`。費用当たりの検出率を表すため、任意の有理数 0≤q≤1 について次の H を置く。
+Index the vertices of the original graph as the disjoint union of I and its complement U. Let n≥3, N=n−i, M=N−i, and C=(N+1)(M+1). For a YES instance, i≤N. Choose x from 0,…,N and m from 0,…,M independently and uniformly. Then choose a uniformly random x-element subset X of U and sample each edge weight independently and uniformly from a finite field of characteristic 2 with at least 2n elements. Use the vertex numbering on X to choose a root, and switch to the closed-walk sum from §1 when |X|≤1. The probability that this trial returns a nonzero value is at least $1/(2(M+1))$. For every X, the witness determines one correct value of m, and PIT succeeds with probability at least 1/2. The Lean theorems from the audit are `uniform_trial_trivial` and `hybrid_first_le_trivial`. To express the detection rate per unit cost, define H for any rational 0≤q≤1 by
 
 $$
  H=\begin{cases}
@@ -89,12 +97,12 @@ $$
 .
 $$
 
-さらに、ある層 (x,m) は固定層での検出確率を指数費用 $2^{n-x+m}$ で割った値が $H/(C2^n)$ 以上である。指数的に小さい量はこの費用当たりの率である。§2 の予算 B の解析は `forest_trial_bound`〔L〕と、DP の c(x,m) が slice の個数に一致すること〔P〕による。一様三段抽出の確率と、§2 の公平ビットによる順位抽出で範囲外を失敗にする実装には、後者の順位抽出の採択率の差がある。上の定理は前者の正確な有限平均である。HH1.hybrid_trial_success
+Furthermore, there is a layer (x,m) for which the detection probability in that fixed layer divided by the exponential cost $2^{n-x+m}$ is at least $H/(C2^n)$. The exponentially small quantity is this rate per unit cost. The analysis of the budget B in §2 uses `forest_trial_bound` [L] and the fact that c(x,m) computed by the DP equals the cardinality of the slice [P]. The probability for the exact three-stage uniform sampling and the probability for the fair-bit rank-sampling implementation in §2 differ by the acceptance probability of the latter's rank draw, which counts out-of-range draws as failures. The theorem above gives the exact finite average for the former. HH1.hybrid_trial_success
 
-固定層 X=U の保証は検出率 1/2、費用 $2^N$。監査の数値照合で、第2式がこれを初めて上回った n は i=round(an) として a=0, 0.1, 0.25, 0.3 の順に 43, 69, 375, 1866 だった。比較は漸近のものである。
+The fixed layer X=U guarantees detection probability 1/2 at cost $2^N$. In the audit's numerical comparison, with i=round(an), the second expression first exceeded this guarantee at n=43, 69, 375, and 1866 for a=0, 0.1, 0.25, and 0.3, respectively. The comparison is asymptotic.
 
-この定理の入力はグラフと独立集合である。証明内で実際の閉路から i 本の道を構成し、任意の X で、道の内部辺の数が元の閉路の X 内辺の数と一致することを示す。i=0 は閉路から1辺を取り除き、戻したとき重みが高々半分まで下がることを使う。項 $1/2$ は有限体での零点率から得られる。道の長さ、閉路、良い層、PIT の成功率はいずれも実行時の追加入力を要しない。道への分解・閉路端点・評価の保証
+The inputs to this theorem are the graph and the independent set. The proof constructs i paths from an actual cycle and shows that, for every X, the number of internal edges of the paths with both endpoints in X equals the number of edges of the original cycle with both endpoints in X. For i=0, the proof removes one edge from the cycle and uses the fact that restoring it can reduce the weight by at most a factor of 2. The factor $1/2$ follows from the bound on the fraction of zeros over the finite field. The path lengths, the cycle, a favorable layer, and the PIT success probability require no additional runtime inputs. Path Decomposition, Cycle Endpoints, and Evaluation Guarantees
 
-**ビット費用と空間（P）。** H4 と同じく公平ビット、ビット配列と添字を数える。体は二元 d 次拡大で、点数が 2n 以上かつ補間次数より多くなる最小の d=O(log n) を選ぶ。乗算と還元は学校法、逆元は二乗反復による冪乗で O(d³) ビット演算。各分割で O(n³) 個までの辺・ダミー・根方向の座標を一度抽出し、同じ分割の全評価で共有する。1マスク・1補間点で、始点・終点・内部歩数の転送と候補前駆点の走査は O(n⁴) 体演算、消去は O(n³)。補間点は O(n²) 個で、係数を読む線形結合の重みは各点について積を逐次展開しても多項式時間・空間で用意できる。従って固定層1試行は $2^{n-x+m}\operatorname{poly}(n)$ ビット時間、作業領域は多項式ビット。小さい X の閉歩道は各マスクで長さ n の転送を使う。Lean の有限和はこの転送を実行するコードではなく、値の仕様である。
+**Bit cost and space (P).** As in H4, count fair bits, bit arrays, and indices. Use a binary extension field of the smallest degree d=O(log n) for which the field has at least 2n elements and more elements than the interpolation degree. Use schoolbook multiplication and reduction, and compute inverses by exponentiation by repeated squaring, in O(d³) bit operations. For each partition, sample up to O(n³) coordinates indexed by edge, dummy label, and direction at the root once, and share them across all evaluations for that partition. For one mask and one interpolation point, the transfers indexed by start vertex, end vertex, and number of internal steps, including the scans over candidate predecessors, take O(n⁴) field operations. Elimination takes O(n³). There are O(n²) interpolation points. The weights of the linear combination that extracts the coefficient can be prepared in polynomial time and space even by expanding the product incrementally for each point. Thus one trial in a fixed layer takes $2^{n-x+m}\operatorname{poly}(n)$ bit time and polynomially many bits of workspace. For small X, the closed-walk computation uses a length-n transfer for each mask. The finite sum in Lean specifies the value of this computation. The transfer itself is implemented separately.
 
-一巡で費用 $T=2^{n-x+m}≤B$ の層に $\lceil4B/T\rceil$ 試行を配ると、その層の費用は指数部分で高々 5B。§2 の整数 DP・道長分割の逐次処理を含めて一巡は $2^{o(n)}+5CB\operatorname{poly}(n)$ ビット時間。各巡で乱数を更新し、前の巡の表を破棄する。偽陰性を δ 以下にする巡数と領域は §2 のとおり。ビット列から実際の評価器までの費用付き実装の検証は残る。
+In one round, allocating $\lceil4B/T\rceil$ trials to a layer of cost $T=2^{n-x+m}≤B$ gives a total cost for that layer of at most 5B in the exponential part. Including the integer DP from §2 and the sequential processing of path-length partitions, one round takes $2^{o(n)}+5CB\operatorname{poly}(n)$ bit time. Use fresh randomness in each round and discard the previous round's tables. The number of rounds and the workspace needed to keep the false-negative probability at most δ are as in §2. Verification of the implementation with cost accounting, from the bit strings through to the actual evaluator, remains open.

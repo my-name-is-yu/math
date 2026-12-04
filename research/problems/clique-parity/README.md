@@ -6,8 +6,8 @@ Compare [Godsil and Rooney](https://arxiv.org/abs/1502.00965) for clique problem
 
 ## Mathematical notes
 
-- [三乗が恒等行列になる巡回表への還元](cube-identity.md)
-- [巡回集合への還元](cyclic.md)
-- [正則な二色表への還元](regular-tables.md)
+- [Reduction to circulant tables whose cube is the identity](cube-identity.md)
+- [Reduction to cyclic sets](cyclic.md)
+- [Reduction to regular two-color tables](regular-tables.md)
 
 Run python3 checks/frobenius_window.py to check the finite cyclic constructions.

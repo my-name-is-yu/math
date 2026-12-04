@@ -1,11 +1,7 @@
-# 三角形の隣接関係から格子を復元する
+# Reconstructing a Lattice from Triangle Adjacency
 
-## 機構3行
+## Procedure for Recovering Directions from Triangles
 
-1. \(H\) の三角形を列挙し、辺を共有するものをつなぐ。辺ごとに二面、頂点ごとに六方向の全域成分を探す。
-2. 一面から共有辺の向こうへ平行四辺形で方向を運ぶ。方向の矛盾を除き、二置換の可換性、推移性および二向きの三角形を入力上で検査する。
-3. 素数位数なら一方が全長の巡回順序になる。その三点型を敷き詰め、全頂点を覆う \(\lceil n/3\rceil\) 色を出力し、\(K_4\) 不在で最適性を確かめる。
-
-**コード**　方向復元と彩色、復元の証明、三点の敷き詰め。汚染の実装と無限族の証明。
-
-**計数器なしの枠**　一般彩色の列挙状態を減らす枝ではなく、必要な三角形だけに対称性があれば座標を作れるという候補。採用根拠は該当入力に対する多項式時間の証明と、全体が剛体でも通ること。以下の測定は実装の動作確認で、一般入力の計数曲線の改善を示すものではない。
+1. Enumerate the triangles of $H$ and join those that share an edge. Find a spanning component with two faces incident to each edge and six directions at each vertex.
+2. Starting from one face, use parallelograms to transport directions across shared edges. Rule out inconsistencies in the recovered directions, and verify on the input that the two permutations commute, that they act transitively, and that triangles of both orientations are present.
+3. If the order is prime, one of the permutations gives a cyclic ordering of all vertices. Tile this ordering with the three-point pattern, output a coloring of all vertices using $\lceil n/3\rceil$ colors, and verify optimality by checking that $K_4$ is absent.

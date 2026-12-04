@@ -1,44 +1,44 @@
-# 法4での行列式表示
+# Determinantal Representations Modulo 4
 
-## 1　何を表示するか
+## 1. What Is Being Represented
 
-$R$ を単位元付き可換環、$X=(x_{ij})$ を独立な $N^2$ 変数とし、$\mathrm{per}_N=\sum_{\sigma\in S_N}\prod_i x_{i,\sigma(i)}$ とする。$H_R(f,m)$ は、ある $m\times m$ 行列 $M$ が存在し、各成分が $c_0+\sum_{ij}c_{ij}x_{ij}$（全係数は $R$）、かつ **$R[X]$ で** $\det M=f$ であることを表す。$dc_R(f)$ はこのような $m$ の最小値、$dc_K(N)=dc_{\mathbb Z/2^K\mathbb Z}(\mathrm{per}_N)$。添字2は法4を表す。従来の上界と障壁の宣言では $U_K(N)=1+K N^{4K-1}$ と書く。
+Let $R$ be a commutative ring with identity, let $X=(x_{ij})$ consist of $N^2$ independent variables, and set $\mathrm{per}_N=\sum_{\sigma\in S_N}\prod_i x_{i,\sigma(i)}$. Write $H_R(f,m)$ if there exists an $m\times m$ matrix $M$ whose entries have the form $c_0+\sum_{ij}c_{ij}x_{ij}$ (with all coefficients in $R$) and for which $\det M=f$ **in $R[X]$**. Let $dc_R(f)$ be the least such $m$, and set $dc_K(N)=dc_{\mathbb Z/2^K\mathbb Z}(\mathrm{per}_N)$. The subscript 2 denotes reduction modulo 4. In the declarations for the earlier upper bound and the barriers, we write $U_K(N)=1+K N^{4K-1}$.
 
-Lean は最小値を導入する代わりに $H_R$ を直接述べる。サイズを大きくするには単位行列を直和すればよい。有限環上では点での評価だけでは定義を満たさない。例えば $2x(x-1)$ は法4の全点で零を取るが、二次係数は2である。generic と HasSize, 10–15行・pad_size, 42行
+Lean states $H_R$ directly without introducing the minimum. Taking the direct sum with an identity matrix increases the size. Over a finite ring, agreement at every point is insufficient for the definition. For example, $2x(x-1)$ vanishes at every point modulo 4, but its quadratic coefficient is 2. `generic` and `HasSize`, lines 10–15, and `pad_size`, line 42
 
-### 主要5定理の定義照合
+### Checking the Definitions of the Five Main Theorems
 
-すべての行で同じ $H_R$ を用いている。入力行列の成分はそれぞれ別の変数であり、表示行列には定数、変数の再利用、任意の係数の一次結合を許す。次数条件から実際に定数項と一次係数で元の多項式を復元する補題がある。係数の符号化は各成分につき $N^2+1$ 個で、定数は `Option.none` に対応する。affine_coefficients, 8行・Param, pencil, encoded, 6–22行
+Every row uses the same predicate $H_R$. Each entry of the input matrix is a distinct variable. The representing matrix may use constants, reuse variables, and take linear combinations with arbitrary coefficients. A lemma shows that the degree condition allows the original polynomial to be recovered from its constant term and linear coefficients. The encoding uses $N^2+1$ coefficients per entry, with `Option.none` indexing the constant term. `affine_coefficients`, line 8, and `Param`, `pencil`, and `encoded`, lines 6–22
 
-| 照合した宣言 | 定義を展開した量化 |
+| Declaration checked | Quantified statement with definitions expanded |
 |---|---|
-| `DCAudit.three_exact` | $H_{\mathbb Z/4}(\mathrm{per}_3,7)\ \land\ \forall m,\ H_{\mathbb Z/4}(\mathrm{per}_3,m)\Rightarrow7\le m$。等号の両側を含む。 |
-| `DCHessian.modFour_quadratic` | $\forall N\ge2,\ \forall m,\ H_{\mathbb Z/4}(\mathrm{per}_N,m)\Rightarrow N+\binom{N-1}{2}\le m$。表示の対称性・正規形・持ち上げ可能性を仮定しない。 |
-| `DCLadder.modFour_upper` | $\forall N,\ H_{\mathbb Z/4}(\mathrm{per}_N,N^3(N^2+2)+1)$。指定サイズで一つの表示が全入力を同時に扱う。 |
-| `IntercyclicDC.affine_all` | 全ての $N,K\ge0$ で、$m\le8\cdot4^K(N+1)^{2K}$ の形式的 affine 表示が存在する。 |
-| `DCBarrier.fixed_precision_upper` | $\forall N,K\ge1,\ \exists m\le U_K(N),\ H_{\mathbb Z/2^K}(\mathrm{per}_N,m)$。$N,K$ を固定してから表示を選ぶ。 |
-| `DCBarrier.fixed_precision_barrier, separator_precision` | 前者の仮定は同じ環・同じ $N$ で全サイズ $m<b$ を排除すること。後者の仮定は全 $m\le U_K(N)$ と各サイズの**全ての整数係数配列**についての消滅。結論は整数の整除性である。 |
+| `DCAudit.three_exact` | $H_{\mathbb Z/4}(\mathrm{per}_3,7)\ \land\ \forall m,\ H_{\mathbb Z/4}(\mathrm{per}_3,m)\Rightarrow7\le m$. This includes both bounds needed for equality. |
+| `DCHessian.modFour_quadratic` | $\forall N\ge2,\ \forall m,\ H_{\mathbb Z/4}(\mathrm{per}_N,m)\Rightarrow N+\binom{N-1}{2}\le m$. This assumes no symmetry, normal form, or liftability of the representation. |
+| `DCLadder.modFour_upper` | $\forall N,\ H_{\mathbb Z/4}(\mathrm{per}_N,N^3(N^2+2)+1)$. A single representation of the specified size works for all inputs simultaneously. |
+| `IntercyclicDC.affine_all` | For every $N,K\ge0$, there exists a formal affine representation of size $m\le8\cdot4^K(N+1)^{2K}$. |
+| `DCBarrier.fixed_precision_upper` | $\forall N,K\ge1,\ \exists m\le U_K(N),\ H_{\mathbb Z/2^K}(\mathrm{per}_N,m)$. The representation is chosen after $N$ and $K$ are fixed. |
+| `DCBarrier.fixed_precision_barrier, separator_precision` | The former assumes that all sizes $m<b$ are ruled out over the same ring and for the same $N$. The latter assumes vanishing for every $m\le U_K(N)$ and **every array of integer coefficients** of each such size. The conclusion is a divisibility statement in the integers. |
 
-**2次での照合。** $M=\bigl(\begin{smallmatrix}a&-b\\c&d\end{smallmatrix}\bigr)$ を代入すると、行列式の $ad,bc$ の係数はともに1で他は0となる。$ad$ の係数1は任意の非自明な係数環で残り、サイズ0または1ではその次数に届かない。この同じ証人と下界を Lean で再読・再検査した。two_witness, two_lower, 21–46行
+**Check in degree two.** Substituting $M=\bigl(\begin{smallmatrix}a&-b\\c&d\end{smallmatrix}\bigr)$ gives a determinant in which $ad$ and $bc$ both have coefficient 1 and all other coefficients are 0. The coefficient 1 of $ad$ remains nonzero over any nontrivial coefficient ring, and a determinant of size 0 or 1 cannot have that degree. We reread and rechecked this same witness and lower bound in Lean. `two_witness` and `two_lower`, lines 21–46
 
-## 2　無条件の定理と証明の読み方
+## 2. Unconditional Theorems and Their Proofs
 
-各行の「Lean」は標準の公理の下での定理を表す。外部論文との対応は第5節で扱う。
+In each row, “Lean” indicates a theorem proved under the standard axioms. Section 5 discusses the correspondence with external papers.
 
-| 環・仮定と結論 | 証明の仕組み・宣言 |
+| Ring, hypotheses, and conclusion | Proof method and declarations |
 |---|---|
-| $K\ge1$ で $dc_K(2)=2$。Lean | 上の符号を変えた2次行列と次数の下界を合わせる。ModFourDC.two_exact, 42行 |
-| $dc_2(3)=7$。Lean | 7行の整数表示を還元する。逆向きには法4での局所的な係数比較で法2還元の原点の出力余階数を高々1にし、正規形と有界階数部分空間の次元評価を適用する。DCAudit.three_exact, 19行・ModFourDC.seven_witness, 84行 |
-| $11\le dc_2(4)\le15$。両端とも Lean | 下端は二元体の階数1の基点で係数を比較する。上端は4列から未使用の列を一つ選ぶ4段の経路和。内部14状態を単位上三角ブロックに置き、終端と始端を合わせた15行の行列式にする。任意の非自明な可換環で、一般行列の形式多項式が全次数1以下の成分によって表示される。整数、法4、法8が含まれる。DCLadder.four_unconditional・GrenetFour.pencil_det・GrenetFour.fifteen_witness |
-| $N\ge3$ で $2N+1\le dc_2(N)$。Lean | $3\times3$ の変数ブロックと単位ブロックに制限して3次の局所正則性を得る。その点に平行移動した表現に次元評価を適用する。DCLadder.modFour_lower, 45行 |
-| $N\ge2$ で $N+\binom{N-1}{2}\le dc_2(N)$。Lean | 滑らかな矢型の零点で表示側の偏極は幅 $2m$ を経由する。入力側は同じ制限行列に $2N$ 個の単元と $(N-1)(N-2)$ 個の2倍の単元を持ち、それぞれが幅1を消費する。相異なる重みを取る係数拡大は証明内で構成する。DCHessian.modFour_quadratic, 9行・段ごとの証明 |
-| $N>0$ で $dc_2(N)\le (N+1)((32+16\lfloor\log_2 N\rfloor)N^2+4N+4)+1$。Lean | 二進分割の深さを $1+\lfloor\log_2 N\rfloor$ に取る。次の行には以前の別構成も記す。DCExp.modFour_cubic_log |
-| 全 $N$ で $dc_2(N)\le N^5+2N^3+1$。Lean | Bird の行列式計算に反転対を一組記録する状態を加える。法4では一次の反転補正までで足り、層状の線形遷移を境界行と列の付いた一つの affine 行列式にする。DCLadder.modFour_upper, 11行 |
-| $dc_K(N)\le 8\cdot4^K(N+1)^{2K}$。Lean | 行ごとの反転数の偶奇を先頭の印で展開する。最後の2ビットを制限付き Jacobi の式でまとめて読み、それ以外の各段では行と行き先のみを選ぶ。IntercyclicDC.affine_all |
-| $N,K\ge1$ で $dc_K(N)\le U_K(N)$。Lean | $t<K$ 個の反転対を固定する。端点の行とその行き先を指定した符号付き和は、不要な成分を零にした行列式。枝数は $KN^{4(K-1)}$ 以下。枝を並列に扱う Bird の構成が $1+N^3\cdot\text{枝数}$ 行を使う。DCBarrier.representation, 42行・DCBarrier.fixed_precision_upper, 43行 |
-| 固定精度での排除の上限。$N,K\ge1$ で $\forall m<b,\ \neg H_{R_K}(\mathrm{per}_N,m)$ なら $b\le U_K(N)$。Lean | 直前の上界の証人を排除できないため。法4では専用の上界に入れ替えられる。標数0の論証の途中で法2を使うだけではこの仮定を満たさない。DCBarrier.fixed_precision_barrier, four_barrier, 70–79行 |
-| 整数の分離多項式の障壁。$N,K\ge1$、整数係数多項式 $P$ の引数を任意に指定した単項式係数とする。全 $m\le U_K(N)$ の全整数 affine 行列の行列式で $P$ が零なら、$2^K\mid P(\mathrm{per}_N)$。Lean | ある一つのサイズで法 $2^K$ 表示があり、そのサイズで整数上の消滅があれば十分。係数を整数に持ち上げ、行列式の係数抽出と $P$ の評価を還元写像に通す。$P$ の次数・回路サイズに制限はない。整数として $P(\mathrm{per}_N)=0$ という結論は含まない。DCBarrier.obstruction, separator_divisible, separator_precision, 10–43行 |
-| 固定 $N,m$ で、各精度でサイズ $m$ の表示が存在することと、$\mathbb Z_2$ 上でサイズ $m$ の表示が存在することは同値。Lean | 各精度の解集合は有限で、整合性を先に仮定しなくても逆極限に解を取れる。各成分の係数を2進整数にし、全ての形式係数を比較する。Lean の $\forall K$ は、条件が自動的な法1も含む。DCBarrier.all_precisions_iff, 67行 |
-| 3次の特定の8行表示は、どの affine な係数補正でも法8へ持ち上がらない。Lean | 整数上の誤差は $-4x_{21}x_{22}$（1始まり）。法8で任意の補正 $4H$ を加えても、二変数の断面上の誤差を全て消せない。一方7行の整数表示は全精度で使える。ModEightFixedPencil.fixed_det, 27行・fixed_mod_four, no_polynomial_correction, 124・142行 |
+| For $K\ge1$, $dc_K(2)=2$. Lean | Combine the sign-adjusted $2\times2$ matrix above with the degree lower bound. `ModFourDC.two_exact`, line 42 |
+| $dc_2(3)=7$. Lean | Reduce the size-7 integer representation modulo 4. For the lower bound, compare local coefficients modulo 4 to show that the representing matrix at the origin has corank at most 1 after reduction modulo 2. Then apply a normal form and a dimension bound for spaces of matrices of bounded rank. `DCAudit.three_exact`, line 19, and `ModFourDC.seven_witness`, line 84 |
+| $11\le dc_2(4)\le15$. Both bounds are proved in Lean. | The lower bound follows by comparing coefficients at a rank-one base point over the two-element field. The upper bound uses a four-stage path sum that selects one unused column at each stage from the four columns. Place the 14 internal states in a unit upper triangular block and identify the terminal and initial states to obtain a determinant of size 15. Over any nontrivial commutative ring, this represents the formal polynomial of the generic matrix using entries of total degree at most 1. This includes the integers and the rings modulo 4 and modulo 8. `DCLadder.four_unconditional`, `GrenetFour.pencil_det`, and `GrenetFour.fifteen_witness` |
+| For $N\ge3$, $2N+1\le dc_2(N)$. Lean | Restrict the input to a $3\times3$ variable block and an identity block to obtain local regularity from the degree-three case. Translate the representation to that point and apply the dimension bound. `DCLadder.modFour_lower`, line 45 |
+| For $N\ge2$, $N+\binom{N-1}{2}\le dc_2(N)$. Lean | At a smooth arrowhead-shaped zero, the polarization of the representation factors through a module of rank $2m$. On the input side, the same restricted matrix has $2N$ unit entries and $(N-1)(N-2)$ entries equal to twice a unit, each requiring one dimension in the factorization. The proof constructs the coefficient extension used to obtain distinct weights. `DCHessian.modFour_quadratic`, line 9, and the step-by-step proof |
+| For $N>0$, $dc_2(N)\le (N+1)((32+16\lfloor\log_2 N\rfloor)N^2+4N+4)+1$. Lean | Use a binary splitting depth of $1+\lfloor\log_2 N\rfloor$. The next row gives an earlier construction. `DCExp.modFour_cubic_log` |
+| For every $N$, $dc_2(N)\le N^5+2N^3+1$. Lean | Augment Bird’s determinant computation with states that record one inversion pair. Modulo 4, the first-order inversion correction suffices. Encode the layered linear transitions in a single affine determinant with a boundary row and column. `DCLadder.modFour_upper`, line 11 |
+| $dc_K(N)\le 8\cdot4^K(N+1)^{2K}$. Lean | Expand the parity of the inversion count in each row using the first mark. Read the final two bits together using a restricted Jacobi identity. At each other stage, choose only the row and its destination. `IntercyclicDC.affine_all` |
+| For $N,K\ge1$, $dc_K(N)\le U_K(N)$. Lean | Fix $t<K$ inversion pairs. The signed sum with the endpoint rows and their destinations prescribed is the determinant of a matrix with the disallowed entries set to zero. There are at most $KN^{4(K-1)}$ branches. Bird’s construction handles the branches in parallel and uses $1+N^3\cdot\text{number of branches}$ rows. `DCBarrier.representation`, line 42, and `DCBarrier.fixed_precision_upper`, line 43 |
+| Limit on exclusion at fixed precision. For $N,K\ge1$, if $\forall m<b,\ \neg H_{R_K}(\mathrm{per}_N,m)$, then $b\le U_K(N)$. Lean | The witness for the preceding upper bound cannot be ruled out. Modulo 4, the corresponding specialized upper bound can be used in its place. Using reduction modulo 2 at an intermediate step of a characteristic-zero argument does not by itself satisfy the hypothesis. `DCBarrier.fixed_precision_barrier` and `four_barrier`, lines 70–79 |
+| Barrier for integer separating polynomials. Let $N,K\ge1$, and let the arguments of an integer-coefficient polynomial $P$ be any specified monomial coefficients. If $P$ vanishes on the determinants of all integer affine matrices of every size $m\le U_K(N)$, then $2^K\mid P(\mathrm{per}_N)$. Lean | A representation modulo $2^K$ exists at one size, and vanishing over the integers at that size suffices. Lift the coefficients to the integers and use the fact that extracting determinant coefficients and evaluating $P$ commute with reduction. There is no restriction on the degree or circuit size of $P$. The conclusion does not assert that $P(\mathrm{per}_N)=0$ over the integers. `DCBarrier.obstruction`, `separator_divisible`, and `separator_precision`, lines 10–43 |
+| For fixed $N,m$, the existence of a size-$m$ representation at every precision is equivalent to the existence of a size-$m$ representation over $\mathbb Z_2$. Lean | The solution set at each precision is finite, so a solution can be obtained in the inverse limit without assuming compatibility in advance. Take the coefficients of each entry to be $2$-adic integers and compare all formal coefficients. Lean’s $\forall K$ includes reduction modulo 1, where the condition is automatic. `DCBarrier.all_precisions_iff`, line 67 |
+| A particular size-8 representation of the degree-three permanent cannot be lifted modulo 8 by any affine coefficient correction. Lean | The error over the integers is $-4x_{21}x_{22}$ (with one-based indexing). Adding any correction $4H$ modulo 8 cannot cancel the entire error on a two-variable slice. The size-7 integer representation works at every precision. `ModEightFixedPencil.fixed_det`, line 27, `fixed_mod_four`, line 124, and `no_polynomial_correction`, line 142 |
 
-ここで $R_K=\mathbb Z/2^K\mathbb Z$。複素数上でサイズ $m$ の表示が排除されれば、固定 $N,m$ である有限精度でも排除される。さらに $N,K\ge1$、$m\ge U_K(N)$ ならその精度は $K$ より大きく取れる。証明は2進表示の有限個の係数を標数0で特殊化し、逆極限の同値、サイズの拡張、精度の単調性を用いる。DCBarrier.complex_failure_detected, detected_above, 35・56行
+Here $R_K=\mathbb Z/2^K\mathbb Z$. If a representation of size $m$ is ruled out over the complex numbers, then for fixed $N,m$ it is also ruled out at some finite precision. Moreover, if $N,K\ge1$ and $m\ge U_K(N)$, that precision can be chosen greater than $K$. The proof specializes the finitely many coefficients of a $2$-adic representation in characteristic zero and uses the inverse-limit equivalence, padding to larger sizes, and monotonicity in precision. `DCBarrier.complex_failure_detected`, line 35, and `detected_above`, line 56

@@ -1,25 +1,25 @@
-# 同じハミルトン係数を保つ根の混合と h
+# Mixtures of Roots Preserving the Hamiltonian Coefficient and Their h Values
 
-**定理（文章証明・独立点検）。** 任意の b≥1、n=4b に対して、強連結な二値有向グラフで次が同時に成り立つ。ハミルトン閉路は一本であり、どの根 r の式 fᵣ も標準二値立方体でちょうど一点に台を持つ。それでも ∑λᵣ=1 の全ての根の混合 fλ について h は n−4 または n で、最小値は n−4 である。混合係数は定数体を任意に拡げてよい。さらに平方変数の有理関数体 L の係数を許しても、スピノルとしての h の下界は残る。
+**Theorem (written proof and independent verification).** For every b≥1 with n=4b, there is a strongly connected binary directed graph with the following properties. It has exactly one Hamiltonian cycle, and for every root r, the expression fᵣ is supported at exactly one point of the standard Boolean cube. Yet for every root mixture fλ with ∑λᵣ=1, the value of h is either n−4 or n, and its minimum is n−4. The mixture coefficients may be taken in an arbitrary extension of the constant field. The lower bound on h for the spinor still holds when coefficients are allowed in the rational function field L in the squared variables.
 
-**構成。** 一ブロックにポート0と私有頂点1,2,3を置く。私有頂点は有向三角形を作り、各頂点から同じブロックの0にも弧がある。0からは次のブロックの1への弧だけを置き、最後のブロックを最初につなぐ。各頂点の出弧を一本選ぶ。根 r の式 fᵣ に現れるのは、選んだ弧がただ一つの閉路を持ち、そこに r が入る選び方である。各弧の重みは行先の変数である。全頂点を通るには各ブロックで1→2→3→0が必要十分。
+**Construction.** Each block consists of a port 0 and three private vertices 1, 2, and 3. The private vertices form a directed triangle, and each has an arc to port 0 of the same block. The only outgoing arc from port 0 goes to vertex 1 of the next block, with the last block linked to the first. Choose one outgoing arc at each vertex. The expression fᵣ for root r includes precisely those choices for which the selected arcs have exactly one cycle and that cycle contains r. The weight of each arc is the variable of its destination. A cycle visits every vertex if and only if it follows 1→2→3→0 in every block.
 
-p=x₀ として、各ブロックの基本因子を
+Writing p=x₀, we express the basic factor of each block as
 $$
  B=x_1 F,\qquad F=\prod_{i=1}^3(p+x_{i+1})+\prod_{i=1}^3x_{i+1}
 $$
-と書く。添字4は1と読む。全ポートの出弧が強制され、その行先の因子が各ブロックに x₁ を一つずつ与える。根を含まないブロックでは、私有三角形で三辺全部を選ぶことだけが禁止され、F が残る。ポートを根にした場合は全ブロックで同じ条件。私有頂点 l を根にした場合、根ブロックでは、頂点1から l に着くまでの三角形の辺が強制される。その後はどちらの出弧も取れる。三角形を一周した場合も根を含む唯一の閉路になる。従ってこのブロックだけ B を
+where index 4 is read as 1. The outgoing arc at every port is forced, and its destination contributes one factor x₁ to each block. In a block that does not contain the root, the only forbidden choice is to select all three edges of the private triangle, leaving F. When the root is a port, the same condition applies in every block. When the root is a private vertex l, the edges of the triangle from vertex 1 up to l are forced in the root block. After reaching l, either outgoing arc may be chosen at each remaining vertex. If the whole triangle is selected, it is still the unique cycle and contains the root. Thus in this block alone we replace B with
 $$
  B_l=x_1\prod_{i<l} x_{i+1}\prod_{i\ge l}(p+x_{i+1})
 $$
-に替える。立方体で B が非零なのは全て1の点。Bₗ では p=0 かつ全私有座標1の点である。両者の最高平方自由係数は1。
+On the Boolean cube, B is nonzero exactly at the all-ones point. Bₗ is nonzero exactly at the point where p=0 and all private coordinates equal 1. In both cases, the coefficient of the highest-degree square-free monomial is 1.
 
-**h の計算。** 穴の集合による外積係数表示で、B は四モードの非純状態 T。実際、偶指数だけの定数欄は p²x₁²、四つの穴を持たない欄は1で、二次欄の Pfaffian は0（同じ二つの項が消える）。従って純スピノルの四次等式が破れ、四モードなので h=4。対称行列式の判定。Bₗ は独立な四つの一次形式の積なので h=0 である。
+**Computation of h.** In the exterior-algebra coefficient representation indexed by sets of holes, B is an impure four-mode state T. Indeed, the constant slot, containing only even exponents, is p²x₁², the slot with no holes is 1, and the Pfaffian of the quadratic coefficients is 0 because two identical terms cancel. Thus the degree-four pure-spinor identity fails, and since the state has four modes, h=4. Symmetric determinant criterion. Since Bₗ is a product of four independent linear forms, it has h=0.
 
-標準の積状態を T₁⊗⋯⊗T_b と書く。任意の正規化した混合は、この積に Σⱼ Dⱼ⊗(他の全ての T) を加えた状態になる。Dⱼ はブロック j の Bₗ−B の線形結合なので、穴のない欄は0。従って非零の Dⱼ は Tⱼ から線形独立。状態は各ブロックごとに偶パリティのため、一次の Clifford 作用がどのブロックに作用したかは、出力で奇となるブロックから一意に分かる。消滅空間は局所消滅空間の直和である。
+Write the standard product state as T₁⊗⋯⊗T_b. Any normalized mixture is obtained by adding Σⱼ Dⱼ⊗(all other T factors) to this product. Since Dⱼ is a linear combination of the differences Bₗ−B in block j, its no-hole coefficient is 0. Hence every nonzero Dⱼ is linearly independent of Tⱼ. The state has even parity in every block, so the block on which a degree-one Clifford operator acted is uniquely determined by the block that has odd parity in the output. The annihilator is the direct sum of the local annihilators.
 
-j の外に非零 Dₖ があるとき、ブロック k で Tₖ を消し Dₖ に1を返す線形汎関数を取る。この補助手順に純性条件は要らない。出力の j ブロックは Tⱼ なので、そこで元の状態を消していた一次作用は Tⱼ も消す。Tⱼ の消滅空間は零。従って非零 D が二つ以上なら h=n。零個でも h=n。一個だけならその四モード因子の h は0か4であり、全体は n−4 か n。私有根ひとつを選べば n−4 を達成する。
+If there is a nonzero Dₖ outside block j, choose a linear functional on block k that vanishes on Tₖ and takes the value 1 on Dₖ. This auxiliary step requires no purity condition. The jth block of the resulting state is Tⱼ, so any degree-one operator acting on block j that annihilated the original state must also annihilate Tⱼ. The annihilator of Tⱼ is zero. Thus h=n if at least two of the Dⱼ are nonzero. The same holds if all of them are zero. If exactly one is nonzero, the corresponding four-mode factor has h equal to 0 or 4, so the full state has h equal to n−4 or n. Choosing a single private root attains n−4.
 
-**検算。** b=1,2,3 の全根で、上の積表示を元の行列木小行列式から独立に検算した。全二値混合のうち係数和1のものは順に8、128、2048個。h=n−4 を達成した混合数は6、24、72個で、残りは全て h=n。一般体の結果は上の線形独立性の証明による。照合
+**Verification.** For every root with b=1,2,3, we independently checked the product representation above against the original matrix-tree minors. The numbers of binary mixtures whose coefficients sum to 1 were 8, 128, and 2048, respectively. Of these mixtures, 6, 24, and 72, respectively, attained h=n−4, and all the others had h=n. The result over a general field follows from the linear-independence argument above. Cross-check
 
-**原理。** 根を替えて変更できるのは一度に一ブロックの因子だけ。これらを足しても、別のブロックの寄与を選ぶ線形汎関数が元の例外方向を検出する。**壁。** 全ての正規化した根の混合を許しても、消せる例外方向は高々4本である。**移る条件。** 固定パリティの直積と一因子だけを替えた状態の和で、各変化が基本因子と独立である場合。**限界。** このグラフでは解も一つで数え方は容易である。下界は h を使う表示についてのもの。全ての算法への時間下界にはならない。
+**Principle.** Changing the root can change the factor in only one block at a time. When the resulting states are added, a linear functional that selects the contribution from another block detects the original exceptional directions. **Barrier.** Even allowing all normalized root mixtures, at most four exceptional directions can be eliminated. **Conditions for transfer.** The argument applies to a sum of a product state of fixed parity in each factor and states in which just one factor has been changed, provided each change is linearly independent of the corresponding base factor. **Limitations.** This graph has only one solution, and counting solutions is easy. The lower bound concerns representations that use h. It does not give a time lower bound for all algorithms.

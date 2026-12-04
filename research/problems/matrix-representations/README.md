@@ -8,11 +8,11 @@ The size bound is [modFour_quadratic](../proofs/Core/DCHessianLower.lean). In si
 
 ## Mathematical notes
 
-- [符号と悪い巡回の層展開](cycle-layers.md)
-- [法4での行列式表示](mod-four.md)
-- [例外行対を持つ重み](pfaffians.md)
+- [Expanding by signs and bad cycles](cycle-layers.md)
+- [Determinantal representations modulo four](mod-four.md)
+- [Weights with exceptional pairs of rows](pfaffians.md)
 
-- [法4における成分マスクの枚数](mask-counts.md)
+- [The number of entrywise masks modulo four](mask-counts.md)
 
 ## Verification
 

@@ -6,11 +6,14 @@ Compare [Björklund, Husfeldt and Lyckberg](https://portal.research.lu.se/en/pub
 
 ## Mathematical notes
 
-- [Hafnian の整数計数](hafnian.md)
-- [一問で分配関数を読む](one-query.md)
-- [Permanent の層展開と幅](permanent.md)
+- [Computing the integer hafnian modulo a power of two](hafnian.md)
+- [Recovering a partition function with one query](one-query.md)
+- [Layer expansions and width for the permanent](permanent.md)
 
-- [多項式行列の全係数の計算](polynomial-input.md)
+- [Computing all coefficients for polynomial matrices](polynomial-input.md)
+- [Expanding permutation signs over partial matchings](matching-sign.md)
+- [Moment degree for bits of inversion statistics](comparison-moments.md)
+- [The correction modulo eight and two four-point patterns](four-point-residue.md)
 
 ## Verification
 

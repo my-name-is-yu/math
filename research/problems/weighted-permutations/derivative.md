@@ -1,63 +1,67 @@
-# 重みの一次微分
+# First Derivatives of the Weight
 
-## 一枚の二値盤と二つの符号
+## One Binary Board and Two Signs
 
-$J$ を全1行列とする。$n\ge2$ とし、二点 $i,j$ は上半分にある相異なるラベルとする。不動点を長さ1の巡回として数え、$W_s(A)=\sum_p\operatorname{sgn}(p)s(p)\prod_r A_{r,p(r)}$ と置く。
+Let $J$ be the all-ones matrix. Let $n\ge2$, and let $i,j$ be distinct labels in the upper half. Count fixed points as cycles of length 1, and define $W_s(A)=\sum_p\operatorname{sgn}(p)s(p)\prod_r A_{r,p(r)}$.
 
 $$B(A)=\begin{pmatrix}0&A\\J&0\end{pmatrix},\qquad
 W_{\rm cyc}(B(A))=(n-2)!\operatorname{per}(A),\qquad
 W_{[i\sim j]}(B(A))=-(n-2)!\operatorname{per}(A).$$
 
-1. 上半分から下半分への置換を σ、戻りを τ とする。上半分への帰還置換は ρ=τσ。下半分の重みは常に1。σ を固定して τ を動かすと ρ は全置換を一度ずつ取る。
-2. 盤の巡回は ρ の巡回の長さを2倍にしたもの。上半分の二点の同巡回関係も保存される。盤の符号は $(-1)^n\operatorname{sgn}(ρ)$。従って帰還置換の統計量 f なら、盤の値は $(-1)^n\operatorname{per}(A)\sum_ρ\operatorname{sgn}(ρ)f(ρ)$ である。
-3. 巡回数には下降階乗 $\sum_ρ\operatorname{sgn}(ρ)x^{\mathrm{cyc}(ρ)}=\prod_{h=0}^{n-1}(x-h)$ を1で微分する。単純零点の微分は $(-1)^{n-2}(n-2)!$。同巡回には互換を掛ける。同じ巡回なら個数が1増え、別なら1減る。全置換の符号和は0、互換で符号が反転するので、同巡回の符号和は巡回数の符号和の負である。
+1. Let $\sigma$ be the permutation from the upper half to the lower half and $\tau$ the permutation back. The return permutation on the upper half is $\rho=\tau\sigma$. The weights in the lower half are always 1. For fixed $\sigma$, as $\tau$ varies, $\rho$ ranges over all permutations exactly once.
+2. The cycles on the board are obtained by doubling the lengths of the cycles of $\rho$. Whether two labels in the upper half lie in the same cycle is also preserved. The sign of the board permutation is $(-1)^n\operatorname{sgn}(\rho)$. Thus, for a statistic $f$ of the return permutation, the value on the board is $(-1)^n\operatorname{per}(A)\sum_\rho\operatorname{sgn}(\rho)f(\rho)$.
+3. For the cycle count, differentiate the falling factorial $\sum_\rho\operatorname{sgn}(\rho)x^{\mathrm{cyc}(\rho)}=\prod_{h=0}^{n-1}(x-h)$ at 1. Its derivative at this simple root is $(-1)^{n-2}(n-2)!$. For the same-cycle statistic, multiply by the transposition of the two labels. The cycle count increases by 1 if the labels are in the same cycle and decreases by 1 if they are in different cycles. The sum of the signs over all permutations is 0, and multiplication by the transposition reverses the sign. Hence the signed sum of the same-cycle indicator is the negative of the signed sum of the cycle count.
 
-恒等式は任意の可換環、回収は階乗を正確に割れる標数0で使う。入力が二値なら B も二値で、次数は 2n。符号つき出力について #P 困難と述べる。難しさは有限精度にそのまま移らない。例えば法2では cyc ≡ n+inv、偶長巡回数 ≡ inv なので、この二つの一次モーメントは法2では易しい。
+The identities hold over any commutative ring. Recovery uses characteristic zero and requires exact division by the factorial. If the input is binary, then $B$ is also binary and has order $2n$. The #P-hardness claim concerns signed outputs. The hardness does not carry over directly to finite precision. For example, modulo 2, $\mathrm{cyc}\equiv n+\mathrm{inv}$ and the number of even-length cycles is congruent to $\mathrm{inv}$, so these two first moments are easy to compute modulo 2.
 
-本報告の符号は重みを sgn·cyc とする規約による。二つの統計量が同じ盤で正負の同一値を返すこと、接平面の分類に使えることを区別して記録する。
+The signs in this report follow the convention that the weight is $\operatorname{sgn}\cdot\mathrm{cyc}$. The two statistics give values of equal magnitude and opposite sign on the same board. This identity and its use in classifying the tangent plane are separate observations.
 
-### 接平面、一般の可逆入力
+### The Tangent Plane and General Invertible Inputs
 
-$(q,α)=(-e^{uε},e^{vε})$ の ε の一次係数は $uW_{\rm inv}+vW_{\rm cyc}$。$v=0$ では反転の一次層を評価する。$v\ne0$ では B 上で $uW_{\rm inv}(B)$ を差し引き、$v(n-2)!$ で割る。もう一つの行列式点でも同時符号反転により全体に $(-1)^n$ が掛かるだけである。反転数方向には一次層の公式の二方向区間分割と余階数2までの列修復を使える。体上で通常の許容行列積指数 ω>2 を使って $O(N^ω)$ 環演算。多項式時間という分類には、補小行列式の直接列挙でも十分である。一次層の公式
+The coefficient of $\varepsilon$ in $(q,\alpha)=(-e^{u\varepsilon},e^{v\varepsilon})$ is $uW_{\rm inv}+vW_{\rm cyc}$. For $v=0$, evaluate the first-order inversion term. For $v\ne0$, subtract $uW_{\rm inv}(B)$ from the value on $B$ and divide by $v(n-2)!$. At the other determinant point, reversing both signs simply multiplies the entire expression by $(-1)^n$. In the inversion direction, one can use the two-direction interval partition from the first-order formula and column repair for corank at most 2. Over a field, using a standard admissible matrix multiplication exponent $\omega>2$ takes $O(N^\omega)$ ring operations. Direct enumeration of complementary minors suffices to establish polynomial time. First-order formula
 
-二値還元の盤は特異だが、可逆な整数行列上だけで $W_s/\det$ を計算できても、s=cyc、同巡回の両方が一般の permanent を与える。$N=2n$ 次の $B+tI$ で次数 N 以下の $W_s$ を補間する。det はモニック N 次なので、2N+1 個の相異なる非負整数 t のうち少なくとも N+1 個では可逆。そこで比に det を掛け、t=0 を復元する。これは可逆**整数**入力への Turing 還元である。
+Although the board in the binary reduction is singular, computing $W_s/\det$ only on invertible integer matrices suffices to recover the general permanent for both $s=\mathrm{cyc}$ and the same-cycle indicator. Interpolate $W_s$ on $B+tI$, a matrix of order $N=2n$. As a polynomial in $t$, $W_s$ has degree at most $N$. The determinant is monic of degree $N$, so at least $N+1$ of any $2N+1$ distinct nonnegative integer values of $t$ give invertible matrices. At those points, multiply the ratio by the determinant and recover the value at $t=0$. This is a Turing reduction to invertible **integer** inputs.
 
-## 印を付けた巡回、二点、逆行列
+## Marked Cycles, Two Labels, and the Inverse Matrix
 
-$H(S)$ は S 上の一巡回置換の単項式和（単点なら対角成分）、$A[T]$ は主小行列とする。恒等式は任意の入力で成り立つ。
+Let $H(S)$ be the sum of the monomials associated with permutations of $S$ consisting of a single cycle. For a singleton, it is the corresponding diagonal entry. Let $A[T]$ denote the principal submatrix on $T$. The identity holds for arbitrary inputs.
 
 $$W_{\rm cyc}(A)=\sum_{\emptyset\ne S\subseteq[N]}
  (-1)^{|S|-1} H(S)\det A[S^c].$$
 
-$W_{[i\sim j]}$ は同じ和を $S\supseteq\{i,j\}$ に制限すればよい。各項で印を付ける巡回は二点が同じ巡回のときに限り一意である。可逆なら Jacobi の主小行列式の式により、比 $W_{\rm cyc}/\det A$ では $\det A[S^c]$ が $\det(A^{-1}[S])$ に置き換わる。これは一般には指数個の項を持つ。
+For $W_{[i\sim j]}$, restrict the same sum to $S\supseteq\{i,j\}$. A permutation has a unique cycle to mark exactly when the two labels lie in the same cycle. If $A$ is invertible, Jacobi's identity for principal minors replaces $\det A[S^c]$ by $\det(A^{-1}[S])$ in the expression for the ratio $W_{\rm cyc}/\det A$. In general, this expression has exponentially many terms.
 
-$F=\det(I-XA),\ X=\operatorname{diag}(x_i)$ とすると、
+For $F=\det(I-XA)$ with $X=\operatorname{diag}(x_i)$, we have
+
 $$W_{\rm cyc}(A)=(-1)^N[x_1\cdots x_N]F\log F.$$
-符号は $[x_1\cdots x_N]F^j=\sum_σ(-j)^{\mathrm{cyc}(σ)}W_A(σ)$（ここで $W_A(σ)=\prod_i a_{i,σ(i)}$）を j=1 で微分すると決まる。特に α-permanent の α=−1 での通常微分は $(-1)^{N+1} W_{\rm cyc}$ である。
 
-二点の同巡回指示関数の和だけで cyc を表すという推論には注意が要る。3点で定数と三つの指示子による一次式を仮定すると、恒等置換で定数3、各互換で三つの係数が全て−1となり、3巡回では0を予測する。正しくは1である。一方、入力を変えれば次の関係がある。$A^{ij}$ は行 i,j を交換した行列。
+The sign follows by differentiating $[x_1\cdots x_N]F^j=\sum_\sigma(-j)^{\mathrm{cyc}(\sigma)}W_A(\sigma)$ at $j=1$, where $W_A(\sigma)=\prod_i a_{i,\sigma(i)}$. In particular, the ordinary derivative of the $\alpha$-permanent at $\alpha=-1$ is $(-1)^{N+1}W_{\rm cyc}$.
+
+An affine combination of the pairwise same-cycle indicators cannot in general represent $\mathrm{cyc}$. For three labels, suppose such an expression consists of a constant and three indicator terms. The identity permutation forces the constant to be 3, and the three transpositions force all three coefficients to be $-1$. The expression then predicts 0 for a 3-cycle, whose cycle count is 1. Varying the input gives the following relation. Let $A^{ij}$ be the matrix obtained by swapping rows $i$ and $j$ of $A$.
 
 $$2W_{[i\sim j]}(A)=\det A-W_{\rm cyc}(A)-W_{\rm cyc}(A^{ij}).$$
 
-符号つきの巡回数の変化を使うと、同巡回の一次変形を巡回数の2回の評価でも回収できる。
+The signed change in the cycle count thus also allows the first-order same-cycle deformation to be recovered from two evaluations of the cycle-count term.
 
-### 二点を除くと DAG になる場合
+### When Deleting Two Vertices Leaves a DAG
 
-残る頂点で自己ループを取り除いた後にトポロジカル順があると仮定する。二点を 1,2 とし、1→2 と 2→1 の二つの道を同時に伸ばす。初期の末尾は $(1,2)$。内部頂点 v ごとに、(a) 未使用でループの重み $a_{vv}$ を掛ける、(b) 道1の末尾 r を v にして $-a_{rv}$ を掛ける、(c) 道2でも同じ操作をする。最後に末尾 $(r,s)$ から $-a_{r2}a_{s1}$ を掛けて閉じる。内部頂点は一度しか処理しないので道は互いに素。内部だけの非自明な巡回はなく、選ばなかった頂点は全て自己ループになる。全体符号は「使用した内部頂点数+1」の偶奇。状態 $O(N^2)$、時間 $O(N^3)$、自己ループのない内部頂点は必ずどちらかの道が覆う。
+Assume that the remaining vertices admit a topological order after their self-loops are removed. Label the two deleted vertices 1 and 2, and extend the two paths $1\to2$ and $2\to1$ simultaneously. Their initial endpoints are $(1,2)$. Process each internal vertex $v$ in topological order. Either (a) leave $v$ unused and multiply by its loop weight $a_{vv}$, (b) extend path 1 from its endpoint $r$ to $v$ and multiply by $-a_{rv}$, or (c) do the same for path 2. Finally, close the paths from endpoints $(r,s)$ by multiplying by $-a_{r2}a_{s1}$. Each internal vertex is processed only once, so the paths are vertex-disjoint. There are no nontrivial cycles consisting only of internal vertices, and every unselected vertex contributes a self-loop. The overall sign is determined by the parity of the number of used internal vertices plus 1. There are $O(N^2)$ states, the running time is $O(N^3)$, and every internal vertex without a self-loop must be covered by one of the two paths.
 
-## 易しい巡回統計量の範囲
+## The Scope of Tractable Cycle Statistics
 
-|統計量 s|整数上の正確評価|根拠|
+| Statistic $s$ | Exact evaluation over the integers | Justification |
 |---|---|---|
-|不動点数|多項式時間|Σᵢ aᵢᵢ det A[外]|
-|長さ k の巡回数、k 固定|多項式時間|上の主小行列式和をサイズ k に限定。直接評価でも $O_k(N^{k+3})$|
-|不動点数の偶奇|行列式2回|対角の符号を反転した行列 A′ に対し $2W=\det A-\det A′$|
-|偶数長の巡回数|二値で #P 困難|B の支持上では全ての巡回が偶数長なので $W=W_{\rm cyc}$|
-|全巡回数|二値で #P 困難|正の階乗倍の還元|
-|指定した二点の同巡回|二値で #P 困難|負の階乗倍の還元|
+| Number of fixed points | Polynomial time | $\sum_i a_{ii}\det A[[N]\setminus\{i\}]$ |
+| Number of cycles of length $k$, for fixed $k$ | Polynomial time | Restrict the principal-minor sum above to sets of size $k$. Direct evaluation takes $O_k(N^{k+3})$. |
+| Parity of the number of fixed points | Two determinant evaluations | If $A'$ is obtained by reversing the signs of the diagonal entries, then $2W=\det A-\det A'$. |
+| Number of even-length cycles | #P-hard on binary inputs | Every cycle supported by $B$ has even length, so $W=W_{\rm cyc}$. |
+| Total number of cycles | #P-hard on binary inputs | Reduction with a positive factorial multiplier |
+| Whether two specified labels lie in the same cycle | #P-hard on binary inputs | Reduction with a negative factorial multiplier |
 
-不動点数の偶奇は、固定本数の行に依存する関数の和では一般に表せない。m 個の独立な三点ブロックで、各々を恒等と3巡回の二択にする。不動点数の偶奇は m ビットのパリティまたはその補数なので、有理数上の多重線形次数は m。高々 r 行しか読まない一項は高々 r ビットにしか依らず、m>r では項数を増やしても届かない。二つの行列式で評価できる理由は、選択した対角成分の符号が積に分かれることにある。一般の指定セル集合に対するヒット数の偶奇も同じである。易しい方向は固定したスカラーによる線形結合で閉じ、既知の有界行数のパターン、レコード統計量の既知の式も含む。
+The parity of the number of fixed points cannot in general be expressed as a sum of functions that each depend on a fixed number of rows. Consider $m$ independent blocks of three labels, with a choice between the identity and a 3-cycle in each block. The parity of the number of fixed points is the parity of the $m$ bits or its complement, so its multilinear degree over the rationals is $m$. A term that reads at most $r$ rows depends on at most $r$ bits. When $m>r$, adding more terms cannot reach degree $m$. The two-determinant evaluation works because the sign changes on the selected diagonal entries multiply independently. The same argument applies to the parity of the number of hits in any specified set of cells. Tractable directions are closed under linear combinations with fixed scalars and include known bounded-row patterns and the known formulas for record statistics.
 
-**各巡回の長さの多項式を足す場合には二分できる（組合せの接続は文章証明）。** $s_P(p)=\sum_{C}P(|C|)$、$P\in\mathbb Q[X]$ を固定する。長さ k の巡回に印を付けると、残りの全置換の符号和は残りが2点以上なら消える。従って B の式に生き残る帰還巡回は、長さ n と n−1 だけ。前者の印の個数は $(n-1)!$、後者は $n(n-2)!$。実盤では長さが2倍になるので
+**There is a dichotomy for sums of polynomial functions of cycle lengths (the combinatorial argument is given in prose).** Fix $s_P(p)=\sum_{C}P(|C|)$ with $P\in\mathbb Q[X]$. After marking a cycle of length $k$, the signed sum over all permutations of the remaining labels vanishes if at least two labels remain. Thus only return cycles of lengths $n$ and $n-1$ contribute to the formula for $B$. There are $(n-1)!$ choices of marked cycle in the first case and $n(n-2)!$ in the second. On the board itself, the cycle lengths are doubled, so
+
 $$W_{s_P}(B(A))=(n-2)!\,[nP(2n-2)-(n-1)P(2n)]\operatorname{per}(A).$$
-同じ係数式は任意の長さ重みについても成立する。角括弧が恒等的に0なら、全ての n≥2 で $P(2n)/n=P(2n-2)/(n-1)$、ゆえに多項式として $P(X)=cX$。このとき $W_{s_P}=cN\det A$。その他の P では角括弧は全ての十分大きい n で非零。小さい入力は恒等ブロックを足して次数を上げられ、per を保つ。従って他の全ての P は二値上で #P 困難。有限個の長さに対する変更は固定長の易しい方向の線形結合に当たり、同じ二分が最終的に多項式となる重みにも及ぶ。
+
+The same coefficient formula holds for arbitrary cycle-length weights. If the bracketed expression vanishes identically, then $P(2n)/n=P(2n-2)/(n-1)$ for every $n\ge2$, so $P(X)=cX$ as a polynomial. In this case, $W_{s_P}=cN\det A$. For every other $P$, the bracketed expression is nonzero for all sufficiently large $n$. Smaller inputs can be padded with an identity block to increase their order while preserving the permanent. Hence every other $P$ gives a #P-hard problem on binary inputs. Changing the weights at finitely many lengths adds a linear combination of tractable fixed-length directions, so the same dichotomy extends to weights that are eventually polynomial.

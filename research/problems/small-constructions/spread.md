@@ -1,27 +1,27 @@
-# 候補族の散らばり下界
+# A Lower Bound on the Spread of Candidate Families
 
-## 一般の k での反例〔P、文章の証明〕
+## A Counterexample for General k [P, Proof in Prose]
 
-k≥4 を固定し、D を十分大きくする。m=C(k,2)、p=D^{-3/(2k)}。各色対の各セルが独立に確率 p で辺となるグラフを考える。入力を読む前に候補集合の族 U を決めるが、**実際にどの B∈U を使うかはグラフ全体を読んでから決めてよい**。U の大きさが exp(o_k(D^{2−3/k})) の場合、次を同時に満たすグラフがある。以下の o は固定 k で D→∞。
+Fix k≥4 and take D sufficiently large. Let m=C(k,2) and p=D^{-3/(2k)}. Consider a graph in which each cell for each pair of colors independently contains an edge with probability p. Fix a family U of candidate sets before reading the input, but **allow the choice of which B∈U to use to be made after reading the entire graph**. If the size of U is exp(o_k(D^{2−3/k})), there exists a graph satisfying all of the following. Here and below, little-o notation is with respect to D→∞ for fixed k.
 
-* クリークは存在し、総数は 2D^k p^m 以下。
-* クリークを全て含む任意の B∈U は密度が 1/2 を超える。どの色対部分集合 F の辺を先に全て課しても、B の中で、残る違反本数 0 から m−|F| までは**どの値も実現する**。
-* B 内で F を全て満たすタプルを一様に無料で引けても、クリークの確率は O_k(p^{m−|F|}) 以下。特に |F|=o(k²) では D^{-3(k−1)/4+o(k)} 以下。個別の役・候補に polylog(D) ビットずつ助言を持たせても、固定されたデコーダと polylog(D) サイズの質問で選ぶ範囲は U の許容数に入る。
+* There is at least one clique, and the total number of cliques is at most 2D^k p^m.
+* Every B∈U that contains all cliques has density greater than 1/2. For any subset F of color pairs, even after imposing all edge requirements in F, **every count** of remaining violations from 0 to m−|F| occurs in B.
+* Even if a tuple satisfying all edge requirements in F can be sampled uniformly from B at no cost, the probability that it is a clique is at most O_k(p^{m−|F|}). In particular, for |F|=o(k²), this probability is at most D^{-3(k−1)/4+o(k)}. Even if each individual role and candidate is given polylog(D) bits of advice, the range of choices obtainable with a fixed decoder and queries of size polylog(D) falls within the allowed size of U.
 
-### 密なタプル集合で各パターンが出る理由
+### Why Every Pattern Occurs in a Dense Set of Tuples
 
-任意の固定 A⊂[D]^k、|A|≥D^k/2 と、固定された色間の辺有無パターン H を取る。タプル1個が H 通りになる確率を π=p^{|H|}(1−p)^{m−|H|} とする。X を A 内の実現数、μ=|A|π とする。以下では定数は k のみに依存する。目的は Pr[X<c_k μ]≤2 exp(−c'_k D²p²)。
+Take any fixed A⊂[D]^k with |A|≥D^k/2 and any fixed pattern H of edge presence and absence between colors. The probability that a given tuple realizes H is π=p^{|H|}(1−p)^{m−|H|}. Let X be the number of realizations in A and let μ=|A|π. All constants below depend only on k. The goal is to show that Pr[X<c_k μ]≤2 exp(−c'_k D²p²).
 
-A から一様にちょうど t 個のタプルを選び R とする。t は tπ が D²p の定数倍となるように選べる。実際 μ≥D^k p^m/2=D^{(k+3)/4}/2 で、k≥4 では D²p より大きくなる。μ_R=tπ と置く。R 内の H の実現から、グラフ上のセルを1個も共有しないタプルをできるだけ多く取った数を Y とする。セルには辺が無いことを照合したセルも含める。2タプルが j≥2 個の役で頂点を共有すると、共通のセルは C(j,2) 個。両方実現する確率は高々 π² p^{-C(j,2)}。このような順序対は O_k(D^{2k−j}) 個あり、R に両方入る確率は (t/|A|)² 以下。重複する実現の対数 Z について
+Choose exactly t tuples uniformly from A to form R. We can choose t so that tπ is a constant multiple of D²p. Indeed, μ≥D^k p^m/2=D^{(k+3)/4}/2, which grows faster than D²p for k≥4. Set μ_R=tπ. Let Y be the maximum number of realizations of H in R that can be selected without any two sharing a graph cell. The cells counted here include those checked for the absence of an edge. If two tuples share vertices in j≥2 roles, they share C(j,2) cells. The probability that both tuples realize H is at most π² p^{-C(j,2)}. There are O_k(D^{2k−j}) such ordered pairs, and the probability that both members of a pair belong to R is at most (t/|A|)². Thus, if Z is the number of pairs of realizations that share a cell,
 
 E Z ≤ O_k(μ_R²) Σ_{j=2}^{k−1} D^{-j} p^{-C(j,2)} = O_k(μ_R²/(D²p)).
 
-最後は j−3j(j−1)/(4k) が凹で、区間 [2,k] の最小値が j=2 の 2−3/(2k) だから。実現数を X_R とすれば、衝突グラフの独立数評価 Y≥X_R²/(X_R+2Z)（空なら0）。ランダムな頂点順で全隣接点より先に現れる頂点を取り、Cauchy–Schwarz を使えばこの評価が出る。再度 Cauchy–Schwarz を期待値に使い、E Y≥c μ_R を得る。
+The last estimate follows because j−3j(j−1)/(4k) is concave and attains its minimum on [2,k] at j=2, where it equals 2−3/(2k). Writing X_R for the number of realizations, the independence number bound for the conflict graph gives Y≥X_R²/(X_R+2Z), with the right-hand side taken to be 0 when the graph is empty. To obtain this bound, order the vertices uniformly at random, select each vertex that precedes all its neighbors, and apply Cauchy–Schwarz. Applying Cauchy–Schwarz again, now to the expectation, gives E Y≥c μ_R.
 
-どの R でも E_G Y≤μ_R。従って、E_G Y≥cμ_R/2 となる「良い R」は全 R の少なくとも c/2 の割合を占める。良い R を固定すると、1セルの変更で Y は高々1しか変化しない。最大の詰め合わせから該当タプル1個を外せばよい。独立な mD² セルを順に明かす有界差分不等式により、Pr_G[Y<cμ_R/4]≤exp(−Ω_k(μ_R²/D²))。良い R のみから一様に選ぶと、各タプルの採用確率は 2t/(c|A|) 以下。ゆえに X<c²μ/16 のグラフでは E_R Y≤E_R X_R<cμ_R/8 で、少なくとも半数の良い R について Y<cμ_R/4。両順に平均すれば目的の下側確率が出る。
+For every R, we have E_G Y≤μ_R. Consequently, the “good” choices of R, for which E_G Y≥cμ_R/2, constitute at least a c/2 fraction of all choices. Fix a good R. Changing one cell changes Y by at most 1, since it suffices to remove the one affected tuple from a maximum packing. Applying the bounded differences inequality as the mD² independent cells are revealed in sequence gives Pr_G[Y<cμ_R/4]≤exp(−Ω_k(μ_R²/D²)). When R is chosen uniformly from the good choices, each tuple is included with probability at most 2t/(c|A|). Thus, for any graph with X<c²μ/16, we have E_R Y≤E_R X_R<cμ_R/8, so Y<cμ_R/4 for at least half of the good choices of R. Averaging in both orders yields the desired lower-tail bound.
 
-U とその補集合と全空間、全 2^m パターンについて合算しても失敗確率は o(1)。全空間のクリーク上界には Markov を使う（失敗確率≤1/2）。もし B が全クリークを含み密度≤1/2 なら、その補集合に全辺パターンがあるので矛盾。従って B 自体も全パターンを定数割合以上含む。特に F だけが辺のパターンは Ω_k(D^k p^{|F|}(1−p)^{m−|F|}) 回以上あり、これを分母にすると一様標本の上界が出る。
+Taking a union bound over U, the complements of its members, the full space, and all 2^m patterns still gives a failure probability of o(1). For the upper bound on the number of cliques in the full space, apply Markov’s inequality, with failure probability ≤1/2. If B contains all cliques and has density ≤1/2, then its complement contains a realization of the all-edge pattern, a contradiction. Thus B itself contains at least a constant fraction of the expected number of realizations of every pattern. In particular, the pattern with edges exactly on F occurs at least Ω_k(D^k p^{|F|}(1−p)^{m−|F|}) times. Using this count in the denominator gives the upper bound for uniform sampling.
 
-### 先に一つずつ選ぶ修理
+### A Repair That Selects One Vertex at a Time
 
-将来の色対を見ず、固定した順の次の役で既に選んだ j 個への辺だけを開き、候補から1個を選ぶ1本の道を考える。新しい役へのセルを事前に参照しない限り、独立グラフ上の1試行の成功確率は Π_{j=0}^{k−1}(1−(1−p^j)^D)（候補があれば必ず進む場合）。上界は D^{-Σ_j max(0,3j/(2k)−1)}=D^{-k/12+O(1)}。これは各回にグラフ全体を解析するアルゴリズムの下界ではない。入力をまたぐ平均なので、同じグラフ・同じ状態での繰返しを独立とする主張もしない。事前に固定したこの戦略について、ランダムグラフ上での成功確率の上界と Markov を使えば、上の散らばりを持ち1試行の成功確率も高々定数倍の入力が存在する（総数の Markov を定数4倍に緩めれば同時確率が正になる）。
+Consider a single path that processes the roles in a fixed order. At the next role, it reveals only the edges to the j vertices already chosen and selects one candidate, without inspecting any future color pairs. Provided the cells involving the new role have not been inspected in advance, the probability of success in one trial on the independent random graph is Π_{j=0}^{k−1}(1−(1−p^j)^D), assuming the procedure always proceeds when a candidate exists. The upper bound is D^{-Σ_j max(0,3j/(2k)−1)}=D^{-k/12+O(1)}. This bound applies only to the stated strategy. Algorithms that analyze the entire graph on each trial fall outside its scope. The probability is averaged over inputs, so the bound gives no assertion of independence for repeated trials on the same graph in the same state. For this fixed strategy, applying Markov’s inequality to the upper bound on its success probability over random graphs shows that there exists an input with the spread property above on which the one-trial success probability is at most a constant multiple of that bound. Relaxing the Markov bound on the total clique count to four times its expectation makes the joint probability positive.

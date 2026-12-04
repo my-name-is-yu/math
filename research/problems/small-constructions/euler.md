@@ -1,41 +1,41 @@
-# Euler 分割と多重グラフの反例
+# Euler Partitions and a Multigraph Counterexample
 
-## 結論と分布の定義
+## Conclusions and Definition of the Distribution
 
-**一般の単純グラフの問いは未決。** ただし次数が増えると、Euler 抽選で棄却されることと、個々の半分割に付く重みの偏りは、ともに頂点あたり o(1) ビットに抑えられる。従って L1 は「一様な k 因子のうち、自身と補集合がどちらも1因子分解できるものが少なくとも 2^{-O(n)} を占めるか」と同値になる。多重グラフに広げると反例があり、次数を2の冪、連結、Δ≤n/4 に限定しても偽。以下はすべて生の一試行の確率で、赤と青は区別する。単純グラフでの反例は得ていない。三角柱の各頂点を増やして辺束を完全二部ブロックにする単純化では、逆に一様な半分割の成功率が1へ近づく（末節）。
+**The question for general simple graphs remains open.** As the degree grows, however, both the cost of rejection in the Euler sampling procedure and the variation in the weights of individual half-partitions are bounded by o(1) bits per vertex. Thus L1 is equivalent to asking whether at least a 2^{-O(n)} fraction of all k-factors have the property that both they and their complements admit 1-factorizations. The statement is false for multigraphs, even when restricted to connected graphs with degree a power of two and Δ≤n/4. All probabilities below are for a single unconditioned trial, with red and blue distinguished. No counterexample for simple graphs has been obtained. In the simple-graph construction obtained by blowing up each vertex of the triangular prism and replacing each edge bundle with a complete bipartite block, the success probability of a uniformly sampled half-partition instead tends to 1 (final section).
 
-G は n 頂点、d=2k 正則、ループなし。各頂点で 2k 本の端の完全対を独立一様に取り、できた閉じたトレイル（頂点は再訪してよい）のどれか一つでも奇数長なら棄却する。全て偶数長なら各トレイル独立に一様な二択で交互に赤青を振る。h はトレイル数、m=nk。F を赤 k 因子、W=(2^k/binom(2k,k))^n と書く。固定 F に対する両色間の一様な局所全単射での期待値を E_F とすると
-\[
+Let G be a loopless d=2k-regular graph on n vertices. At each vertex, independently and uniformly pair up its 2k incident half-edges. Reject if any of the resulting closed trails has odd length. A trail may revisit vertices. If all trails have even length, color each trail alternately red and blue, choosing independently and uniformly between the two alternating colorings. Let h be the number of trails and m=nk. Write F for the red k-factor and W=(2^k/binom(2k,k))^n. For a fixed F, let E_F denote expectation under uniform local bijections between the half-edges of the two colors. Then
+$$
   p(F)=W\,\mathbb E_F[2^{-h}],\qquad q(G)=\sum_{F\ \mathrm{good}}p(F).
-\]
-各頂点で F と整合する対は k! 通り、整合した後で全 h 個の向きを指定するためである。単一の完全彩色を決めても直ちに数えられる異なる F は binom(2k,k) 個であり、異なる完全彩色が同じ F を作りうる。D の第3世代にはすでに Δ≤n/4 の植え込み測定がある。最悪の場合の値は未確定。
+$$
+At each vertex there are k! pairings compatible with F, and once a compatible pairing has been chosen, the alternating coloring of each of the h trails must be specified. A single fixed full edge coloring directly yields binom(2k,k) distinct choices of F, and different full colorings can yield the same F. The third generation of D already includes measurements on planted instances with Δ≤n/4. The worst-case value remains undetermined.
 
-## 単純グラフのトレイル補題（文章証明）
+## Trail Lemma for Simple Graphs (Proof in Prose)
 
-**補題。** 任意の単純 2k 正則グラフの無条件の対でも、任意の固定 k 因子と整合する一様な対でも、E[h]≤C n log(k+1)/k。C は絶対定数。
+**Lemma.** For any simple 2k-regular graph, E[h]≤C n log(k+1)/k both under the unconditional pairing distribution and under the uniform distribution on pairings compatible with any fixed k-factor. Here C is an absolute constant.
 
-各辺に始点を一つ固定し、ある辺を最初に一度通ってから、そのトレイルを未公開の局所対を順に公開して追う。その長さを L とする。始点に残した最初の半辺を再び選んだときに閉じる。出発辺ごとに 1/L を足すと h。以下は十分大きい k に対する証明で、小さい k は h≤nk で絶対定数に吸収する。
+Fix a starting endpoint for each edge. Traverse a given edge once, then follow its trail by revealing the previously unexposed local pairs in order. Let L be the length of the trail. It closes when the initial half-edge left at the starting vertex is selected again. Summing 1/L over all starting edges gives h. The proof below applies for sufficiently large k. For small k, the bound h≤nk suffices after increasing the absolute constant.
 
-T=⌊k²/256⌋、r=⌊k/4⌋ とし、ある頂点の到着が r 回を超えるまで追う。それまではどちらの分布でも次の端の候補が k/2 以上ある。単純だから、履歴で指定した一頂点へ次に到着する条件つき確率は 2/k 以下。ある頂点の初登場時刻を指定し、そのとき初めて調べる頂点の名前を固定する。その後 T 回以内に r 回ほど同じ頂点に戻る確率は binom(T,r−2)(2/k)^{r−2} 以下（終了後の指標は零で埋める）。最初の辺の端と T 個までの初登場時刻の和を取っても、高負荷になる確率は (T+2)exp(−Ω(k))。この和に n は掛からない。
+Set T=⌊k²/256⌋ and r=⌊k/4⌋, and follow the trail until the number of arrivals at some vertex exceeds r. Until then, under either distribution, there are at least k/2 candidates for the next half-edge. Because the graph is simple, the conditional probability of next arriving at any single vertex specified by the history is at most 2/k. Fix a time of first appearance and condition on the identity of the vertex first encountered at that time. The probability of returning to that vertex about r times within the next T steps is at most binom(T,r−2)(2/k)^{r−2}, with the indicators set to zero after the exploration stops. Summing over the two endpoints of the initial edge and at most T first-appearance times gives a probability of (T+2)exp(−Ω(k)) that an arrival count exceeds the threshold. There is no factor of n in this sum.
 
-高負荷を除いて j 歩目で閉じるには、直前に出発頂点へ移り、続いて出発半辺を選ぶ。各々の条件つき確率は 2/k 以下で、最初の決められた一歩は閉路を閉じない。よって E[1/L]≤4(1+log T)/k²+1/T+(T+2)exp(−Ω(k))。全 nk 辺で和を取ればよい。この議論は帰着先の頂点を一つ選ぶ費用に単純性を使う。
+When the arrival counts stay within the threshold, closure at step j requires first moving to the starting vertex and then selecting the starting half-edge. Each of these choices has conditional probability at most 2/k, and the predetermined first step does not close the trail. Hence E[1/L]≤4(1+log T)/k²+1/T+(T+2)exp(−Ω(k)). Summing over all nk edges proves the lemma. The argument uses simplicity to bound the probability of moving to a specified vertex.
 
-**系1。** 任意の F で W·2^{-C n log(k+1)/k}≤p(F)≤W。Jensen の不等式による。Euler から一様 k 因子への変更は、条件つき事象の確率を上にも下にも高々 2^{C n log(k+1)/k} 倍しか動かさない。
+**Corollary 1.** For every F, W·2^{-C n log(k+1)/k}≤p(F)≤W. This follows from Jensen’s inequality. Replacing the Euler distribution with the uniform distribution on k-factors changes conditional event probabilities by a factor of at most 2^{C n log(k+1)/k} in either direction.
 
-**系2。** 各連結成分の辺数が偶数なら生の受理率は 2^{-O(n log²(k+1)/k)} 以上。無条件の補題と Markov より、少なくとも半数の対で h≤2E[h]。頂点で会う二トレイルの二対を組み替えると一つにつながる。連結成分ごとに一トレイルになるまで行い、偶数長だけの結果を得る。元から変わる半辺は高々 4h 個。到着先の対を固定したとき、元を指定するには変更半辺を指定し、各々について元の相手を頂点内で指定すればよい。s=⌈8E[h]⌉ として逆像は Σ_{j≤s}binom(2nk,j)(2k)^j 以下。対数は上記のオーダーで、n に関する余分な log n は出ない。正の次数の class 1 グラフでは各成分に完全マッチングがあるためこの偶数条件を満たす。
+**Corollary 2.** If every connected component has an even number of edges, the unconditioned acceptance probability is at least 2^{-O(n log²(k+1)/k)}. By the unconditional version of the lemma and Markov’s inequality, at least half of the pairings have h≤2E[h]. When two trails meet at a vertex, switching two local pairs merges them into one trail. Continue until each connected component has a single trail. All resulting trails have even length. At most 4h half-edges have partners different from their original partners. Given the resulting pairing, one can specify the original by listing the changed half-edges and specifying the original partner of each at its vertex. With s=⌈8E[h]⌉, the number of preimages is at most Σ_{j≤s}binom(2nk,j)(2k)^j. Its logarithm has the stated order, with no additional log n factor. Every positive-degree class 1 graph satisfies this parity condition because each component has a perfect matching.
 
-全 k 因子の数を K、良いものを M とすると、特に
-\[
+Let K be the total number of k-factors and M the number of good ones. In particular,
+$$
  2^{-O(n\log^2(k+1)/k)} M/K\ \le q(G)\le\ 2^{O(n\log(k+1)/k)}M/K .
-\]
-同じく log₂ q=log₂ M−n log₂(binom(2k,k)/2^k)+誤差（−C n log(k+1)/k 以上、0 以下）。D の κ に足りなかった逆向きの評価である。**未解決なのは M の下界**で、抽選の受理確率はこれを解く必要条件から外せる。
+$$
+Likewise, log₂ q=log₂ M−n log₂(binom(2k,k)/2^k)+error, where the error lies between −C n log(k+1)/k and 0. This supplies the reverse bound that was missing for κ in D. **The unresolved issue is a lower bound on M.** The acceptance probability of the sampling procedure can be removed from the prerequisites for resolving it.
 
-## 多重辺での反例と単純性（水準 P＋C）
+## A Counterexample with Parallel Edges and the Role of Simplicity (Level P+C)
 
-三角柱に、縦辺 i とその両端の三角形の向かいの辺を組にした3つの完全マッチングを取る。それぞれの各辺を t_i 本の区別される平行辺とする。t_i をなるべく等しくし、d=Σt_i=2k。各コピーを着色すれば class 1。二つの三角形間の切断は d 本で、どの d 彩色でも各色がちょうど1本を通る。よって良い赤集合の正確な個数は
-\[
+Take the three perfect matchings of the triangular prism formed by grouping each vertical edge i with the edge opposite its endpoint in each of the two triangles. In matching i, replace each edge by t_i distinguishable parallel edges. Choose the t_i as nearly equal as possible, with d=Σt_i=2k. Assigning a color to each copy of a perfect matching gives a class 1 graph. The cut between the two triangles has d edges, and in every d-edge-coloring exactly one edge of each color crosses it. Thus the exact number of good red edge sets is
+$$
  M=\sum_{x_1+x_2+x_3=k}\prod_{i=1}^3\binom{t_i}{x_i}^3.
-\]
-同じ型の三束で同数を取ることが必要で、数が合えばコピーを一対一に対応させて分解できる。9束から各辺を独立に確率1/2で取ると、最初の二束の数（異なる型から代表を一束ずつ）を固定した後、残り7束の本数が全て決まる。各点確率は O(1/√d)。したがって M≤2^{3d}O(d^{-7/2})。6頂点で W≤2^{-3d}O(d³) だから q≤O(d^{-1/2})。定数は絶対で、d=2^j でも成立する。
+$$
+The three bundles of each type must contribute the same number of edges. When the counts agree, the copies can be matched one-to-one to obtain the factorizations. Select each edge from the nine bundles independently with probability 1/2. Once the counts in the first two bundles, one representative from each of two different types, are fixed, the counts in all seven remaining bundles are determined. Each point probability is O(1/√d). Therefore M≤2^{3d}O(d^{-7/2}). On six vertices, W≤2^{-3d}O(d³), so q≤O(d^{-1/2}). The constants are absolute, and the bound holds for d=2^j as well.
 
-b 個を連結にするには、二成分から一辺ずつ取り除き、端を二本の新しい辺でつなぐ。両側は偶数頂点。元の二本を通るトレイルが結合し、他のトレイルはそのまま。両側が偶数辺なので、どちらかの区別したトレイルが奇数長ならその側にもう一本奇数長がある。受理時には二つの区別した辺の位相を合わせて貼り、後の位相は独立。両方の半分が彩色できる事象は各成分の全色反転に不変なので位相合わせで確率は変わらない。各完全マッチングは偶数岸を偶数回出るため、彩色の貼り合わせも逆操作も成立する。従って q は掛け算で、n=6b、十分大きい b で Δ≤n/4、かつ −log₂ q/n≥(log₂ d)/12−O(1)。この族の辺を単純化すると次数と必要な等式が変わるため、L1 の単純な入力への反証に用いてはいけない。
+To join b copies into a connected graph, remove one edge from each of two components and join the endpoints across the components with two new edges. Both sides have even numbers of vertices. The trails containing the two original edges merge, and all other trails are unaffected. Since both sides have even numbers of edges, if either distinguished trail has odd length, its side contains another odd trail. On acceptance, glue the two distinguished edges with their alternating colorings in phase, and choose the phases after gluing independently. The event that both halves admit edge colorings is invariant under swapping red and blue throughout either component, so matching the phases leaves its probability unchanged. Every perfect matching crosses an even shore an even number of times, so edge colorings can be glued and the operation can also be reversed. Consequently q multiplies, n=6b, Δ≤n/4 for sufficiently large b, and −log₂ q/n≥(log₂ d)/12−O(1). Passing to simple graphs changes the degrees and the required equalities, so this family cannot be used to refute L1 on simple inputs.

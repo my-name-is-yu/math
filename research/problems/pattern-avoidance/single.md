@@ -1,8 +1,8 @@
-# 単独禁止の分類
+# Classification for a Single Forbidden Pattern
 
-## 最終定理
+## Final Theorem
 
-名前空間は `PermanentMod.Cycle42`。次は ClassesFinal42.lean の宣言である。
+The namespace is `PermanentMod.Cycle42`. The following declaration appears in ClassesFinal42.lean.
 
 ```lean
 theorem hard_reduction {k : ℕ} (τ : Perm (Fin k)) (hk : 3 ≤ k) (he : ¬ easy τ)
@@ -12,9 +12,9 @@ theorem hard_reduction {k : ℕ} (τ : Perm (Fin k)) (hk : 3 ≤ k) (he : ¬ eas
       perAvoid (Avoid τ) A = (d.count : ℤ) ∧ detAvoid (Avoid τ) A = (d.count : ℤ)
 ```
 
-`Drawing` は高さ順の水平な棒と、その端の2本に接し間の棒には遮られない垂直辺を表す。孤立頂点、次数1、同じ横座標の辺を許す。`d.count` は同じ辺の両端をともに選ばない頂点の部分集合の個数。`SparseBinary` は成分が0か1で各行・各列の非零成分が高々2個という条件である。`budget v e = 4*(v*(8*M+7)+8*M+4)+4`、ただし `M=(2*v+e)*(e+1)`。
+A `Drawing` consists of horizontal bars ordered by height and vertical edges that meet the two bars at their endpoints without being blocked by any intervening bar. Isolated vertices, vertices of degree 1, and edges with the same horizontal coordinate are allowed. The quantity `d.count` counts subsets of vertices that contain no pair of endpoints of the same edge. The predicate `SparseBinary` requires every entry to be 0 or 1 and every row and column to have at most two nonzero entries. The budget is `budget v e = 4*(v*(8*M+7)+8*M+4)+4`, where `M=(2*v+e)*(e+1)`.
 
-ClassesLocal42.lean の次の宣言で、長さ1・2の有限確認を含め、定義上の二つの述語が非空の禁止パターンを分割することだけを確認した。計算量について内容を持つ宣言は上の hard_reduction であり、易しい側の算法は別の結果に依る。Lean の語は0始まりで表す。
+The following declarations in ClassesLocal42.lean verify only that the two predicates as defined partition the nonempty forbidden patterns, including a finite check for lengths 1 and 2. The complexity-theoretic content lies in `hard_reduction` above. The algorithms for the easy cases rely on separate results. Words in Lean use zero-based indexing.
 
 ```lean
 def easyWords : List (List ℕ) := [[0],[0,1],[1,0],[0,2,1],[1,0,2],[1,2,0],[2,0,1]]
@@ -25,13 +25,13 @@ theorem dichotomy {k : ℕ} (τ : Perm (Fin k)) (hk : 0<k) :
     (easy τ ∨ hard τ) ∧ ¬(easy τ ∧ hard τ)
 ```
 
-## なぜ局所検査で任意のグラフを扱えるか
+## Why Local Checks Suffice for Arbitrary Graphs
 
-1. 各頂点に奇数長の巡回置換を用いる。盤の支持上の完全マッチングは頂点ごとの2択と全単射になり、全ての項の符号がそろう。語の対称操作を戻した後、2個の必須点で共通の符号を正にする。
-2. 各辺の検査に使う二つの順位表は、それぞれ動く12端子と必須の3端子の順位を指定する。両端をともに選ぶと、隣り合う3セルの12候補点から証明書が指定した点列が読み出せ、その列は向きをそろえた禁止語になる。
-3. 独立集合を選んだときは、各セル内の行順と列順が一致し、逆転は隣のセルとの間にしか起きない。321 があれば3点のセル番号は全て異なり、どの2個の差も1以下でなければならず矛盾する。証明書は、向きをそろえた禁止語に321が含まれることも検査する。この議論が盤全体に適用できるため、盤の長さに比例して回避条件を列挙する必要がない。良い選択の証明・違反時の出現・盤への接続
+1. Use an odd-length cyclic permutation for each vertex. The perfect matchings on the board's support are in bijection with the assignments of a binary choice to each vertex, and all terms have the same sign. After undoing the symmetry applied to the word, use two mandatory points to make the common sign positive.
+2. The two rank tables used to check each edge each specify the ranks of 12 movable terminals and 3 mandatory terminals. If both endpoints are selected, the sequence of points specified by the certificate can be read off from the 12 candidate points in three consecutive cells. This sequence realizes the forbidden word in the chosen orientation.
+3. When the selected vertices form an independent set, row order agrees with column order within each cell, and inversions can occur only between adjacent cells. Any occurrence of 321 would have three distinct cell indices, with every pair differing by at most 1. This is impossible. The certificate also checks that the forbidden word in the chosen orientation contains 321. Since this argument applies to the entire board, there is no need to enumerate avoidance conditions in proportion to the board's length. Proof for valid selections, occurrences upon violation, and their connection to the board construction
 
-汎用的な「どの出現も有界個の連続セルに収まる」という推測には連結性が要る。逆転グラフが連結なら、長さ (k) の出現は高々 (k) 個の連続セルに収まる（`local_span`）。一方、2143 の二つの逆転は任意に遠い二つのセルに置ける（`split_span`）。実際、(21\oplus\mathrm{id}_m\oplus21) で2143を作るには両端の逆転を使う。上の盤の証明では、非連結な語にも「違反時に特定の局所的な出現がある」という片側の主張だけを使う。
+The general conjecture that “every occurrence lies within a bounded number of consecutive cells” requires connectedness. If the inversion graph is connected, an occurrence of length $k$ lies within at most $k$ consecutive cells (`local_span`). The two inversions of 2143 can lie in two cells arbitrarily far apart (`split_span`). Indeed, an occurrence of 2143 in $21\oplus\mathrm{id}_m\oplus21$ must use the inversions at both ends. For disconnected words, the board proof above uses only the one-way implication that a violation produces a specific local occurrence.
 
 ```lean
 theorem local_span {k : ℕ} (τ : Perm (Fin k)) (con : Connected τ) (c : Fin k → ℕ)
@@ -43,22 +43,22 @@ theorem split_span (D : ℕ) :
       (∀ i j, i<j → τ j<τ i → c i=c j) ∧ c 0+D<c 3
 ```
 
-たとえば241635自身には321がない。値を反射した536142には、位置1,2,4に値5,3,1がある。この向きでの出現証人は、0始まりの候補番号で `[9,3,10,6,4,7]`。二つの軸の順位表と証人は `templates42.certificate((1,3,0,5,2,4))` で再現できる。
+For example, 241635 itself contains no 321. Reflecting its values gives 536142, which has values 5, 3, and 1 at positions 1, 2, and 4. The occurrence witness in this orientation is `[9,3,10,6,4,7]` in zero-based candidate indices. The rank tables for both axes and the witness can be reproduced with `templates42.certificate((1,3,0,5,2,4))`.
 
-## 語の被覆と盤の照合
+## Word Coverage and Board Cross-Checks
 
-| 長さ | 前周期に残った語 | 今回、増加列も減少列も長さ3以下として検査した全語 | 未処理 | 実際に盤を作った語 |
+| Length | Words remaining from the previous cycle | All words checked in this cycle whose increasing and decreasing subsequences have length at most 3 | Unprocessed | Words for which boards were constructed |
 |---:|---:|---:|---:|---:|
 | 6 | 14 | 306 | 0 | 14 |
 | 7 | 290 | 882 | 0 | 5 |
 | 8 | 1,074 | 1,764 | 0 | 5 |
 | 9 | 1,368 | 1,764 | 0 | 5 |
-| 合計 | 2,746 | 4,716 | 0 | 29 |
+| Total | 2,746 | 4,716 | 0 | 29 |
 
-644個の対称類について、二つの順位表、違反時の出現位置、321の出現位置を検査する。各語について対称操作の結果との完全一致も検査する。被覆の出発点は長さ5の全120置換。最大の文字を各位置に挿入し、長さ4の単調部分列が現れた枝を切る。そこから先でもその部分列が消えないこと、およびリストに載るべき全ての語が挿入木に現れることを Lean が証明する。`Library.cover` と `Book.interval` を組み合わせるので、外部生成器の列挙の完全性を前提にしない。長さ10以上、長さ3〜5、単調部分列の長い場合は既存の定理を再利用した。証明書と挿入木の定義・全称被覆
+For each of the 644 symmetry classes, the checks cover both rank tables, the positions of the occurrence upon violation, and the positions of the 321 occurrence. For each word, the checks also verify exact agreement with the result of applying the symmetry. The coverage argument starts with all 120 permutations of length 5. The largest letter is inserted at each position, and any branch in which a monotone subsequence of length 4 appears is pruned. Lean proves that such a subsequence persists in every descendant and that every word that belongs on the list appears in the insertion tree. Combining `Library.cover` with `Book.interval` makes the proof independent of the completeness of the external generator's enumeration. Existing theorems were reused for lengths 10 and above, lengths 3–5, and cases with longer monotone subsequences. Definitions of the certificates and insertion tree, and the proof of universal coverage
 
-| 検証水準 | 今回確認した範囲 |
+| Verification level | Scope verified in this cycle |
 |---|---|
-| Lean・標準公理のみ | 任意の可視表現と全ての対象語についての還元、次数の明示的上界、支持の上界、整数上の二つの計数恒等式、有限証明書の全称被覆、易しい7語との排他的な場合分け、連結な出現の幅および2143の反例 |
-| スクリプト照合 | 29語それぞれについて4頂点の道、三角形、1辺＋孤立頂点の3種類。新しい構成の87盤、支持上の置換928個。独立集合数は順に8、4、6。盤の次数は順に654、533、161。全87盤で二つの計数値が一致し、不一致0件 |
-| 文章のみ・外部への接続 | 一般の平面グラフから可視表現を得る段、出発問題の計算量、計算機モデル上の構築時間。これらは上の整数等式の仮定に入らない。易しい側の既存の算法の時間もこの周期の形式化の対象外 |
+| Lean, using only standard axioms | The reduction for every visibility representation and every word in scope, the explicit bound on the board order, the bound on the support, both counting identities over the integers, universal coverage by the finite certificates, the exclusive case split with the seven easy words, the span bound for connected occurrences, and the counterexample for 2143 |
+| Script cross-checks | For each of the 29 words, three graph types were tested in this order, a path on four vertices, a triangle, and one edge plus an isolated vertex. The new construction yielded 87 boards and 928 permutations on their supports. The independent-set counts were 8, 4, and 6, respectively. The board orders were 654, 533, and 161, respectively. Both counts agreed on all 87 boards, with 0 discrepancies. |
+| Prose only and links to external results | The step of obtaining a visibility representation from a general planar graph, the complexity of the source problem, and the construction time in a model of computation. The integer identities above require none of these as assumptions. The running times of the existing algorithms for the easy cases also fall outside the scope of this cycle's formalization. |

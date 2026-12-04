@@ -1,25 +1,25 @@
-# 行列式で、ある並び方だけを禁じたら？
+# What Happens to the Determinant If We Forbid Just One Pattern?
 
-3人に3つの仕事を一つずつ割り当てる。各人が担当する仕事の番号を順に読むと、割当ては 123、132、213、231、312、321 の6通りある。ここで「途中の3人を順に選ぶと、担当番号が中・大・小の順になる」という並びを禁じよう。これを **231 を避ける** と呼ぶ。3人なら消えるのは 231 だけ。人数が増えると、連続していない3人も調べる。
+Assign three jobs to three people, one job per person. Reading the assigned job numbers in order gives six possible assignments: 123, 132, 213, 231, 312, and 321. Now forbid any three people, taken in order, from having job numbers whose relative order is middle, largest, smallest. An assignment satisfying this condition is said to **avoid 231**. With three people, only the assignment 231 is excluded. With more people, we also have to check triples in nonconsecutive positions.
 
-人と仕事の組ごとに重みを付け、その値を行列の成分とする。一つの割当ての重みは、選んだ成分の積である。許される割当てについて積を足すと回避 permanent、並べ替えの偶奇に応じて足し引きすると回避行列式になる。上の3人ですべての重みを1にすると、231 は偶置換なので、回避 permanent は 5、回避行列式は −1 になる。
+Give each person–job pair a weight and use it as the corresponding matrix entry. The weight of an assignment is the product of the entries it selects. Summing these products over the allowed assignments gives the avoidance permanent. Summing them with signs determined by the parity of the permutation gives the avoidance determinant. In the three-person example, if all weights are 1, then the avoidance permanent is 5 and the avoidance determinant is −1, since 231 is an even permutation.
 
-**一つの非空パターンを固定すると、計算量の境界は両方の和で一致する。** 禁止するパターンが 1、12、21、132、213、231、312 のいずれかなら、任意の有理行列で両方を多項式時間で厳密に計算できる。それ以外は、各行・各列に 1 が高々二つしかない 0/1 行列でも、どちらの厳密評価も多項式時間チューリング還元で #P 困難になる。たとえば長さ3でも、231 を禁じた場合には速い算法があり、321 を禁じた場合にはこの困難性が生じる。
+**For a single fixed nonempty pattern, the two sums have the same complexity boundary.** If the forbidden pattern is one of 1, 12, 21, 132, 213, 231, or 312, both sums can be computed exactly in polynomial time on arbitrary rational matrices. For every other pattern, exact evaluation of either sum is #P-hard under polynomial-time Turing reductions, even on 0/1 matrices with at most two 1s per row and per column. The distinction already appears among patterns of length 3. Forbidding 231 admits a polynomial-time algorithm, whereas forbidding 321 yields this hardness.
 
-## 231 では、なぜ速く足せるのか
+## Why Can We Sum Efficiently for 231?
 
-最大値を割り当てた人を一人決める。その人の左側に、右側のどれかより大きい値があれば、「左の値、最大値、右の値」がちょうど 231 になる。したがって左の人が使うのは小さい側の連続区間、右の人が使うのは大きい側の連続区間に決まる。逆に、それぞれの区間で 231 を避ければ、区間をまたぐ違反は生じない。
+Fix the position of the maximum value. If any value to its left exceeds any value to its right, those two values together with the maximum form a 231 pattern in the order left value, maximum, right value. Thus the positions on the left must use the contiguous interval of smaller values, and the positions on the right must use the contiguous interval of larger values. Conversely, if the assignments within both intervals avoid 231, no occurrence can span the two sides or involve the maximum.
 
-これで各側の重みの和を別々に計算して掛けられる。符号つきでも、左右の間に逆転はなく、最大値と右側の各要素の間に一つずつ逆転がある。右側が b 人なら追加の符号は (−1)ᵇ である。行区間の開始位置、列区間の開始位置、長さで結果を記録すれば、部分問題は O(n³) 個。各部分問題で最大値の位置を高々 n 通り試せばよい。
+We can therefore compute the sums of weights on the two sides separately and multiply them. For the signed sum, there are no inversions between the left and right sides, and the maximum forms one inversion with each entry on its right. If there are b entries on the right, the additional sign factor is (−1)ᵇ. Indexing subproblems by the starting row, the starting column, and the common interval length gives O(n³) subproblems. In each subproblem, at most n positions for the maximum need to be tried.
 
-## 難しい側では、引き算でも個数が残る
+## In the Hard Cases, the Signed Sum Still Gives the Count
 
-還元の出発点はグラフの独立集合、つまり隣り合う二頂点を同時に含まない頂点集合である。各頂点を選ぶかどうかを行列上の割当ての二択に写し、隣り合う頂点を両方選ぶと禁止パターンが現れるようにする。条件を通った割当ては独立集合と一対一に対応する。さらに、頂点の選択を切り替える置換は奇数長の巡回なので符号が変わらない。共通符号を正にそろえると、同じ行列の二つの和がどちらも独立集合の個数に一致する。
+The reduction starts from independent sets in a graph. An independent set is a set of vertices containing no two adjacent vertices. For each vertex, the construction encodes the choice of whether to include it as a binary choice in a matrix assignment. Selecting both endpoints of an edge creates an occurrence of the forbidden pattern. The assignments that avoid the pattern are in bijection with the independent sets. Moreover, toggling the selection of a vertex acts by a cycle of odd length, so it preserves the sign of the permutation. Once the common sign is made positive, both sums on the same matrix equal the number of independent sets.
 
-ここで構成が必要なのは、禁止する語の長さも並び方も任意だからである。証明は長い単調部分列を含む場合をまとめて扱う。増加・減少のどちらの長さも3以下なら語全体は長さ9以下になり、残る有限部分は対称性と検査済みの表で覆える。
+The construction must handle forbidden patterns of arbitrary length and relative order. The proof treats patterns containing a long monotone subsequence together. If the longest increasing and decreasing subsequences each have length at most 3, the pattern has length at most 9. Symmetries and a verified table cover the remaining finite set of cases.
 
-## 証明がカバーする範囲
+## Scope of the Proof
 
-Lean の中心定理は、水平な棒と垂直な辺による可視表現を与えると、次数に多項式上界がある疎な二値行列が存在し、二つの整数値が独立集合数と一致する、と述べる。平面グラフからその表現を作る手続き、その実行時間、出発点となる計数問題の困難性は、論文の計算量の議論で別途使う。複数パターンを同時に禁じる場合の全分類は残る。[Lean reduction](lean/ClassesFinal42.lean)
+The main Lean theorem states that, given a visibility representation by horizontal bars and vertical edges, there exists a sparse binary matrix with a polynomial bound on its degree such that both integer-valued sums equal the number of independent sets. The paper's complexity argument separately uses the procedure for constructing such a representation from a planar graph, its running time, and the hardness of the source counting problem. A full classification for simultaneously forbidding several patterns remains open. [Lean reduction](lean/ClassesFinal42.lean)
 
-この問いの背景には、どの置換クラスで行列関数を効率よく評価できるか、という Radu Curticapean の設問がある。単独禁止は、その中で各クラスを一つの有限な語だけで指定できる場合にあたる。[Dresden 2024 問題集、Problem 7](https://tmuetze.de/papers/booklet24.pdf#page=10)
+This work is motivated by a question of Radu Curticapean about which permutation classes allow efficient evaluation of matrix functions. Forbidding a single pattern is the case in which each class is specified by one finite pattern. [Dresden 2024 Problem Booklet, Problem 7](https://tmuetze.de/papers/booklet24.pdf#page=10)

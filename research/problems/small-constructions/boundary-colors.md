@@ -1,61 +1,59 @@
-# 境界指定を持つ辺彩色
+# Edge Coloring with Prescribed Boundary Colors
 
-**この範囲の入力まで（水準 P、有限照合 C）。** 葉内で同じ開近傍と同じ指定色集合を持つ頂点をまとめる。隣り合う群の対数を s、葉の頂点数を N、色数を d=Δ とする。飽和した単純な葉の延長判定は poly(N,d)·(d+1)^{3s} 時間でできる。s=O(N) なら全 d 色に境界指定があっても目標時間に入る。元の群グラフには奇閉路も許す。仕組みは、各群対の色別の本数を決めてから、頂点を割るたびに二部正則多重グラフを完全マッチングに分けること。一般の切断で色別総数だけを渡す方法には、同じ左右の情報から答えが逆になる単純正則グラフが任意に大きい次数で存在する。
+**Input scope of the result (level P, finite verification C).** Within a leaf, group vertices that have the same open neighborhood and the same set of prescribed colors. Let s be the number of adjacent group pairs, N the number of vertices in the leaf, and d=Δ the number of colors. Extension on a saturated simple leaf can be decided in poly(N,d)·(d+1)^{3s} time. If s=O(N), this meets the target running time even when all d colors are prescribed on the boundary. The original group graph may contain odd cycles. The method first determines the number of edges of each color between each pair of groups. It then splits one group at a time by decomposing a regular bipartite multigraph into perfect matchings. For general cuts, passing only the total count of each color fails even on simple regular graphs of arbitrarily large degree. The information from the two sides can be identical while the answers differ.
 
-### 1. どちらの頂点色対を包除するか（水準 P）
+### 1. Which Vertex–Color Pairs to Use in Inclusion–Exclusion (Level P)
 
-各 v の指定端の色集合を F_v とする。同じ色の端が v に2本あれば即 NO。それ以外では |F_v|+deg_P(v)=d。T_j={v:j∈F_v}、B=Σ_j |T_j|。色集合 J（c 色）を厳密に処理する L3 の機構は次の3手である。
+Let F_v be the set of colors prescribed on the boundary ends at v. If two ends at v have the same color, return NO immediately. Otherwise, |F_v|+deg_P(v)=d. Let T_j={v:j∈F_v} and B=Σ_j |T_j|. The L3 procedure for handling a set J of c colors exactly consists of three steps.
 
-1. j の端が既にある頂点を除き、残りの各頂点に j を1回ずつ要求する。
-2. 辺は未使用か1色を選ぶ。要求対について包除し、選んだ辺数を要求総数の半分に固定する。
-3. 正の項の存在を判定した後、未処理色が残れば L3 の残余定理の仮定を別に検査する。
+1. For each j, require exactly one occurrence of j at every vertex that does not already have a boundary end of color j.
+2. Leave each edge unused or assign it one color. Apply inclusion–exclusion over the required vertex–color pairs and fix the number of selected edges at half the total number of requirements.
+3. Determine whether a positive term exists. If any colors remain unprocessed, check the hypotheses of the L3 residual theorem separately.
 
-指数は ℓ=cN−Σ_{j∈J}|T_j|、時間は O*(2^ℓ)。d が奇数の K_{d,d} を巡回ラテン方格 i+j mod d で彩色し、対角マッチングを取り除き、その両端に元の色を指定する。B=2d=N で全色に2端ずつ、延長は存在する。全色の一括包除は ℓ=d(N−2)。重い色に限れば |T_j|>d/16 から ℓ≤16BN/d。軽い色を逐次取り切るためのスペクトル余裕は L3 の別の仮定で、B が小さいというだけでは保証されない。この計数は包除そのものの費用である。
+The exponent is ℓ=cN−Σ_{j∈J}|T_j|, and the running time is O*(2^ℓ). For odd d, color K_{d,d} using the cyclic Latin square i+j mod d. Remove the diagonal matching and prescribe each removed edge’s original color at both ends. Then B=2d=N, every color occurs on exactly two boundary ends, and an extension exists. Applying inclusion–exclusion to all colors at once gives ℓ=d(N−2). Restricting to heavy colors gives ℓ≤16BN/d by |T_j|>d/16. L3 separately assumes enough spectral slack to process all the light colors in succession. Small B alone does not guarantee this slack. The count above measures the cost of inclusion–exclusion itself.
 
+### 2. Information Lost by Keeping Only Histograms (Levels P and C)
 
-### 2. ヒストグラムで失われる情報（水準 P＋C）
+1. Replace the cut edges by numbered ends and find the set of color sequences that extend to each side.
+2. Retain only the count of each color and look for a common histogram. For a cut of size b, there are at most (b+1)^d candidate histograms.
+3. A valid gluing requires agreement at corresponding ends. Changing the correspondence can change the answer while preserving the sets of histograms on both sides.
 
-1. 切断の辺を番号つき端とし、各側に延長できる色列の集合を求める。
-2. 全色の出現回数だけを残し、共通ヒストグラムを探す。候補数は切断長 b に対して (b+1)^d 以下。
-3. 本来必要なのは対応する端での一致である。端の対応を替えると、左右のヒストグラム集合を保って答えが変わる。
+The Petersen graph is the basic example. On labels 0,…,4, let one 5-cycle use edges of difference 1 and the other use edges of difference 2, and put a spoke between vertices with matching labels. In any proper 3-edge-coloring of either side, each color occurs an odd number of times on the spoke ends, so the counts are 3,1,1. The unique internal edge in the most frequent spoke color joins precisely the two vertices whose spokes have the other two colors. No such edge is common to the two sides. If the sides are instead joined in the same cyclic order, a coloring of one side can be copied to the other to complete the coloring. The checker found 30 color sequences on each side, the same three histograms with color names retained, and zero common color sequences under the original gluing.
 
-原型は Petersen グラフ。ラベル 0,…,4 の上で一方の5閉路は差1、他方は差2、対応する頂点間にスポークを置く。各側の適正3彩色でスポークの各色数は奇数、従って 3,1,1。最多色を内部で使う1辺は、スポークの色が他の2色であるちょうど2頂点を結ぶ。両側に共通のそのような辺は存在しない。逆に左右を同じ順序で結べば、片側の彩色を写して完成する。検査器で各側30色列、色名込みのヒストグラムは同じ3通り、元の接続では共通の色列は0だった。
+**Simple graphs of unbounded degree.** Let d=4^j and t=(d−1)/3. Replace each edge of the Petersen graph by t parallel copies, with t+1 copies for each spoke. The perfect matchings of the underlying Petersen graph are the all-spoke matching M₀ and five matchings using exactly one spoke. Indeed, using three spokes would require the two remaining labels to be adjacent in both 5-cycles, which is impossible. With one spoke, the remaining path on each side has a unique perfect matching. Each edge belongs to two matchings, and the matching pairs corresponding to the 15 edges are all distinct. Each spoke belongs to M₀ and its corresponding one-spoke matching. The internal edges account for the remaining pairs, five for adjacent spoke labels in one 5-cycle and five for labels at distance 2 in that cycle. Each orbit under cyclic shifts runs through all five pairs. Let a_i be the multiplicity of matching i in a decomposition, after subtracting 1 from the multiplicity of M₀ alone. Then a_i+a_j=t for all i≠j. Since t is odd, there is no integer solution. On either open side, the t copies of the 5-cycle can be colored using disjoint three-color palettes. At each vertex, put one extra color and the color missing from each layer on the spoke ends. The two open sides are isomorphic. Gluing their ends according to the isomorphism gives YES.
 
-**非有界次数の単純グラフ。** d=4^j、t=(d−1)/3。Petersen の全辺を t 本に、スポークだけ t+1 本にする。完全マッチングは全スポークの M₀ と、スポークを1本だけ使う5個。実際スポーク3本だと残り2頂点が両方の5閉路で隣接する必要があり不可能、1本なら各側の残る道のマッチングは一意。各辺は2個のマッチングに属し、15辺に対応するマッチング対は全て異なる（スポークは M₀ とその1本型、内部辺は一方の5閉路で隣接するか距離2かにより残り5組ずつ。各軌道は巡回移動で5組を尽くす）。分解の各マッチングの個数から M₀ の分だけ1を引いた値を a_i とすると、全 i≠j で a_i+a_j=t。t が奇数なので整数解なし。開いた片側は t 枚の5閉路を別々の3色パレットで塗り、追加色1つと各層で不足する色をスポーク端に置ける。両側の開いたグラフは同型。端を同型に合わせて貼り直すと YES。
+To obtain a simple graph, replace each vertex by an odd-order gadget formed from K_{d+1} by deleting d/2 pairwise vertex-disjoint edges. Attach distinct external edges to distinct vertices of the gadget. Each color must occur an odd number of times among the gadget’s d external edges, so each occurs exactly once. Conversely, every rainbow assignment to these edges extends. Joining the ends to a dummy vertex yields K_{d+2} with a perfect matching removed. Use a 1-factorization of the complete graph and then permute the color names. Thus the original and modified gluings still give different answers for every j. Both graphs have N=10(d+1). This counterexample does not imply a running-time lower bound for all inputs with poor spectral properties.
 
-各頂点を奇数房 K_{d+1} から d/2 本の素な辺を除いたものに替え、異なる外部辺に異なる端を使うと単純になる。房の外部 d 辺はどの色も奇数本必要で、各色1本ずつになる。逆に任意の虹色指定は延長可能。端を仮頂点につなぐと K_{d+2} から完全マッチングを除いたものになり、完全グラフの1因子分解を使ってから色名を置換すればよい。これで元の接続と貼替え後の判定の差が全 j で残る。いずれも N=10(d+1)。この反例はスペクトルの悪い全入力での時間下界を意味しない。
+### 3. Recovering the Ends from Counts in Complete Bipartite Blocks (Levels P and C)
 
-### 3. 完全二部ブロックなら本数から端を復元できる（水準 P＋C）
+**Method.** Put vertices with the same neighborhood and the same set of prescribed colors into a single type. Process the colors by dynamic programming, storing only the cumulative edge count over all processed colors for each pair of types. This determines the number of edges of each color between types. Distribute the resulting colored multiedges by splitting the types into individual vertices one type at a time.
 
-**機構。** 同じ近傍・同じ指定色集合の頂点を1つの型にする。各型対について全色の合計だけを状態に持つ DP で、色ごとに型間の辺本数を決める。決まった多重辺を、型を1つずつ実頂点に分離しながら配る。
+**Proof.** Let n_i be the number of vertices in group i, A_i its available palette, and H the set of adjacent group pairs. Vertices with the same open neighborhood form an independent set. Between any two groups, the graph is complete bipartite or empty. The following two conditions on the nonnegative integers x_{ij,a} are necessary and sufficient.
 
-**証明。** 群 i の頂点数を n_i、使用可能パレットを A_i とし、隣接群対の集合を H とする。同じ開近傍の頂点同士は独立、群対は完全二部か空である。非負整数 x_{ij,a} に課す条件は次の二つで尽きる。
+- For each ij∈H, Σ_a x_{ij,a}=n_i n_j.
+- For each i,a, Σ_{j:ij∈H} x_{ij,a}=n_i·1[a∈A_i].
 
-- 各 ij∈H で Σ_a x_{ij,a}=n_i n_j。
-- 各 i,a で Σ_{j:ij∈H} x_{ij,a}=n_i·1[a∈A_i]。
+Necessity follows by counting the edges in an actual coloring. For sufficiency, place colored multiedges in the quantities specified by x. To split a group i of size m into individual vertices, construct a bipartite multigraph with colors on one side and the current neighboring groups on the other. Each edge end at i gives an edge in this multigraph. Every color in use has degree m. Each neighboring group j has degree m n_j, with n_j=1 if it has already been split into individual vertices. Split its auxiliary vertex arbitrarily into n_j vertices, each incident to a bundle of m edges. The nonempty part is an m-regular bipartite multigraph. Repeated application of Hall’s theorem decomposes it into m perfect matchings. Assign each matching to one actual vertex of i. Each vertex then receives one edge of each color in use and n_j edges to each neighboring group j. The colors at previously split vertices are preserved. Inductively splitting all groups restores exactly one edge between every pair of adjacent actual vertices. Isolated groups can be removed if their requirements are empty.
 
-必要性は実彩色の辺を数えればよい。十分性のため x の本数だけ色つき多重辺を置く。群 i（大きさ m）を実頂点に割るとき、色と「現在の隣群」を二部の両側とし、i での辺の端を二部辺にする。使用色は次数 m。隣群 j（分離済みなら大きさ1）の次数は m n_j なのでその頂点を任意に n_j 個の次数 m の束に割る。非空部分は m 正則二部多重グラフであり、Hall の定理を反復して m 枚の完全マッチングに分解できる。各枚を i 内の実頂点1個に対応させると、各使用色1本、各隣群へ n_j 本が配られる。すでに割った頂点での色は変わらない。帰納的に全群を割ると全ての隣接する実頂点対にちょうど1辺が復元される。孤立群は要求が空なら消せる。
+**Running time.** Let s=|H|. Every nonisolated group satisfies n_i≤d. In the dynamic program that processes colors in order, the used capacity of each group pair ranges over 0,…,n_i n_j, and the allocation for the next color ranges over 0,…,min(n_i,n_j). Thus the product of the number of states and the number of transitions per state is at most (d+1)^{3s} per color. If a coloring is needed, store predecessors and apply the splitting procedure above to construct it. If s=O(N), the running time is 2^{O(N log d)}, with no additional restriction on the number of colors or boundary ends. **A single total suffices for each complete bipartite block because all vertices within each group have identical requirements.** If refinement makes s large, this bound does not yield the target running time.
 
-**費用。** s=|H|。各非孤立群は n_i≤d。色順 DP で群対の使用済み容量は各 0,…,n_i n_j、次の色の割当ては各 0,…,min(n_i,n_j)。従って状態×遷移は一色あたり (d+1)^{3s} 以下。必要なら前駆を覚え、上の分離で彩色も構成できる。s=O(N) なら費用は 2^{O(N log d)}、色数・境界本数に追加制限なし。**完全二部ブロック1個について単一の総数が足りるのは群内の要求が同一であるため。** 細分後に s が大きくなる入力ではこの評価から目標時間は出ない。
+**An example in both gaps.** Let u≥3 be odd and t=u². Replace each vertex of a cycle of length 2u with an independent set of t vertices and each edge with K_{t,t}. Then N=2ut, the internal degree is 2t, and the palette size is d=2t+1. The ratio of the degree to N tends to 0. The eigenvalues are 2t cos(πj/u), together with the zeros from within the clusters. The two-sided spectrum contains −2t. The second-largest eigenvalue is also 2t−O(1). The Rayleigh quotient of a cut gives h≥t(1−cos(π/u))→π²/2>1. Thus the implication that a small edge cut must be found fails even if the most negative eigenvalue is excluded.
 
+Label the t vertices in each cluster 0,…,t−1. Color the even-indexed and odd-indexed blocks between clusters using separate palettes of t colors and the rule i+j mod t. The color names can be permuted independently in each block. In each even-indexed block, recolor the u diagonal edges i=j=0,…,u−1 with one new color. In each odd-indexed block, recolor the u diagonal edges i=j=u,…,2u−1 with the same new color. The union of the recolored edges is a matching, and the u colors removed in each block are distinct. Choose the color names so that the colors removed across the u blocks of each parity exhaust that parity’s palette of t colors exactly once. At each vertex, prescribe one boundary end in the color missing there. All d colors occur, B=N, and an extension is known. Even after splitting each cluster by prescribed color, there are at most 2u+1 groups per cluster, and s≤2u(2u+1)²=O(N). **The method decides feasibility exactly for any other prescription with the same bound on the number of types per cluster.** This example shows that the method applies to leaves that fail the spectral conditions. To realize the boundary in a regular bipartite parent, take two identical copies of the leaf and join corresponding vertices with edges of the prescribed colors.
 
-**両方の穴に入る例。** 奇数 u≥3、t=u² とする。長さ 2u のサイクルの各頂点を t 個の独立な頂点に、各辺を K_{t,t} に替える。N=2ut、内部次数 2t、パレット d=2t+1。N に対する次数比は 0 に近づく。固有値は 2t cos(πj/u) と房内の零で、両側スペクトルには −2t がある。正の第2固有値も 2t−O(1)。切断の Rayleigh 商から h≥t(1−cos(π/u))→π²/2>1。従って小さい辺切断を必ず返すという含意は、最も負の固有値を除外しても成り立たない。
+**Limits of refinement.** For odd d₀, color K_{d₀,d₀} with d₀ colors using the cyclic rule, then recolor the diagonal matching with one extra color. The missing colors at the vertices on each side are pairwise distinct. Placing a boundary end of that color at each vertex gives B=N=2d₀, but refining by prescribed color leaves every type with one vertex, so s=d₀². Even without a boundary, the Cartesian product (K₄)^{□r} (r≥2) has N=4^r and d=3r. All open neighborhoods are distinct. Adjacent vertices belong to each other’s neighborhoods, and nonadjacent vertices have at most two common neighbors. The eigenvalues are sums of contributions of 3 or −1 from each coordinate, so λ₂=d−4 and hence h≥2. Here s=Nd/2. The three matchings in each coordinate show that the graph is class 1, so this example falls outside the proposed condition. It gives no lower bound for the general decision problem.
 
-各房の t 個に 0,…,t−1 とラベルする。偶数番・奇数番の房間ブロックをそれぞれ別々の t 色で i+j mod t により塗る。各ブロックで色名は自由に置換できる。偶数番の各ブロックで対角 i=j=0,…,u−1 の u 辺を新しい1色に、奇数番では i=j=u,…,2u−1 の u 辺を同じ新色に替える。合併はマッチングで、各ブロックで取り去る u 色は相異なる。各偶奇の u ブロックで取り去る色が t 色を一巡するよう色名を選ぶ。各頂点にそこで不足した1色の端を指定する。全 d 色が現れ B=N、既知の延長がある。各房を指定色で分けても高々 2u+1 群、s≤2u(2u+1)²=O(N)。**同じ房あたりの型数の範囲で、任意の別の指定を与えても可否を厳密判定する。** スペクトルの条件が外れる葉にも使えることを示す例である。正則な二部親で境界を実現したければ、同一の葉を2枚取り対応する頂点を指定色の辺で結ぶ。
+### 4. Grouping Colors That Are Missing at the Same Vertices in a Bipartite Leaf (Level P)
 
-**細分の限界。** d₀ が奇数の K_{d₀,d₀} を d₀ 色の巡回方式で塗り、対角マッチングを追加色に塗り替えると、各岸で1頂点ごとに異なる不足色が生じる。各頂点にその色の端を置くと、B=N=2d₀ だが指定色で細分した型は全て1頂点で s=d₀²。ほかに、境界なしでも Cartesian 積 (K₄)^{□r}（r≥2）は N=4^r、d=3r。開近傍は全て異なる（隣接対は互いを、非隣接対は高々2個しか共通隣を持たない）。固有値は各座標の 3 と −1 の和で λ₂=d−4、ゆえに h≥2。s=Nd/2。各座標の3枚のマッチングで class 1 が分かるので、これは提案した条件の取りこぼしを示す。判定一般の下界ではない。
+1. Group colors with the same T_j, and let m_g be the multiplicity of group g.
+2. Assign a color group to each edge and require m_g·1[v∉T_g] edges of group g at v.
+3. If every group meets its requirements, its edges form an m_g-regular bipartite graph on the vertices where the group is allowed. Decompose this graph into perfect matchings to recover the individual colors.
 
-### 4. 二部葉で欠け方が等しい色をまとめる（水準 P）
+With b groups, process the edges in order and store in the state the number of edges used for each vertex and group. The running time is poly(N,d)·∏_g(m_g+1)^N. If b=O(1), this meets the target. If b=2, a flow algorithm can select the edges for the first group as a bipartite subgraph with prescribed vertex degrees. At vertices where the second group is forbidden, force all incident edges into the first group. At vertices where the first group is forbidden, exclude all incident edges from it. Saturation ensures that the complementary subgraph automatically has the required degrees. In particular, a large number of distinct boundary color names alone poses no obstacle even in dense bipartite leaves. In the example in Section 1, each color is prescribed on its own pair of ends, so b=d and the state count is bounded above by 2^{Nd}. In a nonbipartite graph, a regular subgraph need not decompose into individual colors, as the Petersen graph already shows. The method naturally applies to repeated colors or time slots with identical participation restrictions. The support can be any bipartite graph. The two-group flow algorithm directly applies the classical algorithm for finding a subgraph with prescribed degrees. It implies no speedup for bipartite edge coloring without prescriptions.
 
-1. 同じ T_j を持つ色をまとめ、群 g の重複度を m_g とする。
-2. 各辺に色群を付け、v で要求する本数を m_g·1[v∉T_g] とする。
-3. 各群が要求を満たせば、その辺は有効頂点上の m_g 正則二部グラフをなし、完全マッチング分解で個別の色が戻る。
+### Conclusions on the Decision Problem and the Splitting Probability
 
-群数 b に対し、辺を順に処理し各頂点・群の使用本数を状態とすれば、費用は poly(N,d)·∏_g(m_g+1)^N。b=O(1) なら目標内。b=2 なら第1群に使う辺を、各点の次数指定つき二部部分グラフとしてフローで選べる。第2群の禁止端では全入射辺を第1群に強制し、第1群の禁止端では逆に除外する。頂点の飽和から補集合の次数は自動的に合う。特に密な二部葉でも境界色の名前が多数あるだけなら障害にならない。各色に別々の二端が指定された第1節の例では b=d、状態数上界は 2^{Nd} である。非二部では正則部分グラフを個別色に割れる保証がなく、Petersen が既に例になる。この機構の自然な対象は同じ参加制限を持つ色や時間帯の反復。支持は任意の二部グラフでよい。二群のフローは古典的な次数指定部分グラフ算法の直接利用であり、無指定の二部彩色に対する速度改善を意味しない。
-
-### 判定と分割確率を分けた結論
-
-- h≤β の切断が得られた節点は E3-dichotomy の境界列挙へ。経路上の合計は根サイズで勘定する。
-- h>β の飽和葉でも s log(d+1)=O(N log d) なら第3節で全指定を処理できる。二部で色群が少ない場合には第4節も使える。
-- s が超線形で、二部の色群圧縮や L3 の残余定理の仮定もない葉は未決。強い膨張と多数の指定を併せ持つ葉もそこに含まれ得る。ヒストグラムを左右で独立に選ぶ案は、指定なしの単純正則グラフでも失敗する。第3節では左右に共通の型対の変数を持たせた。
-- 二部の無指定正則親では全ての半因子と補が二部正則なので、一様半因子が存在する場合 ρ=1。今回の延長判定は、一般の非二部 class 1 親で ρ≥2^{-O(N)} を与えない。
+- If a cut with h≤β is found at a node, use the boundary enumeration of E3-dichotomy. Bound the total along a path in terms of the root size.
+- Even at a saturated leaf with h>β, Section 3 handles all prescriptions if s log(d+1)=O(N log d). Section 4 also applies to bipartite leaves with few color groups.
+- Leaves with superlinear s remain unresolved when neither bipartite color-group compression nor the hypotheses of the L3 residual theorem apply. This can include leaves with both strong expansion and many prescriptions. Choosing histograms independently on the two sides fails even for simple regular graphs without prescriptions. Section 3 uses variables for group pairs that are shared by the two sides.
+- In a bipartite regular parent without prescriptions, every half-factor and its complement are regular bipartite graphs, so ρ=1 whenever a uniform half-factor exists. The extension decision procedure here gives no bound of the form ρ≥2^{-O(N)} for general nonbipartite class 1 parents.

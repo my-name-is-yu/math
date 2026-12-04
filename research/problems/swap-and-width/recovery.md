@@ -1,32 +1,32 @@
-# 展開グラフでのヒント長
+# Hint Length in Expander Graphs
 
-## 1. 出発点 (1)–(5)
+## 1. Starting Points (1)–(5)
 
-1. d(F,Xⱼ)≤δ の辺なら μ=eⱼ、λ=0 で復元する。各軸の読出し色は依存先自身の色なので二色制約も成立する。この辺単独の追加ヒントは 0。
-2. 各軸で両側の頂点を色別に分ける。全色クラスがサイズ≤N なら各境界を足し2で割ると少なくとも ιN 本が切れる。サイズ>N の色クラスがあれば、その補集合はサイズ<N で、少なくとも N−M≥N/2 個の変数を含むので、その一つの境界だけで ≥ιN/2 本が切れる。reader の平衡を使っていない。軸について平均して Σₑd(F,X)≥ιN/2。d≤t の辺の寄与は 3Nt=ιN/4 以下、各距離≤1。よって **d>t の辺が少なくとも ιN/4 本**ある。各辺個別に遠いという意味ではない。
-3. 各 j∈A に対応する reader F(j) があり B(F(j),δ) が A の変数を一つも含まなければ、外を 0 に固定して、h のみから同時に x|A が決まる。従って |im h|≥2^{|A|}。この段は非線形でも成立。
-4. reader の球にある変数は各々 (1−δ)u 以上の軸で reader と一致する。軸ごとの一致数は≤M なので球の変数数≤M/(1−δ)。遠い辺から変数ごとに一つ選べば少なくとも ιN/12 個の候補がある（δ<t）。候補 j から他の候補 j' への矢印を「F(j) の球に j' が入る」と定めると自己ループなし、出次数≤D=M/(1−δ)。任意の誘導部分グラフでも無向化した平均次数≤2D。最小次数の頂点を選んで閉近傍を削る貪欲法で Ω(N/(1+D)) 個を取れる。M=O(N^{2/3}) なら Ω(N^{1/3})。これはこの見積りが保証する量で、同じ (3) を使う全選択法の限界ではない。
-5. 有理係数の行 rᵢⱼ=eⱼ−μᵢⱼ を持つ R について Rx は h(x) の関数。R の独立な rank R 個の列に対応する二進座標以外を 0 にすると、全ての 0/1 線形結合は相異なる。従って rank_Q R≤log₂|im h|≤B_h。λ が非線形でもよい。強い版なら R=AH も従う。rank から一般の上側符号長は保証できない。
+1. For an edge with d(F,Xⱼ)≤δ, recovery uses μ=eⱼ and λ=0. On each axis, the readout color is the color of the variable on which the reader depends, so the two-color constraint is also satisfied. The additional hint length for this edge alone is 0.
+2. On each axis, partition the vertices on both sides into color classes. If every color class has size≤N, summing their boundary sizes and dividing by 2 shows that at least ιN edges are cut. If some color class has size>N, its complement has size<N and contains at least N−M≥N/2 variables, so the boundary of that complement alone cuts ≥ιN/2 edges. This argument does not use balance on the reader side. Averaging over the axes gives Σₑd(F,X)≥ιN/2. The edges with d≤t contribute at most 3Nt=ιN/4, and each distance is ≤1. Thus **at least ιN/4 edges have d>t**. This does not assert that every edge is far.
+3. Suppose that for each j∈A there is a corresponding reader F(j) and that B(F(j),δ) contains no variable in A. Fixing the variables outside A to 0, the hint h alone determines the entire restriction x|A. Hence |im h|≥2^{|A|}. This step also holds in the nonlinear setting.
+4. Each variable in a reader's ball agrees with that reader on at least (1−δ)u axes. At most M variables agree with the reader on any given axis, so the ball contains at most M/(1−δ) variables. Choosing one far edge per variable incident to a far edge gives at least ιN/12 candidates (δ<t). Draw an arrow from candidate j to another candidate j' if j' lies in the ball of F(j). There are no self-loops, and the outdegree is at most D=M/(1−δ). After forgetting edge orientations, every induced subgraph has average degree at most 2D. A greedy algorithm that selects a minimum-degree vertex and deletes its closed neighborhood at each step yields Ω(N/(1+D)) candidates. If M=O(N^{2/3}), this gives Ω(N^{1/3}). This is the guarantee provided by this estimate. It does not bound what other selection methods using (3) can achieve.
+5. Let R have rows rᵢⱼ=eⱼ−μᵢⱼ with rational coefficients. Then Rx is a function of h(x). Set all binary coordinates to 0 except those corresponding to a set of rank R linearly independent columns of R. All 0/1 linear combinations of those columns are distinct. Thus rank_Q R≤log₂|im h|≤B_h. The map λ may be nonlinear. Under the stronger version, R=AH also follows. Rank alone does not guarantee an upper bound on code length in general.
 
-## 2. 球をまとめて保存する分割
+## 2. A Partition That Keeps Balls Intact
 
-頂点ラベル全体を中心集合とする。異なる頂点が同じアドレスを持つ擬距離でも以下は成立する。半径 R₀ を [t/8,t/4] 上の一様分布から選び、独立に 2N 頂点の一様な順列を選ぶ。各頂点を、距離 R₀ 以内の最初の中心に割り当てる。自分自身が候補なのでこれは分割で、各部分の直径は≤2R₀≤t/2。従って §1(2) の遠い辺は **分割の全実現で**異なる部分を結ぶ。
+Use the full set of vertex labels as the set of centers. The argument below also applies to a pseudometric in which distinct vertices may have the same address. Choose a radius R₀ uniformly from [t/8,t/4] and independently choose a uniformly random permutation of the 2N vertices. Assign each vertex to the first center within distance R₀. Every vertex is itself an eligible center, so this defines a partition, and each part has diameter ≤2R₀≤t/2. Hence the far edges from §1(2) join distinct parts **in every realization of the partition**.
 
-固定 reader f について、その閉 δ 球（全頂点に制限）が f と同じ部分に収まる確率を評価する。m_f(r)=|B(f,r)| とする。半径 R₀=r を固定したとき、B(f,r+δ) の最初の中心が B(f,r−δ) に入れば、球内の全頂点はその中心に割り当てられる。これより早い外側の中心は三角不等式により球のどの頂点にも届かない。従って失敗確率は
-\[
- \Pr[\text{球が分断される}\mid R_0=r]\le 1-\frac{m_f(r-\delta)}{m_f(r+\delta)}
+Fix a reader f and consider the probability that its closed δ-ball (restricted to the vertex set) lies entirely in the same part as f. Let m_f(r)=|B(f,r)|. Conditional on R₀=r, if the first center in B(f,r+δ) lies in B(f,r−δ), then every vertex in the δ-ball is assigned to that center. By the triangle inequality, any earlier center outside B(f,r+δ) is out of range of every vertex in the δ-ball. Thus the failure probability satisfies
+$$
+ \Pr[\text{the ball is split}\mid R_0=r]\le 1-\frac{m_f(r-\delta)}{m_f(r+\delta)}
  \le \ln m_f(r+\delta)-\ln m_f(r-\delta).
-\]
-仮定から δ<t/8 で分母・分子とも 1 以上。L(r)=ln m_f(r) は [0,ln(2N)] に値を取る。I=[a,b]=[t/8,t/4] 上の積分は、変数をずらせば
-\[
+$$
+By assumption, δ<t/8, so both the numerator and the denominator are at least 1. The function L(r)=ln m_f(r) takes values in [0,ln(2N)]. A change of variables in the integral over I=[a,b]=[t/8,t/4] gives
+$$
  \int_I (L(r+\delta)-L(r-\delta))dr
  =\int_{b-\delta}^{b+\delta}L(z)dz-\int_{a-\delta}^{a+\delta}L(z)dz
  \le 2\delta\ln(2N).
-\]
-従って半径について平均した失敗確率は高々 16δ ln(2N)/t≤1/2。各 reader 個別の周辺確率だけが必要で、reader 間の独立性は要らない。
+$$
+Averaging over the radius therefore gives a failure probability of at most 16δ ln(2N)/t≤1/2. The argument uses only the marginal probability for each reader and requires no independence across readers.
 
-## 3. 切断からヒント長へ
+## 3. From Cut Edges to Hint Length
 
-分割の各部分を独立公平に赤か青に塗る。遠い辺 e=(f,Xⱼ) を、(a) f の球全体が f の部分に収まり、(b) f の部分が青、Xⱼ の部分が赤、のとき採る。(a) は分割だけで決まり、そのもとで二部分は異なるため (b) の条件付き確率は 1/4。従って期待採択辺数≥(ιN/4)·(1/2)·(1/4)=ιN/32。これ以上の辺数を持つ固定分割・固定着色が存在する。採択された辺の変数端点の集合 A は、各変数次数≤3 より |A|≥ιN/96。A は赤、各対応 reader の球は丸ごと青なので §1(3) が適用でき、定理が従う。有理線形版では選んだ各変数につき一つの採択辺を取り、R をこれらの行と A の列に制限すると単位行列になる。
+Color each part independently red or blue with equal probability. Select a far edge e=(f,Xⱼ) if (a) the entire ball of f lies in the part containing f, and (b) the part containing f is blue and the part containing Xⱼ is red. Condition (a) depends only on the partition. Since the endpoints lie in distinct parts, condition (b) has conditional probability 1/4 given (a). Thus the expected number of selected edges is ≥(ιN/4)·(1/2)·(1/4)=ιN/32. There is a fixed partition and a fixed coloring with at least this many selected edges. Let A be the set of variable endpoints of the selected edges. Since each variable has degree ≤3, we have |A|≥ιN/96. The vertices in A are red, and each corresponding reader's ball is entirely blue. Thus §1(3) applies and the theorem follows. In the rational linear version, choose one selected edge for each variable in A. Restricting R to the corresponding rows and the columns indexed by A gives the identity matrix.
 
-**停止判定。** 任意の固定 α>0 について M=O(N^{1−α}) は十分大きな N で M≤N/2、δ=O(N^{−α}) は δ ln(2N)→0。定理が B_h=Ω(N) を強制し B_h=O(N^{1−α}) と両立しない。否定を免れる正の固定 α はない。境界の外（例えば δ≫1/log N）について本定理は構成の有無を決めない。Theorem 6 の固定 δ と Remark 9 の δ はともに本定理の小半径条件の外にある（sources/p08.txt:34–35、sources/p15.txt:16–19）。これは GIR の指定仕様に対する不可能性であり、SAT の時間下界は導かない。
+**Stopping Criterion.** For any fixed α>0, the bound M=O(N^{1−α}) implies M≤N/2 for sufficiently large N, and δ=O(N^{−α}) implies δ ln(2N)→0. The theorem forces B_h=Ω(N), which is incompatible with B_h=O(N^{1−α}). No positive fixed α escapes this impossibility result. Outside this regime (for example, when δ≫1/log N), the theorem does not determine whether a construction exists. The fixed δ in Theorem 6 and the δ in Remark 9 both fall outside the small-radius condition of this theorem (sources/p08.txt:34–35, sources/p15.txt:16–19). This impossibility result applies to the specified GIR requirements and gives no time lower bound for SAT.

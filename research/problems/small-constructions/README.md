@@ -7,22 +7,22 @@ The Paley graph and its [chromatic number](https://cs.indstate.edu/ge/Paley/chro
 ## Mathematical notes
 
 - [Cyclic shift defects on the Paley graph of order 13](coloring.md)
-- [制約表から二進座標を復元する](coordinates.md)
-- [三次元マッチングの交差ブロック](cross-blocks.md)
-- [切断の階数から、立方体の和を一括計算する](cut-rank.md)
-- [偶数長の巡回を二つ選ぶ層](cyclic-layers.md)
-- [Euler 分割と多重グラフの反例](euler.md)
-- [5部グラフでのクリーク和](five-clique.md)
-- [星に沿った重み変更で、無向 Hamilton 巡回の重み和は保存される](local-complement.md)
-- [厳密なモーメント節点数](moments.md)
-- [同じハミルトン係数を保つ根の混合と h](necklace.md)
-- [二次形式の冪の和](quadric-powers.md)
-- [三角形の隣接関係から格子を復元する](sheet.md)
-- [端子署名の格子](signatures.md)
-- [候補族の散らばり下界](spread.md)
-- [交換の分枝削減](swaps.md)
+- [Recovering binary coordinates from constraint tables](coordinates.md)
+- [Cross-blocks in three-dimensional matching](cross-blocks.md)
+- [Computing sums of cubes from cut ranks](cut-rank.md)
+- [The layer with two even cycles](cyclic-layers.md)
+- [Euler partitions and a multigraph counterexample](euler.md)
+- [Weighted clique sums in five-partite graphs](five-clique.md)
+- [Star weight changes preserve the undirected Hamiltonian cycle sum](local-complement.md)
+- [Exact counts of moment nodes](moments.md)
+- [Mixing roots while preserving the Hamiltonian coefficient](necklace.md)
+- [Sums of powers of quadratic forms](quadric-powers.md)
+- [Recovering a grid from triangle adjacency](sheet.md)
+- [The lattice of terminal signatures](signatures.md)
+- [A lower bound on the spread of candidate families](spread.md)
+- [Reducing the branching in swap constructions](swaps.md)
 
-- [境界指定を持つ辺彩色](boundary-colors.md)
+- [Edge colorings with prescribed boundary data](boundary-colors.md)
 
 ## Verification
 

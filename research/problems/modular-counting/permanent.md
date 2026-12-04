@@ -1,54 +1,54 @@
-# Permanent の層展開と幅
+# Layer Expansion and Width of the Permanent
 
-## 1　二段目も整数の上で打ち切る
+## 1. Truncating the Second Expansion over the Integers
 
-1行目を0番とする。行の部分マッチング M の各対を $a<b$ とする。既存の部分マッチング恒等式（pfaffian32.md §1、代数は L）は、置換の符号を、反転している対だけからなる M の和で表す。係数は
+Index the rows starting at 0. Write each pair of a partial matching $M$ on the rows as $a<b$. The existing partial matching identity ([Sign Expansion](matching-sign.md)) expresses the sign of a permutation as a sum over matchings $M$ consisting entirely of inverted pairs. The coefficient is
 $$
 (-2)^{|M|}(-1)^{\sum_{(a,b)\in M}(b-a-1)}(-1)^{\#\mathrm{cross}(M)}.
 $$
-二つの対の端点が交互に現れるときだけ cross とする。置換の符号付き単項式にこの式を掛ければ permanent。ここで最後の因子を $\prod_{i<j}(1-2[\mathrm{cross}(i,j)])$ と展開する。印を付けた対どうしの無向単純グラフを G、$t=|M|,s=|E(G)|$ とすると各項に $(-2)^{t+s}$ がある。**無標識の整数和の段階で $t+s\ge K$ を捨てる。** 距離の符号は端点の単項重みと定数に分ける。
+Two pairs cross exactly when their endpoints alternate. Multiplying each signed permutation monomial by this expression gives the permanent upon summation. Expand the last factor as $\prod_{i<j}(1-2[\mathrm{cross}(i,j)])$. Let $G$ be the undirected simple graph whose edges are the marked pairs of matching pairs, and set $t=|M|$ and $s=|E(G)|$. Each term has a factor $(-2)^{t+s}$. **Discard the terms with $t+s\ge K$ in the unlabeled integer sum.** Factor the distance-dependent sign into unary endpoint weights and a constant.
 
-残った M の対に名前を付けて $t!$ で割る。選んだ行 $x_i$ と列 $y_i$ は各対内で $x_{2i}<x_{2i+1}, y_{2i}>y_{2i+1}$。指定を含む符号付き置換の和は、可逆な B で $U=B^{-1}$ として
+Label the pairs of each remaining $M$ and divide by $t!$. Within each pair, the selected rows $x_i$ and columns $y_i$ satisfy $x_{2i}<x_{2i+1}$ and $y_{2i}>y_{2i+1}$. For invertible $B$, with $U=B^{-1}$, the signed sum over permutations satisfying these assignments is
 $$
 \det B\cdot\prod_j B[x_j,y_j]\cdot\det (U[y_i,x_j])_{i,j<2t}.
 $$
-行または列の重複は小行列式の段階で消える。交差条件は、端点が相異なるとき
+Repeated rows or columns give zero in the minor. When the endpoints are distinct, the crossing indicator is
 $$
-1-[b<c]-[d<a]-[a<c][d<b]-[c<a][b<d]\qquad(a<b,\ c<d)
+1-[b<c]-[d<a]-[a<c][d<b]-[c<a][b<d]\qquad(a<b,\ c<d).
 $$
-である。二対が離れる二場合と、一方が他方を含む二場合を除いた式である。重複時にもこの右辺を一律に使う。置換 $\pi$ に小行列式を展開する**前**に置き換えるため、重複時の任意の違いは消える。したがって G の各辺につき、枝ごとに対間比較は最大二本。値1の因子で二本まで補って予算を数えてよい。これは全ペア間の交差符号を直接一つずつ評価する方法で生じた行側のクリークを避ける。
+This expression excludes the two cases in which the pairs are disjoint and the two cases in which one pair contains the other. Use the same right-hand side when endpoints coincide. The substitution takes place **before** expanding the minor over permutations $\pi$, so any discrepancy for repeated endpoints vanishes. Thus, for each edge of $G$, each branch contains at most two comparisons between pairs. For budgeting purposes, pad to two factors with factors equal to 1. This avoids the clique on the row side that arises when the crossing signs are evaluated directly for every pair of pairs.
 
-$t$ ごとの全分子を $2^{K+v_2(t!)}$ で計算し、正規化した整数代表を $2^{v_2(t!)}$ で割って奇数部の逆を掛ける。$s$ での打切りはこの除算より前の無標識の式から来る。個々の置換項が $t!$ で割れることは使わない。G の選択は $s<K$ により $(K+2)^{O(K)}$ 個、$5^s$ の比較枝と $(2t)!$ 個の置換も同じ前因子に入る。
+For each $t$, compute the entire numerator modulo $2^{K+v_2(t!)}$, divide its normalized integer representative by $2^{v_2(t!)}$, and multiply by the inverse of the odd part of $t!$. The truncation in $s$ follows from the unlabeled expression before this division. The argument requires divisibility only for the full numerator. Since $s<K$, there are $(K+2)^{O(K)}$ choices for $G$. The $5^s$ comparison branches and $(2t)!$ permutations are also absorbed into this prefactor.
 
-一般入力には explicit48.md の列修復を使える。法2の余階数 d の行列の $2t$ 行列を除く補小行列式は $2^{\max(0,d-2t)}$ で割れる（制限の法2階数と Smith 形）。$d\ge2K-1$ では全層が零。残りは独立列を残し、各従属列を $(c_j+e_j')-e_j'$ として展開する。$e_j'$ は独立列の張る空間の商で基底になる標準単位ベクトル。$2^d$ 枝すべてで行列式は奇数なので、必要な高精度でも逆行列が取れる。元入力は標準整数代表を持ち上げる。
+For general inputs, use the column repair in explicit48.md. For a matrix of corank $d$ modulo 2, a complementary minor obtained by deleting $2t$ rows and $2t$ columns is divisible by $2^{\max(0,d-2t)}$, by the modulo-2 rank of the restriction and Smith normal form. If $d\ge2K-1$, all layers vanish. Otherwise, retain the independent columns and expand each dependent column as $(c_j+e_j')-e_j'$. The $e_j'$ are standard basis vectors whose images form a basis in the quotient by the span of the independent columns. The determinant is odd in all $2^d$ branches, so the inverse exists at the required higher precision. Lift the original input using its standard integer representatives.
 
-## 2　高次数の対から行値だけを固定する
+## 2. Fixing Only the Row Values of High-Degree Pairs
 
-G の残余次数が3以上の対を、なくなるまで選ぶ。選んだ p 対の行値2個ずつを固定する。残った単位数を $t'=t-p$、印の辺数を $s'$ とすれば
+Repeatedly select and remove a pair of residual degree at least 3 in $G$ until none remains. Fix the two row values of each of the $p$ selected pairs. If $t'=t-p$ is the number of remaining units and $s'$ is the number of remaining marked edges, then
 $$
 (t+s)-(t'+s')\ge4p .
 $$
-二つの列値は列同士の大小、自己の B、$U[y_i,x_{\pi(i)}]$ しか読まない。固定対では両方の列値を和にすると、自由な行の後続が二つならその二つの間の一つの二変数表、一つなら単項、零なら定数になる。この消去は表当たり $O(N^4)$ 環演算。印の辺で固定対を読んでいた条件は相手の単位の内部へ移る。行と列の4値全部を固定すると上の予算を使い切れない。
+The only factors that read the two column values are their mutual order condition, their own $B$ entries, and the factors $U[y_i,x_{\pi(i)}]$. Summing over both column values of a fixed pair gives a single bivariate table if it has two free successor rows, a unary factor if it has one, and a constant if it has none. This elimination takes $O(N^4)$ ring operations per table. A condition on a marked edge incident to a fixed pair becomes internal to the unit at the other endpoint. Fixing all four row and column values would exceed the available budget.
 
-自由な各単位は2行と2列の4変数。U と置換後の二変数表を合わせた無向多重グラフの次数は高々4である。各列スロットは高々1送出、各行スロットは元の置換の唯一の受信ポートを元の U または消去後の表のどちらか1本に使う。同一単位への帰還も許す。総次数の不足は偶数なので、値1の結合を足して4正則にする（ループは次数2）。以後これを配線と呼ぶ。印のグラフは自由単位上の道、閉路、孤立点だけになった。計算するのは同一の二項因子が並ぶ場合も含む。
+Each free unit has four variables, two row variables and two column variables. The undirected multigraph formed by the $U$ factors and the bivariate tables that replace them has maximum degree at most 4. Each column slot has at most one outgoing edge. Each row slot uses its unique incoming port in the original permutation for one edge, supplied either by the original $U$ factor or by a table produced during elimination. Edges may return to the same unit. The total degree deficit is even, so add factors equal to 1 to make the multigraph 4-regular, with loops contributing 2 to the degree. We call this multigraph the wiring. The marked graph on the free units now consists only of paths, cycles, and isolated vertices. The computation also allows repeated copies of the same binary factor.
 
-## 3　群を作る補題〔P〕
+## 3. Grouping Lemma [P]
 
-任意の整数 $l\ge4$、$c=1+1/l$ とする。自由単位を有界サイズの群に分け、群を越えるスカラーの二項因子の総数を $M\le c(t'+s')$ にできる。群サイズと群次数は $O(l)$。以下は構成も与える。
+Let $l\ge4$ be any integer and set $c=1+1/l$. The free units can be partitioned into groups of bounded size so that the total number $M$ of scalar binary factors between groups satisfies $M\le c(t'+s')$. Both group size and group degree are $O(l)$. The following proof gives a construction.
 
-印の道・閉路を連続区間に分ける。長さが $2l-1$ 以下なら丸ごと、それ以上は $l$ から $2l-1$ 単位に分割する。単位数 v、内部の印 j、外部に出る印の端数 d、内部の配線本数 i の群に、費用 $2v-i+d$ と予算 $c(v+j+d/2)$ を与える。費用は外部配線の半数と、外部の印一本あたり二本の比較因子の半数を足したもの。全群の費用の和が M、予算の和が $c(t'+s')$ になる。長さ $v\ge l$ の区間では $j\ge v-1,d\le2$ から費用は予算以下である（差が最小になる $d=2$ で $2v+2\le2cv$）。
+Partition the marked paths and cycles into contiguous intervals. Keep each component of length at most $2l-1$ intact, and split longer components into intervals of $l$ to $2l-1$ units. For a group with $v$ units, $j$ internal marked edges, $d$ endpoints of external marked edges, and $i$ internal wiring edges, assign cost $2v-i+d$ and budget $c(v+j+d/2)$. The cost counts half the external wiring edges and half the two comparison factors for each external marked edge. The costs sum to $M$, and the budgets sum to $c(t'+s')$. For an interval of length $v\ge l$, we have $j\ge v-1$ and $d\le2$, so the cost is at most the budget. The budget minus the cost is smallest at $d=2$, where $2v+2\le2cv$.
 
-赤字の二群間に配線があれば併合する。赤字群は必ず $d=0$。内部の配線と印で連結なので $i+j\ge v-1$。従って赤字額は
+Merge any two groups that are over budget and joined by a wiring edge. Every group over budget has $d=0$. Its internal wiring and marked edges make it connected, so $i+j\ge v-1$. Its deficit therefore satisfies
 $$
 0<\delta=2v-i-c(v+j)\le1-(v+j)/l<1.
 $$
-赤字群のサイズは $l-1$ 以下で、併合して初めて黒字になった群も $2(l-1)$ 以下。併合が止まれば、赤字群の外部配線 D 本はすべて黒字群に入る。D は正で $D/2=c(v+j)+\delta$。
+Every group over budget has size at most $l-1$, and a merge that first brings a group within budget produces a group of size at most $2(l-1)$. When merging stops, all $D$ external wiring edges of each group over budget lead to groups within budget. We have $D>0$ and $D/2=c(v+j)+\delta$.
 
-**全部を併合する必要はない。** 赤字群 i が黒字群 H に持つ配線数を $b_{iH}$ とし、分数 $f_{iH}=\delta_i b_{iH}/D_i$ を H に割り当てる。赤字群を一つどこかへ付けるたび総費用は1以上減る。総赤字以上の個数を付けながら、一つの黒字群の増加を制限できればよい。
+**A subset of the remaining groups can suffice.** Let $b_{iH}$ be the number of wiring edges from a group $i$ over budget to a group $H$ within budget, and assign the fraction $f_{iH}=\delta_i b_{iH}/D_i$ to $H$. Attaching a group over budget to one of its neighbors reduces the total cost by at least 1. It therefore suffices to attach at least as many groups as the total deficit while bounding the increase in each receiving group.
 
-丸めを明記する。各 H で付けるときの負荷 $w_i$ の大きい順に $f_{iH}$ を並べ、質量1ずつのスロットに切る。端の分数は分割できる。左を赤字群、右をスロット、正の割り当てを辺とする二部グラフでは、この分数自身が総量 $\sum_i\delta_i$ の分数マッチング。単位容量の整数最大流で同量以上の整数個を選ぶ。H が受ける整数負荷は $\sum_i w_i f_{iH}+\max_i w_i$ 以下である。第1スロットを最大値で払い、第 k スロットで選ばれる重さは直前の満杯スロットの分数負荷以下だからである。赤字群どうしを結ぶ配線はすでに無いため、各群を付けたときに内部化する配線は互いに素で、費用の減少を足せる。付けなかった群も独立の群として残す。こうして全体で $M\le c(t'+s')$。一般の l では $w_i=v_i$ とすれば $v_i\delta_i/D_i\le1/(2c)$、H の配線は $4|H|$ 以下で、最終サイズは $(1+2/c)(2l-1)+l-1$ 以下。各群の外部印端は2以下のままなので群次数はサイズの4倍＋4以下。
+The rounding works as follows. For each $H$, sort the fractions $f_{iH}$ in decreasing order of the load $w_i$ incurred by attaching group $i$, then pack them in order into slots of unit mass, splitting a fraction at a slot boundary if needed. Form a bipartite graph with groups over budget on the left, slots on the right, and edges for positive assignments. The fractions themselves give a fractional matching of total size $\sum_i\delta_i$. An integral maximum flow with unit capacities selects at least that many groups. The resulting integral load on $H$ is at most $\sum_i w_i f_{iH}+\max_i w_i$. Charge the first slot at most the maximum weight. The weight selected in slot $k$ is at most the fractional load in the preceding full slot. Since there are no wiring edges between groups over budget, the wiring edges internalized by different attachments are disjoint, and the cost reductions add. Keep the unattached groups as separate groups. This yields $M\le c(t'+s')$ overall. For general $l$, take $w_i=v_i$. Then $v_i\delta_i/D_i\le1/(2c)$, and $H$ has at most $4|H|$ wiring edges incident to it, so the final size is at most $(1+2/c)(2l-1)+l-1$. Each group still has at most two external marked endpoints, so its degree is at most four times its size plus 4.
 
-**$l=4$ の実数値。** 長さ8以上は 4,5,6 に分けられる（8〜11を確認し、あとは4を引く）。サイズ7は丸ごとの成分にだけ使い、そこで $d=0$。赤字群の $(v,j,i,D,\delta)$ は次の表で尽きる。上の $v+j\le3$ と $i+j\ge v-1$ を使った。
+**Explicit bounds for $l=4$.** Every length of at least 8 can be partitioned into intervals of lengths 4, 5, and 6. Check lengths 8 through 11, then subtract 4 inductively. Use size 7 only for an entire component, where $d=0$. The following table exhausts the possibilities for $(v,j,i,D,\delta)$ in groups over budget, using $v+j\le3$ and $i+j\ge v-1$ from above.
 
 | v | j | i | D | δ |
 |---:|---:|---:|---:|---:|
@@ -57,20 +57,20 @@ $$
 |2|1|0|8|1/4|
 |3|0|2|8|1/4|
 
-負荷を $w_i=D_i-2$ に取る。この値は付けた際の外部配線の純増の上界。各行で $v_i\le w_i/2$、$w_i\delta_i/D_i\le3/8$、$w_i\le6$。従って h 単位の黒字群につく負荷は $3h/2+6$ 以下。最終群のサイズ $m\le h+(3h/2+6)/2\le15$、群間次数 $\Delta\le4h+2d+3h/2+6\le44$（$h=7$ なら $d=0$、ほかは $h\le6$）。$h\le6$ なら $m\le13$。残った赤字群もこの上界内である。
+Take the load to be $w_i=D_i-2$. This bounds the net increase in external wiring edges when group $i$ is attached. In every row, $v_i\le w_i/2$, $w_i\delta_i/D_i\le3/8$, and $w_i\le6$. Thus the load added to a group of $h$ units within budget is at most $3h/2+6$. The final group has size $m\le h+(3h/2+6)/2\le15$ and intergroup degree $\Delta\le4h+2d+3h/2+6\le44$. If $h=7$, then $d=0$, and otherwise $h\le6$. If $h\le6$, then $m\le13$. The remaining groups over budget also satisfy these bounds.
 
-## 4　幅を演算に直す〔P〕
+## 4. From Width to Operation Counts [P]
 
-群を一つずつ処理する。次の群は、未処理のうち「処理済みへ出ている辺の割合」が最大のもの。孤立群は別に積を取る。群境界で横断する辺数は $M/2+\Delta/2$ 以下。短い証明を付す。$V=2M$、未処理の次数和 r、横断辺数 z とし、次の次数 b に対し $z'\le z+b-2bz/r$。不変式 $(V-\Delta)z\le r(V-r)$ が成立する。$r\ge2b$ なら旧式を代入したときの余裕は $b(\Delta-b)$、$r<2b$ なら $r-b\le\Delta$ と $z'\le r-b$ でよい。従って $z\le M^2/(2M-\Delta)\le M/2+\Delta/2$。最後の不等式はループを除いた商で $\Delta\le M$ から従う。
+Process the groups one at a time. Among the unprocessed groups, choose next one with the largest fraction of incident edges leading to processed groups. Multiply the contributions from isolated groups separately. At each boundary between groups, the number of crossing edges is at most $M/2+\Delta/2$. Here is a short proof. Let $V=2M$, let $r$ be the sum of the unprocessed degrees, and let $z$ be the number of crossing edges. If the next group has degree $b$, then $z'\le z+b-2bz/r$. The invariant is $(V-\Delta)z\le r(V-r)$. For $r\ge2b$, substituting the previous bound gives slack $b(\Delta-b)$. For $r<2b$, the inequalities $r-b\le\Delta$ and $z'\le r-b$ suffice. Thus $z\le M^2/(2M-\Delta)\le M/2+\Delta/2$. The last inequality follows from $\Delta\le M$ in the quotient graph with loops removed.
 
-群間因子 $F(x,y)$ 一本を $\sum_j [x=j] F(j,y)$ に分けて添字1個を運ぶ。処理中の群の前後を素通りする添字 A 個、旧側と群の間 B 個、群と新側の間 C 個なら、群テンソルと表の積和は $N^{A+B+C}$。これは前後の両切断の平均に $(B+C)/2$ を足した値を**指数に**したものなので、指数は $M/2+\Delta$ 以下。群内の表はまず全 $4m$ 自由度で作る。各変数に接する外部の片側因子を掛け、その変数について和を取って外部添字に順に変換する。外部脚が零個の変数を先に処理し、他は変換後の脚数が減らない。初期と最終の最大次数の表に内側の和1個を加えた $N^{\max(4m,\Delta)+1}$ で足りる。
+Split each intergroup factor $F(x,y)$ as $\sum_j [x=j] F(j,y)$ and carry one index. Suppose $A$ indices pass through the current group, $B$ run from the processed side to the group, and $C$ run from the group to the unprocessed side. The sum of products of the group tensor and the table takes $N^{A+B+C}$ operations. The **exponent** is the average of the sizes of the cuts before and after the group, plus $(B+C)/2$, so it is at most $M/2+\Delta$. First build the within-group table over all $4m$ degrees of freedom. For each variable in turn, multiply by the one-sided factors incident to it and sum out that variable, replacing it with the corresponding external indices. Process variables with no external legs first. For all other variables, the number of legs does not decrease upon conversion. The larger of the initial and final table ranks, plus one for the inner sum, gives a sufficient bound of $N^{\max(4m,\Delta)+1}$ operations.
 
-$l=4$ で $m\le13$ なら $4m+1\le (5/8)(t'+s')+45$（$t'\ge m$）。$m>13$ の場合 $h=7$ で、元の群に少なくとも6本の印があり $t'+s'\ge m+6$。$4m+1\le(5/8)(t'+s')+48$。従って全群、転送、固定行の表作成を含む環演算指数は
+For $l=4$, if $m\le13$, then $4m+1\le (5/8)(t'+s')+45$, since $t'\ge m$. If $m>13$, then $h=7$, and the original group contains at least six marked edges, giving $t'+s'\ge m+6$. Hence $4m+1\le(5/8)(t'+s')+48$. The ring-operation exponent, including all groups, transfers, and table construction for fixed rows, is therefore
 $$
 2p+\tfrac58(t'+s')+48\le\tfrac58(t+s)+48.
 $$
-標準表のキーが $O(K\log(N+1))$ ビット、剰余演算の精度 $O(K)$、逐次テープでも表をキーで整列・集約する対数因子を $N^2$ と K の前因子に含めて冒頭の +50。単元ピボットの逆行列と行列式は各修復枝で $O_K(N^3)$。$N=1$ は直接。一般の l でも群テンソルの作成と転送の加法費は $O(l)$ であり、
+Standard table keys have $O(K\log(N+1))$ bits, and modular arithmetic uses $O(K)$ bits of precision. Even on a sequential tape, the logarithmic factors for sorting and aggregating tables by key can be absorbed into $N^2$ and the $K$-dependent prefactor, giving the opening additive constant of 50. Computing the inverse and determinant with unit pivots takes $O_K(N^3)$ per repair branch. Handle $N=1$ directly. For general $l$, constructing and transferring the group tensors also adds $O(l)$ to the exponent, giving
 $$
 g(K)\le (1/2+1/(2l))K+O(l).
 $$
-群サイズ $m\le7l-4$、群次数 $\Delta\le4m+4$ から、ビット費用指数には $(K-1)/2+(K-1)/(2l)+28l+2$ を取れる。$l=\max(4,\lceil\sqrt K\rceil)$ を取る。区間作成と割当てはサイズが K の多項式（分数は有理数で正確に扱える）。これが $K/2+O(\sqrt K)$ の一様性である。
+The bounds $m\le7l-4$ on group size and $\Delta\le4m+4$ on group degree allow a bit-cost exponent of $(K-1)/2+(K-1)/(2l)+28l+2$. Take $l=\max(4,\lceil\sqrt K\rceil)$. The interval construction and assignment have size polynomial in $K$, and the fractions can be handled exactly as rational numbers. This gives the uniform bound $K/2+O(\sqrt K)$.
